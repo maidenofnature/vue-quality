@@ -36,6 +36,8 @@ jobs:
       - run: python scripts/test_inventory.py
       - run: python scripts/test_results.py
       - run: python scripts/verify_results.py
+      - run: python scripts/test_validation.py
+      - run: python scripts/verify_validation.py
       - name: Verify the regenerated workbook without replacing the evaluated asset
         run: |
           temp="$(mktemp -d)"

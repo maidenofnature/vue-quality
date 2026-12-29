@@ -29,7 +29,15 @@ regression, then propose one focused test. Leave the files unchanged.
 
 ## Install
 
-Choose one scope. A personal installation covers all projects. A project installation can be shared in the repository. The Python installer checks older paths, ancestor directories through the repository root and visible personal copies. It skips existing folders. Run `--check` to verify the exact version and file contents.
+Choose **one scope**. A project installation can travel with a repository. A personal installation applies across projects in the active profile. The installer skips existing folders and refuses conflicting copies. Use the **source ZIP** for these commands. The smaller skill ZIP contains the skill alone.
+
+| Diagnostic | What a successful check means |
+| --- | --- |
+| `python3 scripts/install.py "/path/to/your-project" --check` | One matching installation at the requested project root |
+| `python3 scripts/install.py "/path/to/your-project" --doctor` | One matching installation there or inherited from a parent or personal directory |
+| `python3 scripts/install.py --personal --for-project "/path/to/your-project" --check` | One matching personal installation with no competing copy in this project |
+
+The installer checks files and versions. Try a new editor session to confirm discovery. A project with only a personal copy passes `--doctor` and returns 1 for project `--check`. The installer checks ancestors through the Git root. It cannot scan every project on your computer.
 
 | Method | Requires | Destination or result |
 | --- | --- | --- |
@@ -44,10 +52,12 @@ Run from the Vue Quality source checkout. No npm or additional Python packages a
 
 ```sh
 python3 scripts/install.py --version
-python3 scripts/install.py --personal --dry-run
-python3 scripts/install.py --personal
-python3 scripts/install.py --personal --doctor
+python3 scripts/install.py --personal --for-project "/path/to/your-project" --dry-run
+python3 scripts/install.py --personal --for-project "/path/to/your-project"
+python3 scripts/install.py --personal --for-project "/path/to/your-project" --check
 ```
+
+Replace the path with an existing project. Without `--for-project`, the installer checks for conflicts from the working directory. Fresh personal installs use `~/.agents/skills/vue-quality` by default. With a custom absolute `CODEX_HOME`, new installs use `$CODEX_HOME/skills/vue-quality`. The shared directory remains visible. An inactive copy under the default `~/.codex` is left alone.
 
 ### From GitHub
 
@@ -86,7 +96,7 @@ Keep the entire folder including references, scripts, assets and license togethe
 </details>
 
 <details>
-<summary>Upgrade, repair and rollback</summary>
+<summary>Upgrade, repair, rollback and removal</summary>
 
 Use a new backup name each time, outside skill directories on the same filesystem. Review any local modifications first. Replace `--personal` with a project path for a project install.
 
@@ -103,7 +113,14 @@ For backup alone, use `--backup` without `--upgrade`. To reverse an upgrade from
 python3 scripts/install.py --personal --rollback "$HOME/vue-quality-before-upgrade" --backup "$HOME/vue-quality-before-rollback"
 ```
 
-A locally modified backup requires manual inspection and restoration. Restart Codex after any replacement. The installer leaves project policy and CLI lockfiles untouched.
+To remove a known copy, move it to a new backup outside all skill directories. Preview first. Use a project path in place of `--personal` to remove only that project's copy.
+
+```sh
+python3 scripts/install.py --personal --uninstall --backup "$HOME/vue-quality-retired" --dry-run
+python3 scripts/install.py --personal --uninstall --backup "$HOME/vue-quality-retired"
+```
+
+If there are duplicates, select a scope containing exactly one copy. Manage the shared `.agents` directory with the default Codex installer. A locally modified backup requires manual inspection and restoration. Restart Codex after any replacement. The installer leaves project policy and CLI lockfiles untouched.
 
 </details>
 
@@ -177,11 +194,13 @@ Use one prompt from the table after `$vue-quality`. All 11 guides share [one ent
 
 ## Local test results
 
-Each of the 11 workflows ran through the combined skill on **IT-Tools, Vue REPL, Nuxt Hacker News and Nuxt UI Dashboard**. In the second full pass, 44 fresh sessions selected the intended guide **44/44** times and earned **87/88** points. A separate four-project rerun after improving the readability guide earned **8/8**. We explicitly supplied the skill in these sessions.
+The **final skill ZIP** was supplied to 44 fresh sessions, one per workflow and project across IT-Tools, Vue REPL, Nuxt Hacker News and Nuxt UI Dashboard. It selected **44/44** intended guides and earned **87/88** points. Both graders identified the same missing event assertion.
 
-**140 distinct runtime checks** passed on both Node 22 and 24. The 69 browser cases ran in Chromium, Firefox and WebKit. On 11 additional questions repeated three times, the candidate and v1.2.0 each earned 65/66. These examples show no score advantage over the earlier version.
+A separate comparison on Nuxt Movies and Vue Router used 36 fresh sessions. Source alone, v1.2.0 and v1.3.0 each earned **48/48**. All nine additional test suites detected all 14 injected Router faults. These trials showed no measurable advantage for the new version.
 
-[Results by workflow and limitations](docs/evaluation.md) · [Reproduce the trials](examples/workflows/evaluation/) · [Recorded answers](examples/workflows/evaluation/independent.json)
+The earlier local runtime record covers **140 cases** per Node version on Node 22 and 24. Each engine job included 62 browser tests, five Node-only tests and two HTTP-only tests.
+
+[Results and limitations](docs/evaluation.md) · [Reproduce the trials](examples/workflows/evaluation/validation/) · [Final ZIP responses and both grades](examples/workflows/evaluation/validation/replay.json)
 
 ## Review criteria
 
@@ -202,7 +221,7 @@ The [handbook](skills/vue-quality/references/handbook.md) pairs every check with
 
 | Host | Verified locally | Still unverified |
 | --- | --- | --- |
-| Codex | Project and personal discovery in separate homes, v1.2.0 upgrade and rollback, ZIP extraction | Implicit selection for every request |
+| Codex | Project, personal and custom-home discovery, duplicate detection, removal, v1.2.0 upgrade and rollback, ZIP extraction | Implicit selection for every request |
 | Cursor | Dedicated skill folder, shared CLI copy and plugin contents | Signed-in skill picker and live plugin loading |
 | GitHub | Local source checks and release packaging | Hosted workflow and publication of this candidate |
 

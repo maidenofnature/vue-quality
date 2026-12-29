@@ -46,15 +46,54 @@ def inspect(root):
     return 'modified or unrecognized', version
 
 
-def candidates(root, agent, personal):
+def personal_paths(agent):
+    home = Path.home().resolve()
+    shared = home / '.agents/skills' / SOURCE.name
+    if agent == 'cursor':
+        return [home / '.cursor/skills' / SOURCE.name, shared]
+    default = home / '.codex'
+    configured = Path(os.environ.get('CODEX_HOME') or default).expanduser()
+    if not configured.is_absolute() or configured.is_symlink():
+        raise ValueError('Use an absolute, unlinked CODEX_HOME.')
+    configured = configured.resolve()
+    codex = configured / 'skills' / SOURCE.name
+    if configured == default:
+        return [shared, codex]
+    legacy = default / 'skills' / SOURCE.name
+    if legacy.exists():
+        print('Inactive in this CODEX_HOME, leaving untouched:', legacy, file=sys.stderr)
+    return [codex, shared]
+
+
+def project_paths(root, agent):
+    """Report each directory at the requested root before its Git ancestors."""
+    if not root.is_dir() or root == Path.home().resolve():
+        raise ValueError('Choose an existing project directory distinct from your home.')
     folders = ('.agents', '.codex') if agent == 'codex' else ('.cursor', '.agents')
-    for base in [root, *([] if personal else root.parents)]:
+    for base in (root, *root.parents):
+        if base == Path.home().resolve():
+            break
         for folder in folders:
             yield base / folder / 'skills' / SOURCE.name
-        if personal or (base / '.git').exists() or base == Path.home():
+        if (base / '.git').exists():
             break
-    if personal and agent == 'codex' and os.environ.get('CODEX_HOME'):
-        yield Path(os.environ['CODEX_HOME']).expanduser().absolute() / 'skills' / SOURCE.name
+
+
+def locations(args):
+    personal = personal_paths(args.agent)
+    if args.personal:
+        context = args.for_project
+        if context is None and Path.cwd() != Path.home().resolve():
+            context = Path.cwd()
+        other = list(project_paths(context.resolve(), args.agent)) if context else []
+        if not args.for_project:
+            print('Only the current context can be checked. Use --for-project PATH for another project.',
+                  file=sys.stderr)
+        return personal, other, 'project'
+    paths = list(project_paths(args.project.resolve(), args.agent))
+    if any(path in personal for path in paths[:2]):
+        raise ValueError('Choose --personal for a personal skill directory.')
+    return paths[:2], paths[2:] + personal, 'inherited or personal'
 
 
 def existing(paths):
@@ -99,32 +138,35 @@ def deploy(source, target, backup):
 
 
 def run(args):
-    root = Path.home() if args.personal else args.project.resolve()
-    if not root.is_dir():
-        raise ValueError('Choose an existing project directory.')
-    paths = list(candidates(root, args.agent, args.personal))
-    target = paths[0]
-    local = existing(paths)
-    others = [] if args.personal else existing(candidates(Path.home(), args.agent, True))
-    others = [p for p in others if p not in local]
-    for path in others:
-        print('Warning: personal copy detected at', path, file=sys.stderr)
+    requested, inherited, label = locations(args)
+    target = requested[0]
+    local = existing(requested)
+    others = existing(p for p in inherited if p not in requested)
     found = local + others
+    states = {}
     for path in found:
         state, version = inspect(path)
-        print(f'{state} {version}  {path}')
-    if len(found) > 1:
+        states[path] = state
+        scope = 'requested' if path in local else label
+        print(f'{scope} {state} {version}  {path}')
+        if path in others:
+            print(f'Warning: {label} copy detected at', path, file=sys.stderr)
+    # A reversible uninstall can resolve a duplicate but must have one clear target.
+    if len(found) > 1 and not (args.uninstall and len(local) == 1):
         raise ValueError('Multiple visible copies. Keep one scope before continuing.')
-    if args.check:
-        if not found:
-            print('Missing:', target)
-        return 0 if found and inspect(found[0])[0] == 'current' else 1
-    if found and not (args.upgrade or args.rollback or args.backup):
-        state = inspect(found[0])[0]
+    if args.check or args.doctor:
+        selected = found if args.doctor else local
+        if not selected:
+            print('Missing in requested scope:', target)
+            return 1
+        return 0 if states[selected[0]] == 'current' else 1
+    if found and not args.backup:
         print('Skipped existing:', found[0])
-        return 0 if state in ('current', 'previous') else 1
+        if not local and args.personal:
+            raise ValueError('Project copy visible. Resolve the scope before installing a personal copy.')
+        return 0 if local and states[local[0]] == 'current' else 1
     if args.backup:
-        if not local or (not args.personal and local[0].parents[2] != root):
+        if len(local) != 1:
             raise ValueError('Select the existing installation scope directly.')
         target = local[0]
         if args.agent == 'cursor' and target.parent.parent.name != '.cursor':
@@ -132,6 +174,16 @@ def run(args):
         backup = external(args.backup, target)
         if backup.exists() or not backup.parent.is_dir():
             raise ValueError('Choose a new backup name under an existing directory.')
+        if (args.upgrade or args.rollback or args.uninstall) and (
+                target.stat().st_dev != backup.parent.stat().st_dev):
+            raise ValueError('Choose a backup on the installation filesystem.')
+        if args.uninstall:
+            if states[target] not in ('current', 'previous'):
+                raise ValueError('Inspect and move modified or unrecognized installations manually.')
+            if not args.dry_run:
+                target.rename(backup)
+            print('Would move to' if args.dry_run else 'Uninstalled. Original retained at', backup)
+            return 0
         if not (args.upgrade or args.rollback):
             if not args.dry_run:
                 shutil.copytree(target, backup)
@@ -142,6 +194,8 @@ def run(args):
     else:
         backup = None
     source = external(args.rollback, target) if args.rollback else SOURCE
+    if backup is not None and (source == backup or source in backup.parents):
+        raise ValueError('Keep the outgoing backup outside the installation source.')
     state, version = inspect(source)
     if state not in (('previous', 'current') if args.rollback else ('current',)):
         raise ValueError('Unverified source. Restore custom backups manually after review.')
@@ -161,21 +215,26 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('project', type=Path, nargs='?', help='Existing project directory')
     parser.add_argument('--personal', action='store_true')
+    parser.add_argument('--for-project', type=Path, help='Also check a project for personal conflicts')
     parser.add_argument('--agent', choices=['codex', 'cursor'], default='codex')
     parser.add_argument('--skill', choices=['vue-quality'], help=argparse.SUPPRESS)
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--backup', type=Path, help='New backup path outside skill directories')
     modes = parser.add_mutually_exclusive_group()
-    modes.add_argument('--check', '--doctor', action='store_true', help='Verify installed files and version')
+    modes.add_argument('--check', action='store_true', help='Verify the requested scope only')
+    modes.add_argument('--doctor', action='store_true', help='Diagnose one visible installation')
+    modes.add_argument('--uninstall', action='store_true', help='Move the selected copy to --backup')
     modes.add_argument('--upgrade', action='store_true', help='Replace installed folder, preserving a backup')
     modes.add_argument('--rollback', type=Path, help='Restore a verified original backup')
     parser.add_argument('--version', action='version', version=inspect(SOURCE)[1])
     args = parser.parse_args()
     if args.personal == (args.project is not None):
         parser.error('Choose an existing project directory or --personal, exclusively.')
-    if args.check and args.backup:
-        parser.error('Use --check separately from --backup.')
-    if (args.upgrade or args.rollback) and not args.backup:
+    if args.for_project and not args.personal:
+        parser.error('Use --for-project with --personal only.')
+    if (args.check or args.doctor) and (args.backup or args.dry_run):
+        parser.error('Use verification separately from --backup and --dry-run.')
+    if (args.upgrade or args.rollback or args.uninstall) and not args.backup:
         parser.error('Supply --backup with a new path for the current installation.')
     try:
         return run(args)

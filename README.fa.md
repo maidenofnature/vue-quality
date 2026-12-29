@@ -26,9 +26,9 @@ python3 scripts/install.py "/path/to/your-project" --check
 برای استفاده در تمام پروژه‌ها، به‌جای نصب بالا از این دستورها استفاده کنید.
 
 ```sh
-python3 scripts/install.py --personal --dry-run
-python3 scripts/install.py --personal
-python3 scripts/install.py --personal --doctor
+python3 scripts/install.py --personal --for-project "/path/to/your-project" --dry-run
+python3 scripts/install.py --personal --for-project "/path/to/your-project"
+python3 scripts/install.py --personal --for-project "/path/to/your-project" --check
 ```
 
 گفت‌وگوی تازه‌ای در Codex باز کنید و بنویسید «با `$vue-quality` تغییرات Vue را بررسی کن. برای هر ایراد، محل، شرایط بروز و آزمون پیشنهادی را بنویس. فایل‌ها را تغییر نده.»
@@ -42,6 +42,10 @@ npx skills@1.7.4 add maidenofnature/vue-quality --skill vue-quality --agent code
 ```
 
 ### بررسی، ارتقا و بازگشت
+
+گزینهٔ `--check` فقط نصب در محل درخواستی را تأیید می‌کند. گزینهٔ `--doctor` نسخهٔ قابل دسترس از پوشهٔ والد یا نصب شخصی را هم می‌پذیرد. اگر فقط نسخهٔ شخصی را داشته باشید، برای مسیر پروژه نتیجهٔ اول یک و نتیجهٔ دوم صفر است. این بررسی فقط فایل‌ها را می‌سنجد.
+
+در نصب شخصی، `--for-project` مسیر بررسی تداخل را مشخص می‌کند. بدون آن فقط مسیر کاری فعلی بررسی می‌شود. نصب پیش‌فرض در `~/.agents/skills/vue-quality` انجام می‌شود. با تعیین مسیر مطلق دیگری برای `CODEX_HOME`، نصب تازه در `$CODEX_HOME/skills/vue-quality` انجام می‌شود. پوشهٔ مشترک همچنان بررسی می‌شود و نسخهٔ غیرفعال در `~/.codex` دست‌نخورده می‌ماند.
 
 پیام `Skipped existing` یعنی نسخهٔ کنونی تغییر نکرده است. دستور `--check` برای فایل‌های کاملاً مطابق با این نسخه عدد صفر، برای نسخهٔ قدیمی یا ناقص عدد یک و برای مسیر نامعتبر یا چند نصب هم‌زمان عدد دو برمی‌گرداند. پوشه‌های پروژهٔ والد، بستهٔ فرزند و نصب شخصی را بررسی کنید. فقط یک نسخه را در مسیرهای مهارت نگه دارید.
 
@@ -57,6 +61,13 @@ python3 scripts/install.py --personal --check
 
 ```sh
 python3 scripts/install.py --personal --rollback "$HOME/vue-quality-before-upgrade" --backup "$HOME/vue-quality-before-rollback"
+```
+
+برای حذف، ابتدا پیش‌نمایش بگیرید. دستور دوم نسخهٔ شناخته‌شده را به پشتیبان تازه منتقل می‌کند. برای حذف نسخهٔ پروژه، مسیر آن را جایگزین `--personal` کنید.
+
+```sh
+python3 scripts/install.py --personal --uninstall --backup "$HOME/vue-quality-retired" --dry-run
+python3 scripts/install.py --personal --uninstall --backup "$HOME/vue-quality-retired"
 ```
 
 ### نصب دستی و Cursor
@@ -86,11 +97,13 @@ npm test
 
 ## نتایج و محدودیت‌ها
 
-هر ۱۱ گردش کار را با همین مهارت یکپارچه روی چهار پروژهٔ واقعی IT-Tools، Vue REPL، Nuxt Hacker News و Nuxt UI Dashboard آزمودیم. در دور دوم، هر ۴۴ نشست مستقل راهنمای درست را انتخاب کرد و پاسخ‌ها ۸۷ امتیاز از ۸۸ امتیاز گرفتند. پس از اصلاح راهنمای خوانایی، چهار آزمون مربوط به آن را جداگانه تکرار کردیم و هر ۸ امتیاز را گرفتیم. در این نشست‌ها مهارت را صریحاً فراخواندیم. انتخاب خودکار در همهٔ درخواست‌ها تأیید نشده است.
+نسخهٔ نهایی فایل ZIP را در ۴۴ نشست مستقل برای ۱۱ گردش کار روی IT-Tools، Vue REPL، Nuxt Hacker News و Nuxt UI Dashboard آزمایش کردیم. در هر نشست مهارت را صریحاً در اختیار مدل گذاشتیم. هر ۴۴ انتخاب درست بود و پاسخ‌ها ۸۷ امتیاز از ۸۸ امتیاز گرفتند. هر دو ارزیاب در یک پاسخ مربوط به Vue REPL نبودِ بررسی تعداد دقیق رویداد را گزارش کردند.
 
-هر ۱۴۰ آزمون رفتاری روی هر دو نسخهٔ ۲۲ و ۲۴ از Node گذشت. ۶۹ مورد را در Chromium، Firefox و WebKit اجرا کردیم. در مقایسهٔ جداگانه، هر دو نسخهٔ ۱٫۲ و ۱٫۳ امتیاز ۶۵ از ۶۶ گرفتند. این نتایج برتری نسخهٔ جدید را نشان نمی‌دهند.
+در ۳۶ نشست دیگر روی Nuxt Movies و Vue Router، هر سه گروه بدون مهارت، با نسخهٔ ۱٫۲ و با نسخهٔ ۱٫۳ امتیاز ۴۸ از ۴۸ گرفتند. هر ۹ مجموعه‌آزمون مستقل هم هر ۱۴ خطای عمدی را تشخیص دادند. این نتایج برتری نسخهٔ جدید را نشان نمی‌دهند.
 
-[گزارش هر گردش کار](docs/evaluation.md) · [روش تکرار آزمون‌ها](examples/workflows/evaluation/) · [پاسخ‌های ثبت‌شده](examples/workflows/evaluation/independent.json)
+در اجرای محلی پیشین، هر ۱۴۰ آزمون رفتاری روی هر دو نسخهٔ ۲۲ و ۲۴ از Node گذشت. در هر اجرای Chromium، Firefox و WebKit، تعداد ۶۲ آزمون از مرورگر استفاده کردند. ۵ آزمون فقط در Node و ۲ آزمون فقط از طریق HTTP انجام شدند.
+
+[گزارش هر گردش کار](docs/evaluation.md) · [روش تکرار آزمون‌ها](examples/workflows/evaluation/validation/) · [پاسخ‌ها و امتیازها](examples/workflows/evaluation/validation/replay.json)
 
 ## راهنماها و معیارها
 

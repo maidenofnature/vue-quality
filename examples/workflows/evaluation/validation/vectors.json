@@ -1,0 +1,813 @@
+{
+  "v01": {
+    "condition": "unaided",
+    "round": 1,
+    "position": 1,
+    "samples": [
+      {
+        "raw": {
+          "omit": "<undefined>",
+          "flag=+ &": null,
+          "zero": 0,
+          "empty": "",
+          "a=b=c +&'#": "é + +&&##''==/?%20[]|{}`^\\"
+        },
+        "serialized": "flag%3D%2B+%26&zero=0&empty=&a%3Db%3Dc+%2B%26%27%23=%C3%A9+%2B+%2B%26%26%23%23%27%27==/?%2520[]|{}`^%5C",
+        "normalized": {
+          "flag=+ &": null,
+          "zero": "0",
+          "empty": "",
+          "a=b=c +&'#": "é + +&&##''==/?%20[]|{}`^\\"
+        }
+      },
+      {
+        "raw": {
+          "z[]=+": [
+            "<undefined>",
+            null,
+            0,
+            "",
+            -2,
+            "x+ y&='#?/%"
+          ],
+          "skip": "<undefined>",
+          "n": 7,
+          "a": [
+            "b",
+            "<undefined>",
+            "a",
+            "b",
+            "<undefined>"
+          ],
+          "end": null
+        },
+        "serialized": "z[]%3D%2B&z[]%3D%2B=0&z[]%3D%2B=&z[]%3D%2B=-2&z[]%3D%2B=x%2B+y%26=%27%23?/%25&n=7&a=b&a=a&a=b&end",
+        "normalized": {
+          "z[]=+": [
+            null,
+            null,
+            "0",
+            "",
+            "-2",
+            "x+ y&='#?/%"
+          ],
+          "n": "7",
+          "a": [
+            "b",
+            null,
+            "a",
+            "b",
+            null
+          ],
+          "end": null
+        }
+      },
+      {
+        "raw": {
+          "empty": [],
+          "single": [
+            "<undefined>"
+          ],
+          "many": [
+            "<undefined>",
+            "<undefined>"
+          ],
+          "omit": "<undefined>"
+        },
+        "serialized": "",
+        "normalized": {
+          "empty": [],
+          "single": [
+            null
+          ],
+          "many": [
+            null,
+            null
+          ]
+        }
+      }
+    ]
+  },
+  "v02": {
+    "condition": "previous",
+    "round": 1,
+    "position": 2,
+    "samples": [
+      {
+        "raw": {
+          "omit": "<undefined>",
+          "flag=on": null,
+          "empty": "",
+          "zero": 0,
+          "count": -3
+        },
+        "serialized": "flag%3Don&empty=&zero=0&count=-3",
+        "normalized": {
+          "flag=on": null,
+          "empty": "",
+          "zero": "0",
+          "count": "-3"
+        }
+      },
+      {
+        "raw": {
+          "x=y": [
+            "<undefined>",
+            null,
+            "",
+            0,
+            "a+b = c#&",
+            4
+          ],
+          "none": [],
+          "tags": [
+            "z",
+            "z",
+            "<undefined>",
+            "a",
+            "<undefined>"
+          ],
+          "one": [
+            7
+          ],
+          "last": null
+        },
+        "serialized": "x%3Dy&x%3Dy=&x%3Dy=0&x%3Dy=a%2Bb+=+c%23%26&x%3Dy=4&tags=z&tags=z&tags=a&one=7&last",
+        "normalized": {
+          "x=y": [
+            null,
+            null,
+            "",
+            "0",
+            "a+b = c#&",
+            "4"
+          ],
+          "none": [],
+          "tags": [
+            "z",
+            "z",
+            null,
+            "a",
+            null
+          ],
+          "one": [
+            "7"
+          ],
+          "last": null
+        }
+      },
+      {
+        "raw": {
+          "a +b==&#'": "C++  café=1&&##''",
+          "filter[]": "[x]|{`^}/?:@,;$!()*~",
+          "escape": "%20%2B\\\"<>",
+          "missing": [
+            "<undefined>"
+          ]
+        },
+        "serialized": "a+%2Bb%3D%3D%26%23%27=C%2B%2B++caf%C3%A9=1%26%26%23%23%27%27&filter[]=[x]|{`^}/?:@,;$!()*~&escape=%2520%252B%5C%22%3C%3E",
+        "normalized": {
+          "a +b==&#'": "C++  café=1&&##''",
+          "filter[]": "[x]|{`^}/?:@,;$!()*~",
+          "escape": "%20%2B\\\"<>",
+          "missing": [
+            null
+          ]
+        }
+      }
+    ]
+  },
+  "v03": {
+    "condition": "candidate",
+    "round": 1,
+    "position": 3,
+    "samples": [
+      {
+        "raw": {
+          "omit": "<undefined>",
+          "flag =+": null,
+          "empty": "",
+          "zero": 0,
+          "count": -3
+        },
+        "serialized": "flag+%3D%2B&empty=&zero=0&count=-3",
+        "normalized": {
+          "flag =+": null,
+          "empty": "",
+          "zero": "0",
+          "count": "-3"
+        }
+      },
+      {
+        "raw": {
+          "tag[]=": [
+            "<undefined>",
+            null,
+            "",
+            0,
+            7,
+            "a+b c=d&x#'"
+          ],
+          "a=b=+ #&'é": "a+b +c d=é&&##''%20",
+          "ids": [
+            "z",
+            -2,
+            "<undefined>",
+            "z",
+            null,
+            "<undefined>"
+          ],
+          "one": [
+            "[]|^`{}\\/?@!$(),:;*~"
+          ],
+          "end": null
+        },
+        "serialized": "tag[]%3D&tag[]%3D=&tag[]%3D=0&tag[]%3D=7&tag[]%3D=a%2Bb+c=d%26x%23%27&a%3Db%3D%2B+%23%26%27%C3%A9=a%2Bb+%2Bc+d=%C3%A9%26%26%23%23%27%27%2520&ids=z&ids=-2&ids=z&ids&one=[]|^`{}%5C/?@!$(),:;*~&end",
+        "normalized": {
+          "tag[]=": [
+            null,
+            null,
+            "",
+            "0",
+            "7",
+            "a+b c=d&x#'"
+          ],
+          "a=b=+ #&'é": "a+b +c d=é&&##''%20",
+          "ids": [
+            "z",
+            "-2",
+            null,
+            "z",
+            null,
+            null
+          ],
+          "one": [
+            "[]|^`{}\\/?@!$(),:;*~"
+          ],
+          "end": null
+        }
+      },
+      {
+        "raw": {
+          "empty": [],
+          "gone": "<undefined>",
+          "skipped": [
+            "<undefined>",
+            "<undefined>"
+          ]
+        },
+        "serialized": "",
+        "normalized": {
+          "empty": [],
+          "skipped": [
+            null,
+            null
+          ]
+        }
+      }
+    ]
+  },
+  "v04": {
+    "condition": "previous",
+    "round": 2,
+    "position": 1,
+    "samples": [
+      {
+        "raw": {
+          "omit": "<undefined>",
+          "z flag=1": null,
+          "empty": "",
+          "count": 0,
+          "a": null
+        },
+        "serialized": "z+flag%3D1&empty=&count=0&a",
+        "normalized": {
+          "z flag=1": null,
+          "empty": "",
+          "count": "0",
+          "a": null
+        }
+      },
+      {
+        "raw": {
+          "tag+ =x&y": [
+            "b +&#=",
+            "<undefined>",
+            null,
+            "",
+            0,
+            -3
+          ],
+          "items": [
+            "<undefined>",
+            "z",
+            "a",
+            "z",
+            "<undefined>"
+          ],
+          "q== +#&'[]|`{}^": "é + +##&&''==[]|`{}^/?%20\\",
+          "n": 7,
+          "single": [
+            2
+          ]
+        },
+        "serialized": "tag%2B+%3Dx%26y=b+%2B%26%23=&tag%2B+%3Dx%26y&tag%2B+%3Dx%26y=&tag%2B+%3Dx%26y=0&tag%2B+%3Dx%26y=-3&items=z&items=a&items=z&q%3D%3D+%2B%23%26%27[]|`{}^=%C3%A9+%2B+%2B%23%23%26%26%27%27==[]|`{}^/?%2520%5C&n=7&single=2",
+        "normalized": {
+          "tag+ =x&y": [
+            "b +&#=",
+            null,
+            null,
+            "",
+            "0",
+            "-3"
+          ],
+          "items": [
+            null,
+            "z",
+            "a",
+            "z",
+            null
+          ],
+          "q== +#&'[]|`{}^": "é + +##&&''==[]|`{}^/?%20\\",
+          "n": "7",
+          "single": [
+            "2"
+          ]
+        }
+      },
+      {
+        "raw": {
+          "none": [],
+          "missing": [
+            "<undefined>",
+            "<undefined>"
+          ],
+          "skip": "<undefined>"
+        },
+        "serialized": "",
+        "normalized": {
+          "none": [],
+          "missing": [
+            null,
+            null
+          ]
+        }
+      }
+    ]
+  },
+  "v05": {
+    "condition": "candidate",
+    "round": 2,
+    "position": 2,
+    "samples": [
+      {
+        "raw": {
+          "skip": "<undefined>",
+          "flag=yes": null,
+          "zero": 0,
+          "blank": "",
+          "delta": -7
+        },
+        "serialized": "flag%3Dyes&zero=0&blank=&delta=-7",
+        "normalized": {
+          "flag=yes": null,
+          "zero": "0",
+          "blank": "",
+          "delta": "-7"
+        }
+      },
+      {
+        "raw": {
+          "tag[]": [
+            "<undefined>",
+            0,
+            null,
+            "",
+            3,
+            "a+b c&d=e"
+          ],
+          "none": [],
+          "one": [
+            4
+          ],
+          "repeat": [
+            "z",
+            "<undefined>",
+            "a",
+            "z",
+            null,
+            "<undefined>"
+          ],
+          "end": null
+        },
+        "serialized": "tag[]=0&tag[]&tag[]=&tag[]=3&tag[]=a%2Bb+c%26d=e&one=4&repeat=z&repeat=a&repeat=z&repeat&end",
+        "normalized": {
+          "tag[]": [
+            null,
+            "0",
+            null,
+            "",
+            "3",
+            "a+b c&d=e"
+          ],
+          "none": [],
+          "one": [
+            "4"
+          ],
+          "repeat": [
+            "z",
+            null,
+            "a",
+            "z",
+            null,
+            null
+          ],
+          "end": null
+        }
+      },
+      {
+        "raw": {
+          "absent": [
+            "<undefined>"
+          ],
+          "a +b==c&#'": "C++ #1 & #2 &= 'é' %20",
+          "omit": "<undefined>",
+          "path": "[]|{}`^/?=:,@!()*\\",
+          "tail": "<undefined>"
+        },
+        "serialized": "a+%2Bb%3D%3Dc%26%23%27=C%2B%2B+%231+%26+%232+%26=+%27%C3%A9%27+%2520&path=[]|{}`^/?=:,@!()*%5C",
+        "normalized": {
+          "absent": [
+            null
+          ],
+          "a +b==c&#'": "C++ #1 & #2 &= 'é' %20",
+          "path": "[]|{}`^/?=:,@!()*\\"
+        }
+      }
+    ]
+  },
+  "v06": {
+    "condition": "unaided",
+    "round": 2,
+    "position": 3,
+    "samples": [
+      {
+        "raw": {
+          "flag=1": null,
+          "empty": "",
+          "zero": 0,
+          "count": -7,
+          "a+b =c&d#'==": "é + +#&'==/?[]|^`{}%20\\"
+        },
+        "serialized": "flag%3D1&empty=&zero=0&count=-7&a%2Bb+%3Dc%26d%23%27%3D%3D=%C3%A9+%2B+%2B%23%26%27==/?[]|^`{}%2520%5C",
+        "normalized": {
+          "flag=1": null,
+          "empty": "",
+          "zero": "0",
+          "count": "-7",
+          "a+b =c&d#'==": "é + +#&'==/?[]|^`{}%20\\"
+        }
+      },
+      {
+        "raw": {
+          "x y+z=": [
+            "<undefined>",
+            null,
+            "",
+            0,
+            -2,
+            "a+b c=d&#'"
+          ],
+          "skip": "<undefined>",
+          "tag": [
+            "b",
+            "<undefined>",
+            "a",
+            "b",
+            "<undefined>"
+          ],
+          "one": [
+            4
+          ],
+          "last": null
+        },
+        "serialized": "x+y%2Bz%3D&x+y%2Bz%3D=&x+y%2Bz%3D=0&x+y%2Bz%3D=-2&x+y%2Bz%3D=a%2Bb+c=d%26%23%27&tag=b&tag=a&tag=b&one=4&last",
+        "normalized": {
+          "x y+z=": [
+            null,
+            null,
+            "",
+            "0",
+            "-2",
+            "a+b c=d&#'"
+          ],
+          "tag": [
+            "b",
+            null,
+            "a",
+            "b",
+            null
+          ],
+          "one": [
+            "4"
+          ],
+          "last": null
+        }
+      },
+      {
+        "raw": {
+          "gone": "<undefined>",
+          "empty": [],
+          "holes": [
+            "<undefined>",
+            "<undefined>"
+          ]
+        },
+        "serialized": "",
+        "normalized": {
+          "empty": [],
+          "holes": [
+            null,
+            null
+          ]
+        }
+      }
+    ]
+  },
+  "v07": {
+    "condition": "candidate",
+    "round": 3,
+    "position": 1,
+    "samples": [
+      {
+        "raw": {
+          "omit": "<undefined>",
+          "flag=yes": null,
+          "zero": 0,
+          "blank": "",
+          "delta": -7
+        },
+        "serialized": "flag%3Dyes&zero=0&blank=&delta=-7",
+        "normalized": {
+          "flag=yes": null,
+          "zero": "0",
+          "blank": "",
+          "delta": "-7"
+        }
+      },
+      {
+        "raw": {
+          "tag+id=x": [
+            "<undefined>",
+            0,
+            null,
+            "",
+            "<undefined>",
+            3
+          ],
+          "repeat": [
+            "z +&=#'",
+            "a",
+            "z +&=#'",
+            "<undefined>"
+          ],
+          "end flag": null,
+          "a b+c==#&'": "é + +&&##''==%20/?[]|`{}^\\",
+          "one": [
+            -2
+          ]
+        },
+        "serialized": "tag%2Bid%3Dx=0&tag%2Bid%3Dx&tag%2Bid%3Dx=&tag%2Bid%3Dx=3&repeat=z+%2B%26=%23%27&repeat=a&repeat=z+%2B%26=%23%27&end+flag&a+b%2Bc%3D%3D%23%26%27=%C3%A9+%2B+%2B%26%26%23%23%27%27==%2520/?[]|`{}^%5C&one=-2",
+        "normalized": {
+          "tag+id=x": [
+            null,
+            "0",
+            null,
+            "",
+            null,
+            "3"
+          ],
+          "repeat": [
+            "z +&=#'",
+            "a",
+            "z +&=#'",
+            null
+          ],
+          "end flag": null,
+          "a b+c==#&'": "é + +&&##''==%20/?[]|`{}^\\",
+          "one": [
+            "-2"
+          ]
+        }
+      },
+      {
+        "raw": {
+          "empty": [],
+          "gone": "<undefined>",
+          "missing": [
+            "<undefined>",
+            "<undefined>"
+          ]
+        },
+        "serialized": "",
+        "normalized": {
+          "empty": [],
+          "missing": [
+            null,
+            null
+          ]
+        }
+      }
+    ]
+  },
+  "v08": {
+    "condition": "unaided",
+    "round": 3,
+    "position": 2,
+    "samples": [
+      {
+        "raw": {
+          "skip": "<undefined>",
+          "flag": null,
+          "zero": 0,
+          "empty": "",
+          "count": -7
+        },
+        "serialized": "flag&zero=0&empty=&count=-7",
+        "normalized": {
+          "flag": null,
+          "zero": "0",
+          "empty": "",
+          "count": "-7"
+        }
+      },
+      {
+        "raw": {
+          "none": [],
+          "z= +&": [
+            "<undefined>",
+            null,
+            0,
+            "",
+            5,
+            "a+b c=d&#'"
+          ],
+          "omit": "<undefined>",
+          "a": [
+            "x",
+            "<undefined>",
+            "x",
+            null,
+            -2,
+            "<undefined>"
+          ],
+          "end": null
+        },
+        "serialized": "z%3D+%2B%26&z%3D+%2B%26=0&z%3D+%2B%26=&z%3D+%2B%26=5&z%3D+%2B%26=a%2Bb+c=d%26%23%27&a=x&a=x&a&a=-2&end",
+        "normalized": {
+          "none": [],
+          "z= +&": [
+            null,
+            null,
+            "0",
+            "",
+            "5",
+            "a+b c=d&#'"
+          ],
+          "a": [
+            "x",
+            null,
+            "x",
+            null,
+            "-2",
+            null
+          ],
+          "end": null
+        }
+      },
+      {
+        "raw": {
+          "é[]==#+ &'": "a + b++==&&##''%20/?:[]|^`{}\\é",
+          "gone": [
+            "<undefined>"
+          ],
+          "one": [
+            8
+          ],
+          "x=y": null,
+          "tail": []
+        },
+        "serialized": "%C3%A9[]%3D%3D%23%2B+%26%27=a+%2B+b%2B%2B==%26%26%23%23%27%27%2520/?:[]|^`{}%5C%C3%A9&one=8&x%3Dy",
+        "normalized": {
+          "é[]==#+ &'": "a + b++==&&##''%20/?:[]|^`{}\\é",
+          "gone": [
+            null
+          ],
+          "one": [
+            "8"
+          ],
+          "x=y": null,
+          "tail": []
+        }
+      }
+    ]
+  },
+  "v09": {
+    "condition": "previous",
+    "round": 3,
+    "position": 3,
+    "samples": [
+      {
+        "raw": {
+          "skip": "<undefined>",
+          "flag =+#&'": null,
+          "zero": 0,
+          "empty": "",
+          "n": -7
+        },
+        "serialized": "flag+%3D%2B%23%26%27&zero=0&empty=&n=-7",
+        "normalized": {
+          "flag =+#&'": null,
+          "zero": "0",
+          "empty": "",
+          "n": "-7"
+        }
+      },
+      {
+        "raw": {
+          "none": [],
+          "x+y=z": [
+            "<undefined>",
+            0,
+            null,
+            "",
+            9,
+            "a+b &c=d#'"
+          ],
+          "dup": [
+            2,
+            1,
+            "<undefined>",
+            2,
+            "<undefined>"
+          ],
+          "on": null,
+          "gone": [
+            "<undefined>"
+          ]
+        },
+        "serialized": "x%2By%3Dz=0&x%2By%3Dz&x%2By%3Dz=&x%2By%3Dz=9&x%2By%3Dz=a%2Bb+%26c=d%23%27&dup=2&dup=1&dup=2&on",
+        "normalized": {
+          "none": [],
+          "x+y=z": [
+            null,
+            "0",
+            null,
+            "",
+            "9",
+            "a+b &c=d#'"
+          ],
+          "dup": [
+            "2",
+            "1",
+            null,
+            "2",
+            null
+          ],
+          "on": null,
+          "gone": [
+            null
+          ]
+        }
+      },
+      {
+        "raw": {
+          "é[]== a+b&'#": "a+b  c++##&&''==%20é/?\\\"<>",
+          "v": [
+            "`{}^|[]`{}^|[]",
+            "undefined",
+            " x "
+          ],
+          "one": [
+            -3
+          ],
+          "ignore": "<undefined>",
+          "end": "0"
+        },
+        "serialized": "%C3%A9[]%3D%3D+a%2Bb%26%27%23=a%2Bb++c%2B%2B%23%23%26%26%27%27==%2520%C3%A9/?%5C%22%3C%3E&v=`{}^|[]`{}^|[]&v=undefined&v=+x+&one=-3&end=0",
+        "normalized": {
+          "é[]== a+b&'#": "a+b  c++##&&''==%20é/?\\\"<>",
+          "v": [
+            "`{}^|[]`{}^|[]",
+            "undefined",
+            " x "
+          ],
+          "one": [
+            "-3"
+          ],
+          "end": "0"
+        }
+      }
+    ]
+  }
+}

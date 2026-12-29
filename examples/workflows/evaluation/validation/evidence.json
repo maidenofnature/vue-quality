@@ -1,0 +1,15 @@
+{
+  "assignments.json": "96de7bba675737c7652637cf9bb423fa6613c4945711e2a3a0ba6bec9b739620",
+  "author.txt": "f9165b695db848500fc2c801a5ac6e072ff285b8222dbbf4153a7e31e6b4260b",
+  "challenge.json": "00e8fe58d9eace8a27f9ea564bb2e11cb5e96db41aa117653096b3dba9de2500",
+  "plan.json": "41ef63b9355820a9a06712ab41d5a7df2c05f2ef30f931e4bd142707dd8a7812",
+  "query-results.txt": "7ab80ccd20a3909f31212e4d0a8eb8135a31f0500941dbb501e2ef6988480148",
+  "query-run.mjs": "988ff2b93be44fc0c88fcbd3358c42fc5c9cbf6556aeda7a0ca422afeb348aba",
+  "query.spec.ts.txt": "f6d34b058b72f47239f4e973e937033eb40e060b5e65e8ccad6734776fbccd64",
+  "replay.json": "c6b465f183f955da4785f5527eaea1cd2052e53734f970bf39a3052bf33e6b81",
+  "runtime-sources.json": "86bdf588b81a8d3bf263e7bb2e9d1752829ec395448a88f86078ea477ecd1edf",
+  "vector-results.json": "3a4f8e648afd453eb8fbb643e53e92cfbd66f4a721f7fc1b0816831a21f08015",
+  "vectors-plan.json": "adc5c414a85c4e5f1dbc067694bc5040aab591543767ac70e66bfe2c39ebf931",
+  "vectors.json": "72ed0760177bbbc9b4e6d48331d347f23d829b61347e3c6d6462f65b8cab9901",
+  "vectors.mjs": "8e310eccc9e1976687cdf0f1bff10d7f5317354748d23adf504864a4a8ede182"
+}

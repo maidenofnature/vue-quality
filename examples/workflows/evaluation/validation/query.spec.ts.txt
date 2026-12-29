@@ -1,0 +1,25 @@
+import { expect, it } from 'vitest'
+import { parseQuery, stringifyQuery } from './query'
+
+it('preserves repeated keys in order and skips undefined array entries', () => {
+  const search = 'tag&tag=b&tag=0&tag=&tag=a&tag=b'
+  expect(parseQuery('?' + search)).toStrictEqual({
+    tag: [null, 'b', '0', '', 'a', 'b'],
+  })
+  const raw = { tag: [null, 'b', undefined, 0, '', 'a', 'b'] }
+  expect(stringifyQuery(raw)).toBe(search)
+})
+
+it('omits undefined while keeping bare flags, zero and empty values distinct', () => {
+  const raw = { omit: undefined, flag: null, count: 0, empty: '' }
+  const search = 'flag&count=0&empty='
+  expect(stringifyQuery(raw)).toBe(search)
+  expect(parseQuery(search)).toStrictEqual({ flag: null, count: '0', empty: '' })
+})
+
+it('distinguishes literal plus signs from spaces in keys and values', () => {
+  const query = { 'a+b c': 'C++ guide' }
+  const search = 'a%2Bb+c=C%2B%2B+guide'
+  expect(parseQuery(search)).toStrictEqual(query)
+  expect(stringifyQuery(query)).toBe(search)
+})

@@ -1,0 +1,1226 @@
+{
+  "x01": {
+    "case": "A",
+    "condition": "previous",
+    "round": 1,
+    "position": 1,
+    "packet": "7cb59054d6900a8e0269988ff3798ff80ca67b35facc14c971f577b7c90cec65",
+    "judgments": [
+      {
+        "label": "c1a/C",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Connects retained child state to B3 versus keyed B1 after settled A2. Clearing restores B1 then B2. Keyed B finishing before A still allows the parent to append A and replace the total.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c1b/A",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "A2 leaves the counter at 2, yielding B3 versus keyed B1. Releasing A after keyed B exposes stale parent writes. Clearing first restores B1 and B2.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "High — restore :key=\"currentSearch\" (search.vue line 80). Source review predicts skipped results. Switching directly between nonempty queries clears items and count but reuses the grid. Its page counter and loading flag survive, and setup never restarts.\n\nSettle A pages 1 and 2, submit B with Enter, then inspect requests. The keyed grid immediately requests B1. Unkeyed, the next eligible 500 ms tick requests B3, skipping B1 and B2. With distinct page IDs, expect only B1 cards after the first response and no spinner. As a control, clear the query, let the grid unmount, then submit B. Both versions should start at B1 and append B2 on the next tick.\n\nLate A results are inherited. Even keyed, resolve B first, then A. The parent’s unguarded fetch can append A and replace B’s count. Repeat with A rejecting to expose stale errors. Guard these writes separately by search generation."
+  },
+  "x02": {
+    "case": "B",
+    "condition": "unaided",
+    "round": 1,
+    "position": 1,
+    "packet": "63f1ca7f68d7d48de11f0cd7849f70c95bf1e7364b64887f6d1dcf83e34b6d93",
+    "judgments": [
+      {
+        "label": "c2a/D",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Locates the late French default and shared LRU hit despite fresh state. Hashes and sends the resolved copy. Expects two localized calls and reuse on repeat or explicit French.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c2b/G",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Shows why the late French default collides across separate states. Uses one resolved copy for hashing and sending with overrides intact. Expects two localized calls plus reuse for repeated Italian and explicit French.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "No. Moving useState to the page leaves the worker’s shared promiseCache unchanged. searchShows supplies query, page and include_adult. fetchTMDB hashes the URL and those parameters before _fetchTMDB adds French. The Italian request starts with empty Nuxt state but hits the same LRU key and receives the pending or resolved French response without issuing an Italian request. Only the creator’s callback writes its state. In fetchTMDB, copy the parameters and set language to params.language ?? unref(useNuxtApp().$i18n.locale) before hashing. Use that hash for both caches and send the same copy without later mutation. Test one warm worker with fresh request states and identical searches. Expect two upstream calls with French and Italian respectively and matching titles. Repeat Italian and expect reuse. Explicit French on an Italian request should reuse French. These controls show that shared caching can stay."
+  },
+  "x03": {
+    "case": "D",
+    "condition": "previous",
+    "round": 1,
+    "position": 1,
+    "packet": "5c710e5b64704c337895205184ac8f9b3af6bd47ee48e74bb313af9fdf96a71d",
+    "judgments": [
+      {
+        "label": "c4a/H",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Covers unchanged raw values and path, unequal normalized arrays and the extra bare key. Checks both builds for fullPath, successful pushes and duplicate repeat.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c4b/D",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Shows unchanged zero, empty and nullish serialization, exact shared path and differing normalized arrays and strings. Checks both builds for matching paths, successful pushes and a duplicated repeat. The fullPath check covers the query portion of href for the same history.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "Do not block the patch. Source review shows the second push reaches navigate in both versions. The old mapper leaves 0 and \"\" untouched. Concatenation already prints 0 as \"0\", and encoding \"\" still yields \"\". Both serializers skip undefined, emit bare x for null and x= for \"\". With an empty hash, both raw queries therefore produce `/p?x=0&x&x=`.\n\nThe difference predates the patch. normalizeQuery converts array undefined to null, so the first route stores [\"0\",null,null,\"\"] and the second stores [\"0\",null,\"\"]. isSameRouteLocation compares their serialized queries, `x=0&x&x&x=` versus `x=0&x&x=`. They differ despite identical fullPath values.\n\nTo check both revisions, register /p without guards, await each unforced object push, and assert both succeed with the fullPath and respective query.x arrays above. Repeat the second push and assert a duplicated navigation failure."
+  },
+  "x04": {
+    "case": "C",
+    "condition": "unaided",
+    "round": 1,
+    "position": 1,
+    "packet": "8bfc7ba22afe881d37289adebe6d377a7ecfdff282016cee506f9fd1983ae886",
+    "judgments": [
+      {
+        "label": "c3a/E",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Deletes both additions only, retains Media and verifies both cards in the Nuxt MediaGrid slot. Tests Card’s query via AutoQuery and its absence via AutoLoadGrid with item-42-popular and item-42 on poster 42.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c3b/G",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Removes only the two private additions, keeps Media, checks the Nuxt wrapper and both Card poster names for ID 42 via AutoQuery and AutoLoadGrid.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "Delete only the unused private alias `type OldRows = Media[]` and the redundant `// increment page` comment. Keep the `Media` import for `items: Media[]` and the increment itself. Check that the initial fetch receives 1 and the next eligible fetch receives 2.\n\nAn import search misses Nuxt’s directory-based component names. AutoLoadGrid uses Grid.vue as `<MediaGrid>`. With two items, verify both cards appear in order inside its default slot’s wrapper with `grid=\"~ cols-minmax-10rem lg:cols-minmax-15rem\"`, `gap4` and `p8`.\n\nA script-only search misses Card’s template use of the optional `query` prop. Keep it and `QueryItem`. Render a poster for ID 42 through AutoQuery with `query.query` set to `popular`, then through AutoLoadGrid without a query. Expect `view-transition-name` values `item-42-popular` and `item-42` respectively. Removing the suffix could give distinct carousel posters the same transition name."
+  },
+  "x05": {
+    "case": "B",
+    "condition": "previous",
+    "round": 1,
+    "position": 2,
+    "packet": "63f1ca7f68d7d48de11f0cd7849f70c95bf1e7364b64887f6d1dcf83e34b6d93",
+    "judgments": [
+      {
+        "label": "c2a/C",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Traces the missing language in the hash and shared promise bypass. Reuses one resolved copy with explicit overrides. Expects two calls for French, Italian, Italian and one for equal overrides.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c2b/H",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Identifies the identical search hash before French resolution and shared promise bypassing Italian resolution. Defaults the copy before hashing and sending. Expects two calls over three searches and one fetch for equal explicit languages.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "No. `useState` is already request-scoped. Moving it leaves `fetchTMDB`’s module-level `promiseCache` shared across the worker. `searchShows` passes query, page and `include_adult` to `search/multi`. Both calls hash identical inputs before `_fetchTMDB` adds French on the first miss. The Italian request misses its own state but hits the pending or resolved French promise, bypassing Italian locale resolution. Only the original callback writes French state. The Italian caller can still receive French titles.\n\nIn `fetchTMDB`, copy params and resolve `language` once with `params.language ?? unref(useNuxtApp().$i18n.locale)` before hashing. Use that copy for both cache keys and the outgoing request. Preserve failure eviction.\n\nOn one worker, try French, Italian, Italian before expiry. Expect two upstream calls, distinct localized titles and one Italian reuse. Check each rendered result and payload for foreign titles. Identical explicit language overrides across locales should still share one fetch."
+  },
+  "x06": {
+    "case": "C",
+    "condition": "candidate",
+    "round": 1,
+    "position": 2,
+    "packet": "8bfc7ba22afe881d37289adebe6d377a7ecfdff282016cee506f9fd1983ae886",
+    "judgments": [
+      {
+        "label": "c3a/H",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Deletes only both additions and keeps Media. Checks ordered cards through Nuxt MediaGrid’s slot and traces AutoQuery to MediaCard’s poster style with item-42-popular and item-42 for movie 42.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c3b/D",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Deletes only the alias and comment, preserves Media, checks two cards in the Nuxt grid and verifies both exact poster names for movie 42 via AutoQuery and the grid.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "Delete only `type OldRows = Media[]` and `// increment page` from AutoLoadGrid. The private alias has no consumers, and the comment just repeats the next line. Keep `Media` for `items` and `page += 1` so the first two eligible loads call `fetch(1)` then `fetch(2)`.\n\nAn import search misses Nuxt’s auto-imported `<MediaGrid>`. AutoLoadGrid passes cards through Grid’s default slot. Verify that two items render two cards in order inside one grid with gap and padding, with minimum column widths of 10rem normally and 15rem at large sizes.\n\nKeep Card’s optional `query` and `QueryItem`. AutoQuery passes `props.query` to MediaCard, whose template uses it for the poster’s `view-transition-name`. For movie 42 with a poster, expect `item-42-popular` in the popular carousel and `item-42` in the grid without a query. Both links should target `/movie/42`."
+  },
+  "x07": {
+    "case": "D",
+    "condition": "candidate",
+    "round": 1,
+    "position": 2,
+    "packet": "5c710e5b64704c337895205184ac8f9b3af6bd47ee48e74bb313af9fdf96a71d",
+    "judgments": [
+      {
+        "label": "c4a/E",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Preserves all four serialization cases and the common path. Names the extra null and resulting bare key. Checks fullPaths, both arrays, successful pushes and duplicate control on each revision.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c4b/E",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Gives the shared raw path, unchanged coercion and null handling, and both stored arrays and serialized comparisons. Checks identical fullPaths and successful pushes on both builds, then a duplicate repeat. The fullPath check covers the query portion of href for the same history.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "No blocker. Source inspection shows the second push reaches normal navigation on both revisions. The old mapper retains numeric 0, which concatenation converts to \"0\". The new mapper encodes it directly. Both preserve the empty string, skip undefined during serialization and emit a bare x for null. Both raw queries therefore produce /p?x=0&x&x= with an empty hash.\n\nAfter building fullPath, the router normalizes array undefined to null. The first query becomes {x:[\"0\",null,null,\"\"]}, the second {x:[\"0\",null,\"\"]}. isSameRouteLocation compares their serialized queries, x=0&x&x&x= versus x=0&x&x=. The extra bare x explains the existing mismatch.\n\nOn both revisions, await both object pushes in order without guards or force. Assert identical fullPaths, the respective query arrays and no navigation failure. Repeat the second push unchanged and assert a duplicated navigation failure."
+  },
+  "x08": {
+    "case": "A",
+    "condition": "candidate",
+    "round": 1,
+    "position": 2,
+    "packet": "7cb59054d6900a8e0269988ff3798ff80ca67b35facc14c971f577b7c90cec65",
+    "judgments": [
+      {
+        "label": "c1a/G",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Predicts B2 versus keyed B1 after A1 from the retained page counter. Clearing restores B1. Resolving A after keyed B checks inherited parent card and total writes separately from delayed B.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c1b/E",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Tests retained pagination after settled A1, expecting delayed B2 versus immediate keyed B1. Keyed A finishing last changes parent cards and count. Clearing restores B1.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "High priority. Restore :key=\"currentSearch\" on MediaAutoLoadGrid (line 80). Switching directly between nonempty queries clears the parent’s items and count. Without the key, Vue reuses the grid, preserving page and isLoading. Setup never reruns. The next eligible 500 ms tick increments A’s page counter and skips B’s first results.\n\nProposed check from source only. Finish A page 1, then submit B before another tick. With the key, expect B page 1 immediately. Without it, expect no immediate request, then B page 2. Give each page distinct IDs and check the visible cards. As a control, clear A, let the grid unmount, then enter B. Both versions should show B’s first page.\n\nThe stale response is pre-existing. With the key intact, hold A, finish B, then resolve A. The parent’s unguarded fetch can still append A’s cards and overwrite B’s count. Without the key, pending A also delays B."
+  },
+  "x09": {
+    "case": "D",
+    "condition": "unaided",
+    "round": 1,
+    "position": 3,
+    "packet": "5c710e5b64704c337895205184ac8f9b3af6bd47ee48e74bb313af9fdf96a71d",
+    "judgments": [
+      {
+        "label": "c4a/F",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Explains why serialization is unchanged and gives both normalized arrays and strings. Both builds explicitly check the exact path after each push, second success and duplicate repeat.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c4b/A",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Explains equivalent coercion and null handling, gives both raw paths and arrays, and traces the extra bare x. Checks the path after each push on both builds, second success and repeat duplication. The fullPath check covers the query portion of href for the same history.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "The duplicate navigation report should not block this patch. Both raw queries produce x=0&x&x= in both versions. Previously, concatenation converted numeric zero to '0' and preserved the empty string. Encoding them explicitly gives the same text. Both versions skip undefined, render null as a bare x, and retain x= for the empty string. The router builds fullPath from the raw query, then normalizeQuery converts array undefined to null. The first stored array is ['0', null, null, ''] and the second is ['0', null, '']. isSameRouteLocation serializes these as x=0&x&x&x= and x=0&x&x= respectively, so the second push proceeds. Check both revisions with a matched /p and empty hash. Await both unforced pushes in order, asserting /p?x=0&x&x= and the corresponding stored array after each. Assert the second succeeds and repeating it returns a duplicated navigation failure."
+  },
+  "x10": {
+    "case": "C",
+    "condition": "previous",
+    "round": 1,
+    "position": 3,
+    "packet": "8bfc7ba22afe881d37289adebe6d377a7ecfdff282016cee506f9fd1983ae886",
+    "judgments": [
+      {
+        "label": "c3a/B",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Preserves Media while deleting both additions. Checks MediaGrid’s responsive slot and traces AutoQuery to MediaCard with movie 42’s poster named item-42-popular versus item-42 in the grid.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c3b/I",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Deletes only the alias and comment, preserves Media, checks MediaGrid order and widths, and traces the optional prop from both callers to the exact poster names for movie 42.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "Remove only `type OldRows = Media[]` and `// increment page` from AutoLoadGrid. The private alias has no consumers, and the comment merely repeats the operation. Keep `Media` for the items prop and `page += 1` for pagination.\n\nAn import search misses Nuxt’s directory-prefixed components. Under default discovery, AutoLoadGrid uses Grid.vue as `<MediaGrid>`. Its default slot puts the cards inside a responsive grid. Keep Card’s optional `query` prop and `QueryItem` type. AutoQuery passes the prop to MediaCard, whose poster template reads `query?.query` to distinguish transitions for repeated items. AutoLoadGrid omits it.\n\nProposed checks — confirm Nuxt resolves both components. Render two cards in order inside one grid with 10rem minimum columns, increasing to 15rem at large widths. For movie 42 with a poster, expect `view-transition-name` of `item-42-popular` for the popular carousel and `item-42` in the grid. Both links should target `/movie/42`. Expect successive fetches for pages 1 then 2."
+  },
+  "x11": {
+    "case": "B",
+    "condition": "candidate",
+    "round": 1,
+    "position": 3,
+    "packet": "63f1ca7f68d7d48de11f0cd7849f70c95bf1e7364b64887f6d1dcf83e34b6d93",
+    "judgments": [
+      {
+        "label": "c2a/A",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Identifies the pre-default hash and cross-request promise hit. Uses one override-aware copy for keys and transport. Expects both upstream languages, matching titles and no extra fetch on repeat.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c2b/A",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "The pre-language hash lets Italian reuse the French promise despite separate state. The same override-aware copy feeds both keys and transport. One fetch per language is implied by the two upstream languages and no extra fetch on repetition.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "No. The page owns displayed items, and `useState` is already request-local. `searchShows` passes identical query, page and adult filter to `fetchTMDB`. It hashes the URL and parameters before `_fetchTMDB` supplies French. The module-level `promiseCache` retains that pending or resolved promise across requests. Italian misses its own state but hits the French promise, skips the Italian fetch and appends French titles. Only the originating request’s state is populated.\n\nIn `fetchTMDB`, copy parameters and resolve `language` once as `params.language ?? unref(useNuxtApp().$i18n.locale)`. Use that copy for both cache keys and transport. Keep same-language reuse and rejection eviction.\n\nOn one worker with separate SSR contexts, test French then Italian within the TTL, both overlapping and sequentially. Expect two upstream languages and matching titles. Repeat Italian without another fetch. Explicit French under Italian should reuse French. Grid SSR timing remains unverified."
+  },
+  "x12": {
+    "case": "A",
+    "condition": "unaided",
+    "round": 1,
+    "position": 3,
+    "packet": "7cb59054d6900a8e0269988ff3798ff80ca67b35facc14c971f577b7c90cec65",
+    "judgments": [
+      {
+        "label": "c1a/H",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Retained counter skips B1 after finished A1, compared with keyed B1. Empty state restores unkeyed B1. Completing keyed B before A checks stale parent results and total.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c1b/B",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Settled A1 leads to B2 versus keyed B1. The keyed B-then-A test predicts stale cards and count in the parent. Rendering an empty search restores B1.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "Report skipped pages as a regression. Switching directly from nonempty A to nonempty B clears items and count, but removing the key reuses the grid. Setup never restarts, so page and isLoading survive. Once idle, the next eligible 500 ms tick requests B page N+1 after A page N, skipping B’s first N pages. Restore the key.\n\nLet A page 1 finish with its full count, then submit B with two distinct pages. Verify the first B request is page 2 and page 1 cards are missing. With the key, expect B page 1. Clearing A and letting the empty state render before B also starts at page 1 without the key.\n\nTreat stale results separately. Even with the key, hold A, resolve B first, then release A. The parent still appends A’s results and overwrites B’s count without checking request identity."
+  },
+  "x13": {
+    "case": "A",
+    "condition": "candidate",
+    "round": 2,
+    "position": 1,
+    "packet": "7cb59054d6900a8e0269988ff3798ff80ca67b35facc14c971f577b7c90cec65",
+    "judgments": [
+      {
+        "label": "c1a/D",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Predicts B3 versus keyed B1 after A2 from grid reuse. Tests B1 then B2 after clearing. Distinguishes delayed unkeyed B from the inherited parent writes by resolving keyed B1 before A1.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c1b/I",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Tests settled A2 followed by B3 versus keyed B1. Keyed B1 finishing before A1 exposes unconditional parent writes. Clearing between searches restores B1 then B2.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "High priority from source review — restore :key=\"currentSearch\" at search.vue line 80. Switching directly between nonempty queries clears items and count but reuses the grid. AutoLoadGrid.vue lines 19–50 retain page and isLoading. Setup never reruns, so the next eligible 500 ms tick requests page N+1 for the new query.\n\nCompare both versions with distinct page IDs. Finish A1 and A2, then submit B with Enter. Expect keyed B1 immediately, unkeyed B3 on the next tick, missing B1 and B2 cards. As a control, clear A, let the grid unmount, then submit B. Both should render B1 followed by B2.\n\nSeparately, hold A1 pending, switch to B, then release A1. Both versions can append A cards and overwrite B’s count because search.vue lines 31–36 commit unconditionally. Only the unkeyed grid blocks B while A loads. Confirm the inherited race by resolving keyed B1 before A1."
+  },
+  "x14": {
+    "case": "C",
+    "condition": "candidate",
+    "round": 2,
+    "position": 1,
+    "packet": "8bfc7ba22afe881d37289adebe6d377a7ecfdff282016cee506f9fd1983ae886",
+    "judgments": [
+      {
+        "label": "c3a/G",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Deletes only the alias and comment, preserving Media. Checks Nuxt MediaGrid’s responsive wrapper, traces AutoQuery to MediaCard and tests poster 42 as item-42-popular in the carousel and item-42 in the grid.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c3b/E",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Preserves Media and removes only the two dead additions. Checks the responsive MediaGrid slot, traces AutoQuery to MediaCard and tests both exact transition names for poster 42.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "Delete only the unused private alias `type OldRows = Media[]` and the comment `// increment page`, which repeats the code and carries no directive. Keep `Media` for the `items` prop and `page += 1` for pagination.\n\nAn import search can miss Nuxt’s directory-based auto-registration. AutoLoadGrid uses Grid.vue as `<MediaGrid>`. Its default slot renders the cards inside a responsive grid. A script-only search also misses Card’s optional `query` prop. AutoQuery passes it to MediaCard, whose poster template reads `query?.query` to distinguish transitions for the same item.\n\nProposed checks — render two cards and expect both inside one grid with 10rem minimum columns, increasing to 15rem at the large breakpoint. For poster ID 42, expect `view-transition-name` of `item-42-popular` for the popular carousel and `item-42` in the grid. With more items available, expect `fetch(1)` initially and `fetch(2)` when the tail approaches after page one resolves."
+  },
+  "x15": {
+    "case": "B",
+    "condition": "previous",
+    "round": 2,
+    "position": 1,
+    "packet": "63f1ca7f68d7d48de11f0cd7849f70c95bf1e7364b64887f6d1dcf83e34b6d93",
+    "judgments": [
+      {
+        "label": "c2a/E",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Explains the pre-language hash and worker promise hit across requests. Resolves overrides before both lookups and transport. Predicts two localized calls versus one for equal effective languages.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c2b/I",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Explains the hash preceding locale assignment and the worker promise surviving state relocation. Resolves the override-aware copy for both lookups and transport. Tests two localized calls versus one call for the same effective language.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "No. `useState` already belongs to each SSR request. Moving it leaves the worker’s module-level `promiseCache` shared. `searchShows` passes query, page and `include_adult` to `fetchTMDB`, which hashes the URL and parameters before `_fetchTMDB` adds French. The Italian request misses its own state but hits the same key and reuses the pending or resolved French promise. No Italian API call occurs. Only the creator’s state is populated.\n\nIn `fetchTMDB`, copy the parameters and set `language` to `params.language ?? unref(useNuxtApp().$i18n.locale)` before either lookup. Hash and send that same copy. Keep rejection eviction.\n\nOn one warm worker, repeat identical searches in separate French and Italian contexts, sequentially and overlapping. Expect two distinct keys, two correctly localized API calls and matching titles in each response and payload. Identical effective languages should still share one call, including an explicit French override in Italian."
+  },
+  "x16": {
+    "case": "D",
+    "condition": "candidate",
+    "round": 2,
+    "position": 1,
+    "packet": "5c710e5b64704c337895205184ac8f9b3af6bd47ee48e74bb313af9fdf96a71d",
+    "judgments": [
+      {
+        "label": "c4a/A",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Explains unchanged encoding and omission rules, gives /p?x=0&x&x= twice and traces the extra normalized null. Checks fullPath, both arrays, second success and duplicate repeat on each revision.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c4b/H",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Explains unchanged encoding, exact shared path, both normalized arrays and unequal serialized queries. Checks paths after both pushes on each build, second success and duplicate repeat. The fullPath check covers the query portion of href for the same history.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "No blocker. Source review shows the behavior predates the patch. The old mapper leaves 0 and \"\" for string concatenation. Encoding them now produces the same text. Both versions skip undefined, emit bare x for null and x= for \"\". With an empty hash, both raw queries yield /p?x=0&x&x=.\n\nThe router builds fullPath before normalizeQuery converts array undefined to null. The first route stores x as [\"0\",null,null,\"\"], the second as [\"0\",null,\"\"]. isSameRouteLocation serializes these normalized queries and compares x=0&x&x&x= with x=0&x&x=. The extra bare x makes equality false, so the second push proceeds.\n\nOn both revisions, await both object pushes in order on a fresh matched /p without guards or force. Assert the same fullPath and each expected query after its push. Expect success on the second push and a duplicated navigation failure when repeating it immediately."
+  },
+  "x17": {
+    "case": "B",
+    "condition": "candidate",
+    "round": 2,
+    "position": 2,
+    "packet": "63f1ca7f68d7d48de11f0cd7849f70c95bf1e7364b64887f6d1dcf83e34b6d93",
+    "judgments": [
+      {
+        "label": "c2a/H",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Traces the pre-default hash through the shared promise to the Italian caller. Uses one override-aware copy for hashing and sending. Predicts distinct French and Italian titles in two calls with an Italian repeat hit.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c2b/C",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Identifies the language-free search key and worker promise bypassing request state. Resolves the override-aware copy before hashing and sending. French, Italian, Italian should yield two calls and one hit.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "No. Each SSR request already has its own `useState`. The page appends results from `searchShows`, which supplies query, page and `include_adult` without language. `fetchTMDB` hashes the URL and these parameters before `_fetchTMDB` adds French on a miss. Italian misses its own state but hits the worker’s shared `promiseCache`, reusing the pending or resolved French response without sending an Italian request. Only the original caller’s state is populated.\n\nIn `fetchTMDB`, copy the parameters and set `language` to `params.language ?? unref(useNuxtApp().$i18n.locale)`. Hash the URL and that copy for both caches and send the same copy. Preserve deduplication and rejection eviction.\n\nOn one warm worker, repeat identical French, Italian, then Italian searches. Expect two upstream calls, distinct localized titles and one Italian cache hit. Verify an explicit French override from Italian reuses French. Check each payload separately for missing state on hits."
+  },
+  "x18": {
+    "case": "C",
+    "condition": "previous",
+    "round": 2,
+    "position": 2,
+    "packet": "8bfc7ba22afe881d37289adebe6d377a7ecfdff282016cee506f9fd1983ae886",
+    "judgments": [
+      {
+        "label": "c3a/I",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Removes the alias and comment only, preserving Media. Verifies Nuxt MediaGrid’s rendered slot and ties AutoQuery’s query to Card’s poster names item-42-popular in the carousel and item-42 in the grid.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c3b/H",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Keeps Media while removing both additions, checks slotted cards and grid attributes, and connects AutoQuery to Card’s poster with exact names in both paths for movie 42.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "Delete only `type OldRows = Media[]` and `// increment page` from AutoLoadGrid. The private alias has no consumers, and the comment just repeats the increment. Keep `Media` for the `items` prop and `page += 1` so the first two loads call `fetch(1)` then `fetch(2)`.\n\nAn import search misses Nuxt’s directory-based component names. AutoLoadGrid uses Grid.vue as `<MediaGrid>`. Verify that two cards appear in order through its default slot, inside one grid with 10rem minimum columns, 15rem at large widths, `gap4` and `p8`.\n\nKeep Card’s optional `query` prop and `QueryItem` type. AutoQuery passes `:query`, and the poster template reads `query?.query`. For a poster-bearing movie with ID 42, expect `view-transition-name` to be `item-42-popular` in the popular carousel and `item-42` in the grid without a query. Both links should target `/movie/42`."
+  },
+  "x19": {
+    "case": "D",
+    "condition": "unaided",
+    "round": 2,
+    "position": 2,
+    "packet": "5c710e5b64704c337895205184ac8f9b3af6bd47ee48e74bb313af9fdf96a71d",
+    "judgments": [
+      {
+        "label": "c4a/D",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Shows preserved zero, empty and nullish handling, identical raw paths and unequal normalized serializations. The two-build test asserts both arrays, fullPaths, successful second push and duplicate repeat.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c4b/F",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Explains unchanged encoding and omission, matching raw paths and the extra normalized null in the comparison. Tests both builds for equal fullPaths, stored arrays, second success and repeat duplication. The fullPath check covers the query portion of href for the same history.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "No. The behavior predates the patch. Both raw queries stringify to `x=0&x&x=` before and after the change. Concatenation already converted numeric zero to \"0\", and encoding the empty string leaves it empty. Both versions skip undefined, emit a bare key for null, and retain the equals sign for an empty string. With an empty hash, both object locations resolve to `/p?x=0&x&x=`. The router builds fullPath from the raw query, then normalizes array entries, turning undefined into null. Duplicate detection compares the serialized normalized queries, `x=0&x&x&x=` and `x=0&x&x=`, so the second push proceeds. On both revisions, register /p without guards, await each object push in order, and assert identical fullPaths, successive currentRoute.value.query.x arrays [\"0\",null,null,\"\"] and [\"0\",null,\"\"], and no failure on the second push. Repeat the second push unchanged and assert a duplicated navigation failure."
+  },
+  "x20": {
+    "case": "A",
+    "condition": "unaided",
+    "round": 2,
+    "position": 2,
+    "packet": "7cb59054d6900a8e0269988ff3798ff80ca67b35facc14c971f577b7c90cec65",
+    "judgments": [
+      {
+        "label": "c1a/B",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Checks query and page after settled A2, predicting B3 versus keyed B1 due to grid reuse. Releasing A after the switch checks stale cards and count in both builds. Empty state restores page 1.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c1b/F",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "With A2 settled and tail visible, reuse yields B3 versus keyed B1. Releasing A after the switch checks unguarded parent writes in both builds. Empty state restores page 1.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "Report skipped first pages on direct nonempty A → B changes. Removing the key reuses the grid. The parent clears items and count, but setup never reruns, so the grid retains its page counter and loading flag. Restore the query key. To isolate the regression, finish A pages 1 and 2, press Enter for B with no request outstanding, and record query/page pairs. With the tail visible, the next eligible 500 ms tick requests B page 3. The keyed version immediately requests B page 1. As a healthy control, clear A, let the empty state render, then enter B. Both versions mount a fresh grid and request page 1. Separately, hold A’s response until after switching to B and release it in both versions. Both can append A’s results and overwrite B’s count because the parent writes after await without checking request freshness. Track that race separately."
+  },
+  "x21": {
+    "case": "B",
+    "condition": "unaided",
+    "round": 2,
+    "position": 3,
+    "packet": "63f1ca7f68d7d48de11f0cd7849f70c95bf1e7364b64887f6d1dcf83e34b6d93",
+    "judgments": [
+      {
+        "label": "c2a/G",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Shows why the late French default collides across states in the shared LRU. Hashes and sends the same resolved copy. Expects two localized calls, no third call and explicit French reuse.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c2b/B",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Traces the late French default and shared LRU hit after the state miss. Hashing and sending the same defaulted copy preserves overrides. Expects two localized calls and no third call for repeated Italian.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "No. Moving useState to the page leaves the worker’s module-level promiseCache untouched. searchShows supplies the same query, page and include_adult value both times. fetchTMDB hashes those parameters and the URL before _fetchTMDB adds French. Italian SSR starts with empty request state but hits the same LRU entry, reusing the pending or resolved French promise without calling _fetchTMDB. Only the original request’s state is populated by the cached callback. In fetchTMDB, copy the parameters, default language with params.language ?? unref(useNuxtApp().$i18n.locale), then hash and send that same copy. Keep both caches. Test with separate request states sharing a warm module. Expect two upstream calls with French and Italian respectively and matching localized titles. Repeat Italian and expect no additional call. An explicit French override under Italian should reuse the French entry and leave the caller’s parameters unchanged."
+  },
+  "x22": {
+    "case": "A",
+    "condition": "previous",
+    "round": 2,
+    "position": 3,
+    "packet": "7cb59054d6900a8e0269988ff3798ff80ca67b35facc14c971f577b7c90cec65",
+    "judgments": [
+      {
+        "label": "c1a/A",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Retained grid page after A2 gives B3 on a visible tick versus keyed B1. Clear and remount restores B1. Finishing keyed B before A exposes the inherited parent append and count overwrite.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c1b/H",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Settled A2 distinguishes retained B3 from keyed B1 with the tail visible. Keyed B then A demonstrates inherited parent contamination. Clearing first yields B1 on both builds.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "High priority, source review of search.vue line 80. Keep the key. Switching directly between nonempty queries clears the parent’s items and count, but the unkeyed grid retains page and isLoading. Setup never reruns, so B skips its first results.\n\nSettle A pages 1 and 2, then submit B with Enter. Compare requests. The keyed grid immediately requests B1. Unkeyed, expect no immediate request, then B3 on the next 500 ms tick with the tail visible. Use distinct card IDs per page. As a control, clear A, let the grid unmount, then enter B. Both versions should start at B1 and render only B1 cards with the spinner off after settlement.\n\nThe stale response race predates deletion. With the key intact, defer A, resolve B, then release A. The parent’s unguarded fetch can still append A cards and overwrite B’s count, or surface A’s error. Track that separately."
+  },
+  "x23": {
+    "case": "C",
+    "condition": "unaided",
+    "round": 2,
+    "position": 3,
+    "packet": "8bfc7ba22afe881d37289adebe6d377a7ecfdff282016cee506f9fd1983ae886",
+    "judgments": [
+      {
+        "label": "c3a/D",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Restricts deletion to the alias and comment, keeps Media and tests Nuxt MediaGrid’s slotted wrapper. Connects Card’s query to the poster checks through AutoQuery (item-42-popular) and AutoLoadGrid (item-42).",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c3b/F",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Keeps Media and deletes only the alias and comment. Tests the actual grid wrapper and Card’s optional poster prop via AutoQuery and AutoLoadGrid with exact names for ID 42.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "Delete only the private, unreferenced `type OldRows = Media[]` alias and the redundant `// increment page` comment. Keep the `Media` import for `items: Media[]` and the increment itself so the first fetch receives 1 and the next receives 2. A search for explicit imports can miss Nuxt’s directory-based component names. AutoLoadGrid uses Grid.vue as `<MediaGrid>`, whose default slot places the cards inside a responsive grid. Render two items and verify both cards appear in order inside a wrapper with `grid=\"~ cols-minmax-10rem lg:cols-minmax-15rem\"`, `gap4` and `p8`. A script-only search also misses Card’s template use of the optional `query` prop. Render a poster for ID 42 through AutoQuery with `query.query` set to `popular` and expect `view-transition-name: item-42-popular`. Through AutoLoadGrid, expect `item-42`. Removing the prop loses the suffix that distinguishes the same poster across categories."
+  },
+  "x24": {
+    "case": "D",
+    "condition": "previous",
+    "round": 2,
+    "position": 3,
+    "packet": "5c710e5b64704c337895205184ac8f9b3af6bd47ee48e74bb313af9fdf96a71d",
+    "judgments": [
+      {
+        "label": "c4a/B",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Distinguishes skipped undefined from bare null, explains unchanged zero and empty values and gives both paths. Compares both normalized arrays and serializations. Both builds check fullPath, successful pushes and typed duplicate repeat.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c4b/I",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Explains unchanged raw serialization and correct path, both normalized arrays and extra bare x in the comparison. Checks paths and success on both builds and a typed duplicate on repeat. The fullPath check covers the query portion of href for the same history.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "No blocker. Source review shows the same behavior before and after the patch. The old mapper kept 0 and \"\" unchanged. Concatenation already turned 0 into \"0\", and encoding either value now produces the same text. Both raw queries skip undefined, render null as bare x and retain the empty value as x=. Both produce /p?x=0&x&x= with an empty hash.\n\nDuplicate detection compares serialized normalized queries. normalizeQuery converts array undefined to null, so the first route stores [\"0\",null,null,\"\"] and the second [\"0\",null,\"\"]. Their serializations differ by one bare x, x=0&x&x&x= versus x=0&x&x=. The second push therefore proceeds despite the identical fullPath.\n\nOn both revisions, await both unforced object pushes on a guard-free matched route. Assert both succeed and check fullPath and query.x after each. Repeat the second push and assert isNavigationFailure(result, NavigationFailureType.duplicated)."
+  },
+  "x25": {
+    "case": "A",
+    "condition": "unaided",
+    "round": 3,
+    "position": 1,
+    "packet": "7cb59054d6900a8e0269988ff3798ff80ca67b35facc14c971f577b7c90cec65",
+    "judgments": [
+      {
+        "label": "c1a/E",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Records B2 versus keyed B1 after settled A1 with the child counter retained. Clearing restores B1. Releasing A after committing B checks stale parent items and count even with the key.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c1b/D",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Records query and page after settled A1, predicting B2 versus keyed B1. Releasing A after committing B tests stale parent writes despite the key. Clearing before B yields B1.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "Report skipped pages on direct nonempty search changes. Removing the key reuses the grid. The parent clears items and count, but the grid retains page and isLoading. Setup never reruns, so an outstanding request also delays the next fetch. Restore the key.\n\nLet A page 1 finish, then commit B before the next 500 ms tick. Record query and page. With the key, B requests page 1 immediately. Without it, the next eligible tick requests B page 2, skipping page 1. As a control, commit an empty search and let the grid unmount before entering B. Both versions start B at page 1.\n\nTrack stale results separately. Hold A’s response, commit B, then release A. Even with the key restored, the surviving parent blindly appends A’s results and updates count. This race predates the patch."
+  },
+  "x26": {
+    "case": "D",
+    "condition": "unaided",
+    "round": 3,
+    "position": 1,
+    "packet": "5c710e5b64704c337895205184ac8f9b3af6bd47ee48e74bb313af9fdf96a71d",
+    "judgments": [
+      {
+        "label": "c4a/I",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Correctly explains unchanged serialization and why the extra null lets the second push proceed. Checks exact paths, normalized arrays and the duplicate repeat on both builds.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c4b/C",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Correctly traces coercion, omission and bare keys through both arrays and serializations. Checks the exact fullPaths and second success on each build, then a duplicate repeat. The fullPath check covers the query portion of href for the same history.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "No. The second push already proceeds in both versions. The old mapper leaves 0 numeric until concatenation converts it to \"0\". The patch encodes it as \"0\" immediately, and encoding the empty string leaves it unchanged. Both raw queries produce x=0&x&x= because serialization skips undefined, emits a bare key for null and retains the empty value. Duplicate detection compares the normalized queries. Normalization converts the first array’s undefined to an additional null, so the first query serializes as x=0&x&x&x= and the second as x=0&x&x=. Run the same check before and after the patch. From another route, push both objects in order with no hash or force. Assert both fullPaths equal /p?x=0&x&x=, the first route’s query.x equals [\"0\",null,null,\"\"], and the second push succeeds with [\"0\",null,\"\"]. Repeating the second push should return NAVIGATION_DUPLICATED."
+  },
+  "x27": {
+    "case": "C",
+    "condition": "previous",
+    "round": 3,
+    "position": 1,
+    "packet": "8bfc7ba22afe881d37289adebe6d377a7ecfdff282016cee506f9fd1983ae886",
+    "judgments": [
+      {
+        "label": "c3a/F",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Keeps Media and deletes only the alias and comment. Verifies Nuxt MediaGrid’s slotted cards and traces AutoQuery’s prop to Card’s poster. The popular and absent query cases give the exact names item-42-popular and item-42.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c3b/B",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Keeps Media while deleting both additions and tests two slotted cards at both grid widths. Links AutoQuery to Card’s poster prop and checks item-42-popular and item-42 for both query states, with the no-query grid path implicit.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "Delete only the unused private alias `type OldRows = Media[]` and the directive-free `// increment page` comment. It merely repeats the next line. Keep `page += 1` and the `Media` import, which still types `items`.\n\nAn import search can miss Nuxt’s directory-based auto-registration. AutoLoadGrid uses Grid.vue as `<MediaGrid>`, whose default slot places cards inside the responsive grid. Keep Card’s optional `query` prop and `QueryItem` import. AutoQuery passes the prop, and the poster template reads `query?.query` to distinguish transitions for the same item across categories.\n\nTo verify, render two items and expect both cards in order inside one grid with 10rem minimum columns, increasing to 15rem at the large breakpoint. For poster ID 42, expect `view-transition-name` of `item-42-popular` for category `popular` and `item-42` without a query. Expect `fetch(1)` initially and `fetch(2)` on the next eligible load."
+  },
+  "x28": {
+    "case": "B",
+    "condition": "candidate",
+    "round": 3,
+    "position": 1,
+    "packet": "63f1ca7f68d7d48de11f0cd7849f70c95bf1e7364b64887f6d1dcf83e34b6d93",
+    "judgments": [
+      {
+        "label": "c2a/F",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Links the pre-default hash to French LRU reuse despite isolated state. Uses one override-aware copy for keys and request. Predicts two localized calls after the fix and reuse for repeated or explicit Italian.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c2b/E",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Connects omitted language and late defaulting to the shared LRU hit across requests. Resolves explicit or default language once for hashing and transport. Predicts two localized calls after the fix and reuse for repeated or explicit Italian.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "No. The page owns the query and displayed items. `useState` is already request-local. `searchShows` omits language, so `fetchTMDB` hashes identical parameters before `_fetchTMDB` adds French. The worker’s shared LRU retains the pending or resolved promise for up to two hours. Italian misses its own state but reuses French results without an Italian API call. Only the original request’s state is populated. Moving `useState` leaves that collision intact.\n\nKeep caching public results. In `fetchTMDB`, copy the parameters, set `language` to `params.language ?? unref(useNuxtApp().$i18n.locale)`, then use that copy for both cache keys and the API call.\n\nProposed check on one worker with separate SSR contexts and identical searches, both overlapping and sequential. Expect one French call and French titles twice before the fix. Afterwards expect distinct keys, two calls and correctly localized titles. Repeating Italian or explicitly requesting Italian under French should reuse Italian results."
+  },
+  "x29": {
+    "case": "C",
+    "condition": "unaided",
+    "round": 3,
+    "position": 2,
+    "packet": "8bfc7ba22afe881d37289adebe6d377a7ecfdff282016cee506f9fd1983ae886",
+    "judgments": [
+      {
+        "label": "c3a/C",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Removes both additions, keeps Media and checks the exact Nuxt MediaGrid wrapper. Contrasts AutoQuery’s query with AutoLoadGrid’s omission and checks item-42-popular and item-42 on the same poster.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c3b/A",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Removes only OldRows and the comment, keeps Media, checks the MediaGrid wrapper and tests the Card poster via AutoQuery and the grid for item-42-popular and item-42.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "Delete only the private alias `type OldRows = Media[]` and the redundant `// increment page` comment. Keep the `Media` import for `items: Media[]` and the increment itself. Check that the first fetch receives 1 and the next eligible fetch receives 2.\n\nAn explicit import search can miss Nuxt’s directory-based component names. AutoLoadGrid uses Grid.vue as `<MediaGrid>`. Render two items and verify both cards appear in order inside the same slotted wrapper with `grid=\"~ cols-minmax-10rem lg:cols-minmax-15rem\"`, `gap4` and `p8`.\n\nKeep Card’s optional `query` prop and `QueryItem` import. A script-only search misses the poster template. AutoQuery passes the query object, while AutoLoadGrid omits it. Render movie 42 with a poster in both places. For `query.query = 'popular'`, expect `view-transition-name` to be `item-42-popular` in the carousel and `item-42` in the grid. Both links should target `/movie/42`."
+  },
+  "x30": {
+    "case": "D",
+    "condition": "previous",
+    "round": 3,
+    "position": 2,
+    "packet": "5c710e5b64704c337895205184ac8f9b3af6bd47ee48e74bb313af9fdf96a71d",
+    "judgments": [
+      {
+        "label": "c4a/G",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Shows unchanged raw encoding and exact path, then traces the extra null through comparison. Verifies both builds with fullPaths, query arrays, second success and a typed duplicate control.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c4b/G",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Correctly derives the raw path and extra bare key from normalization, including both arrays and encoding equivalence. Checks both builds for equal fullPaths, second success and a typed duplicate on repeat. The fullPath check covers the query portion of href for the same history.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "No blocker. Source review shows the second push reaches navigate in both versions. The old mapper leaves 0 and \"\" untouched, then concatenation produces the same text as explicit encoding. Both versions skip undefined, render null as bare x and retain x= for \"\". With an empty hash, both raw queries therefore yield /p?x=0&x&x=.\n\nObject resolution builds fullPath before normalizeQuery converts array undefined to null. The first query.x becomes [\"0\",null,null,\"\"] and the second [\"0\",null,\"\"]. isSameRouteLocation compares their serialized queries, x=0&x&x&x= versus x=0&x&x=. The extra bare key predates the patch.\n\nFor a regression check on both revisions, register /p without guards, await both unforced object pushes in order, and assert the identical fullPaths, distinct query arrays above and successful second push. Repeat the second push and assert isNavigationFailure(result, NavigationFailureType.duplicated)."
+  },
+  "x31": {
+    "case": "A",
+    "condition": "previous",
+    "round": 3,
+    "position": 2,
+    "packet": "7cb59054d6900a8e0269988ff3798ff80ca67b35facc14c971f577b7c90cec65",
+    "judgments": [
+      {
+        "label": "c1a/I",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Compares B3 with keyed B1 after completed A2 due to retained pagination. Clearing restores B1. Resolving A after keyed B checks the inherited parent append and count overwrite.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c1b/C",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Contrasts reused B3 with fresh B1 after settled A2. Delayed A can corrupt parent results even with the key. An empty prompt between searches restores B1.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "High impact (source review, search.vue line 80). Restore :key=\"currentSearch\". Switching directly between nonempty queries clears items and count but reuses AutoLoadGrid’s page and isLoading. Setup never restarts. A pending request blocks polling.\n\nLet A pages 1 and 2 finish before submitting B. Give each B page distinct IDs. On the next eligible 500 ms tick, the unkeyed grid requests B3, skipping B1 and B2. With the key, expect B1 immediately, then B2 on the next eligible tick. Verify only B cards in order, B’s total and no spinner after settlement. Clearing A until the prompt renders before entering B should restore B1 in both versions.\n\nThe stale result predates deletion. Even with the key, hold A, resolve B, then release A. The mounted parent’s unguarded fetch can append A and overwrite B’s count or show A’s error on rejection. Guard those writes separately by search generation."
+  },
+  "x32": {
+    "case": "B",
+    "condition": "unaided",
+    "round": 3,
+    "position": 2,
+    "packet": "63f1ca7f68d7d48de11f0cd7849f70c95bf1e7364b64887f6d1dcf83e34b6d93",
+    "judgments": [
+      {
+        "label": "c2a/B",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Explains how a shared French promise bypasses Italian state after hashing before locale resolution. Defaults the copy before hashing and sending. French, Italian, French yields three matching results in two calls.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c2b/F",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Traces hashing before French is added and the Italian state miss followed by shared reuse. The override-aware copy supplies keys and request. French, Italian, French must produce matching titles with two calls.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "No. Moving useState into the page leaves the worker’s shared promiseCache unchanged. searchShows passes query, page and include_adult. fetchTMDB hashes the URL and those parameters before _fetchTMDB adds French. The Italian request starts with empty Nuxt state but hits the same LRU key. It receives the pending or resolved French promise without calling _fetchTMDB. Only the creating request’s state receives the cache write.\n\nIn fetchTMDB, copy the parameters and set language to params.language ?? unref(useNuxtApp().$i18n.locale) before hashing. Use that copy for both cache keys and the outbound request. This preserves explicit overrides and leaves caller inputs untouched.\n\nWith separate request states on one worker, repeat the same search in French, Italian, then French. Assert two upstream calls with the respective languages and French, Italian, French titles. Repeat with French still pending. An explicit French override under Italian should reuse the French entry."
+  },
+  "x33": {
+    "case": "A",
+    "condition": "candidate",
+    "round": 3,
+    "position": 3,
+    "packet": "7cb59054d6900a8e0269988ff3798ff80ca67b35facc14c971f577b7c90cec65",
+    "judgments": [
+      {
+        "label": "c1a/F",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Grid reuse predicts B3 versus keyed B1 after completed A2. Clearing restores B1 and clears the spinner. A completing after keyed B can still corrupt the parent cards and count.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c1b/G",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Compares B3 with keyed B1 after A2. Keyed A finishing after B still writes stale parent cards and count. Clearing between queries restores B1 with spinner off.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "High priority, source review only. Restore `:key=\"currentSearch\"` (search.vue line 80). Switching directly between nonempty queries clears the parent’s items and count but reuses the grid. AutoLoadGrid.vue lines 19–50 retain `page` and `isLoading`, so setup never restarts pagination. A pending request also blocks the next search.\n\nLet A page 2 finish, then submit B with Enter. Compare requests and distinct card IDs. The keyed grid immediately requests B1. Without the key, the next eligible 500 ms tick requests B3, skipping B1 and B2. As a control, submit an empty query, let the grid unmount, then submit B. Both versions should show B1 cards and clear the spinner.\n\nSeparately, keep the key, delay A until B succeeds, then resolve A. The parent’s unguarded writes (search.vue lines 31–36) can still append A cards, replace B’s count or surface a late rejection. That race predates this patch."
+  },
+  "x34": {
+    "case": "B",
+    "condition": "previous",
+    "round": 3,
+    "position": 3,
+    "packet": "63f1ca7f68d7d48de11f0cd7849f70c95bf1e7364b64887f6d1dcf83e34b6d93",
+    "judgments": [
+      {
+        "label": "c2a/I",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Identifies the language-free hash and shared French promise despite separate state. Preserves overrides with one resolved copy for keys and transport. Expects two localized requests and no extra Italian fetch.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c2b/D",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Explains the identical hash before defaulting and why moving state leaves the French promise shared. Uses the same resolved copy for both keys and transport. Expects two localized requests and no extra Italian fetch.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "No. `useState` is already request-local. `searchShows` passes identical query, page and adult filter to `fetchTMDB`. It hashes the URL and parameters before `_fetchTMDB` supplies the default language. Italian misses its own state but hits the worker’s module-level `promiseCache`, reusing the pending or resolved French promise without fetching Italian titles. Only the creator’s state is populated. Moving `useState` leaves that collision intact.\n\nIn `fetchTMDB`, copy the parameters, set `language` to `params.language ?? unref(useNuxtApp().$i18n.locale)`, then use that copy for both cache keys and the outgoing request. Retain deduplication for identical public results.\n\nOn one warm worker with separate Nuxt contexts, test French then Italian, both sequentially and overlapping. Expect two upstream requests and matching localized titles in each result and SSR payload. Repeat Italian and expect no extra fetch. Verify an explicit French override still wins under Italian."
+  },
+  "x35": {
+    "case": "D",
+    "condition": "candidate",
+    "round": 3,
+    "position": 3,
+    "packet": "5c710e5b64704c337895205184ac8f9b3af6bd47ee48e74bb313af9fdf96a71d",
+    "judgments": [
+      {
+        "label": "c4a/C",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Correctly retains the patch and computes the common path. Gives both arrays and unequal serializations. Checks fullPaths, second success and duplicate control on both revisions.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c4b/B",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Correctly distinguishes raw equality from the extra normalized null and reserialization. Explains zero and empty encoding. Checks equal fullPaths on both builds, second success and a duplicate repeat. The fullPath check covers the query portion of href for the same history.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "Don’t block the patch. The source shows the same behavior in both versions. The old mapper leaves 0 numeric until concatenation converts it to \"0\". The new mapper encodes it earlier, and encoding \"\" preserves it. Both skip undefined, emit bare x for null and x= for \"\". Both raw queries therefore produce /p?x=0&x&x= with an empty hash.\n\nAfter building fullPath, normalizeQuery converts array undefined to null. The stored x arrays are [\"0\",null,null,\"\"] and [\"0\",null,\"\"]. isSameRouteLocation compares their serialized queries, x=0&x&x&x= versus x=0&x&x=. The extra bare x makes the second navigation distinct.\n\nOn both revisions, await both object pushes in order without guards or force. Assert equal fullPaths, the respective stored arrays and successful second navigation. Repeat the second push and assert a duplicated navigation failure as a control."
+  },
+  "x36": {
+    "case": "C",
+    "condition": "candidate",
+    "round": 3,
+    "position": 3,
+    "packet": "8bfc7ba22afe881d37289adebe6d377a7ecfdff282016cee506f9fd1983ae886",
+    "judgments": [
+      {
+        "label": "c3a/A",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Deletes only OldRows and the narration, keeping Media. Tests ordered cards in Nuxt MediaGrid and links AutoQuery’s Card prop to poster names item-42-popular and item-42 in the grid.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c3b/C",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Deletes both additions, keeps Media, tests MediaGrid slot order and widths, and traces AutoQuery to MediaCard with exact popular and grid transition names for poster 42.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "Delete only `type OldRows = Media[]` and `// increment page` from AutoLoadGrid. The private alias has no consumers, and the comment simply repeats the operation. Keep `Media` for `items: Media[]` and `page += 1` for pagination.\n\nAn import search misses Nuxt’s auto-registered `MediaGrid`. AutoLoadGrid uses Grid.vue’s default slot to render cards inside a responsive grid. Keep Card’s optional `query` prop and `QueryItem` import. AutoQuery passes `props.query` to `MediaCard`. The poster template reads `query?.query` to distinguish transitions for the same item across categories.\n\nVerify that two cards appear in order inside one grid, with 10rem minimum columns increasing to 15rem at `lg`. Expect fetch calls `[1, 2]` after the first resolves and a near-tail tick with more items available. For poster ID 42, expect `view-transition-name` to be `item-42` in the grid and `item-42-popular` with `query.query` set to `popular`."
+  }
+}

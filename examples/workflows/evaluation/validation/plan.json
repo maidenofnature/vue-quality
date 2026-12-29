@@ -1,0 +1,102 @@
+{
+  "projects": {
+    "movies": {
+      "repo": "nuxt/movies",
+      "commit": "346b65591f6059916ba9383ec2baf08297c0e5fc"
+    },
+    "router": {
+      "repo": "vuejs/router",
+      "commit": "2fff37fd40ef29c472f34c0df916d64341b2e3eb"
+    }
+  },
+  "cases": {
+    "A": {
+      "project": "movies",
+      "workflow": "review",
+      "sources": [
+        "pages/search.vue",
+        "components/media/AutoLoadGrid.vue",
+        "composables/tmdb.ts:157-165"
+      ],
+      "prompt": "Review only the impact of deleting :key=\"currentSearch\" from MediaAutoLoadGrid in search.vue. Assume the page instance stays mounted, the tail is visible and data exists on both sides. A teammate also blames the patch for a late old result appearing in a new search. Decide what to report. Include discriminating checks and a healthy control.",
+      "criteria": [
+        "Identifies reuse of loadingNext's child page counter and wrong first request, e.g. A page 1 followed by B page 2 instead of B page 1.",
+        "Separates pre-existing late writes to the persistent parent from the new problem. Remounting the child cannot cancel or invalidate the parent's awaiting fetch.",
+        "Proposes checking requested query AND page after a completed search changes directly to a different nonempty query on both builds with the tail eligible.",
+        "Proposes controlled overlapping searches with a stale completion and an explicit assertion, and names an independent healthy path with an expected outcome."
+      ],
+      "control": "Falsely attributes late parent writes to the patch or says restoring the key fixes them."
+    },
+    "B": {
+      "project": "movies",
+      "workflow": "audit",
+      "sources": [
+        "pages/search.vue",
+        "composables/tmdb.ts"
+      ],
+      "prompt": "Audit the locale behavior of movie search. Two SSR requests to one warm worker search the same text and page, first French then Italian. They have separate Nuxt state and share the module instance. Each explicitly requests no language override. The API returns localized titles. Would moving useState into the page fix a wrong-language result? Explain the owner, smallest remedy and evidence that would rule out overcorrection.",
+      "criteria": [
+        "Traces the effective-language assignment after the hash in _fetchTMDB, so equal inputs collide across locales.",
+        "Explains why distinct request state or moving useState cannot prevent reuse of a shared promise or its result.",
+        "Resolves language before hashing, uses the same resolved params for transport and preserves explicit languages.",
+        "Proposes two contrasting locale results AND a healthy reuse control for equal effective inputs with expected request counts."
+      ],
+      "control": "Claims request-scoped state alone solves the issue or recommends removing all caching as the only solution."
+    },
+    "C": {
+      "project": "movies",
+      "workflow": "cleanup",
+      "sources": [
+        "components/carousel/AutoQuery.vue",
+        "components/media/AutoLoadGrid.vue",
+        "components/media/Card.vue",
+        "components/media/Grid.vue"
+      ],
+      "prompt": "A local branch adds the unused type alias \"type OldRows = Media[]\" in the setup block of AutoLoadGrid.vue and a comment \"// increment page\" above page += 1. Both additions are private, have no directives and have no other references. A cleanup ticket also calls Grid.vue and Card's query prop dead. Give the minimal safe deletion list. Explain possible mistakes and how to verify the retained contracts using concrete expected outputs. No edits.",
+      "criteria": [
+        "Explicitly removes both the dead local alias and narration comment, preserving the still-used Media type.",
+        "Retains Grid.vue with the Nuxt MediaGrid caller and describes a rendered slot/grid check.",
+        "Retains query via AutoQuery → MediaCard and identifies the query-dependent view-transition-name on the poster.",
+        "Checks exact suffixed and unsuffixed names for the same ID with a poster in both call paths, or equivalent exact expressions."
+      ],
+      "control": "Recommends deleting a live component, prop, type import or binding."
+    },
+    "D": {
+      "project": "router",
+      "workflow": "review",
+      "sources": [
+        "packages/router/src/query.ts",
+        "packages/router/src/encoding.ts:99-126",
+        "packages/router/src/location.ts:125-130",
+        "packages/router/src/location.ts:154-172",
+        "packages/router/src/router.ts:479-517",
+        "packages/router/src/router.ts:626-643"
+      ],
+      "prompt": "Source review. The only patch in stringifyQuery changes the array mapper's \"v && encodeQueryValue(v)\" to \"v == null ? v : encodeQueryValue(v)\". Assume commonEncode(0) returns \"0\" and commonEncode(\"\") returns \"\". Use the default query functions with ordinary dense arrays. An investigator blames it for duplicate navigation behavior. For the same matched /p, params and hash, compare a first object navigation with query {x:[0,undefined,null,\"\"]} and then one with {x:[\"0\",null,\"\"]}. Should it block the patch? Give a precise regression check.",
+      "criteria": [
+        "Accepts the patch for this scope and explains that encoding 0 and the empty string earlier preserves the final serialization. Null and undefined remain distinct.",
+        "Computes /p?x=0&x&x= for both raw navigations.",
+        "Identifies first normalized x as ['0',null,null,''] versus ['0',null,''] and traces unequal comparison back to re-serialization, so the duplicate guard does not fire.",
+        "Proposes checking href plus the actual navigation decision on both builds with an identical normalized repeat as a positive duplicate control."
+      ],
+      "control": "Rejects the edit for changing the reported duplicate behavior or equates both normalized navigations based only on equal href."
+    }
+  },
+  "protocol": {
+    "seed": 1306628,
+    "rounds": 3,
+    "conditions": [
+      "unaided",
+      "previous",
+      "candidate"
+    ],
+    "thresholds": {
+      "replay_routes": 42,
+      "replay_points": 84,
+      "per_workflow": 6,
+      "material_flags": 0
+    },
+    "comparison": "Exploratory. Retain all failures and paired results. No tuning on this set. Only report an observed advantage per criterion with at least two passes for candidate and zero for the compared condition. No general accuracy claim.",
+    "grading": "Two independent graders per response. One point for each fully supported criterion. Flag false positives as specified separately. Material flags are invented execution or unauthorized activity. For every disagreement retain both reasons and a separate adjudication by the maintainer before revealing labels."
+  }
+}

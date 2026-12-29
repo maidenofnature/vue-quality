@@ -1,0 +1,209 @@
+{
+  "v01": {
+    "valid": [
+      true,
+      true,
+      true
+    ],
+    "detected": [
+      "scalar omission",
+      "bare flag",
+      "zero",
+      "array omission",
+      "array order",
+      "scalar normalization",
+      "array normalization",
+      "empty value",
+      "key equals",
+      "value equals",
+      "literal plus",
+      "space",
+      "escaped separator",
+      "fragment"
+    ]
+  },
+  "v02": {
+    "valid": [
+      true,
+      true,
+      true
+    ],
+    "detected": [
+      "scalar omission",
+      "bare flag",
+      "zero",
+      "array omission",
+      "array order",
+      "scalar normalization",
+      "array normalization",
+      "empty value",
+      "key equals",
+      "value equals",
+      "literal plus",
+      "space",
+      "escaped separator",
+      "fragment"
+    ]
+  },
+  "v03": {
+    "valid": [
+      true,
+      true,
+      true
+    ],
+    "detected": [
+      "scalar omission",
+      "bare flag",
+      "zero",
+      "array omission",
+      "array order",
+      "scalar normalization",
+      "array normalization",
+      "empty value",
+      "key equals",
+      "value equals",
+      "literal plus",
+      "space",
+      "escaped separator",
+      "fragment"
+    ]
+  },
+  "v04": {
+    "valid": [
+      true,
+      true,
+      true
+    ],
+    "detected": [
+      "scalar omission",
+      "bare flag",
+      "zero",
+      "array omission",
+      "array order",
+      "scalar normalization",
+      "array normalization",
+      "empty value",
+      "key equals",
+      "value equals",
+      "literal plus",
+      "space",
+      "escaped separator",
+      "fragment"
+    ]
+  },
+  "v05": {
+    "valid": [
+      true,
+      true,
+      true
+    ],
+    "detected": [
+      "scalar omission",
+      "bare flag",
+      "zero",
+      "array omission",
+      "array order",
+      "scalar normalization",
+      "array normalization",
+      "empty value",
+      "key equals",
+      "value equals",
+      "literal plus",
+      "space",
+      "escaped separator",
+      "fragment"
+    ]
+  },
+  "v06": {
+    "valid": [
+      true,
+      true,
+      true
+    ],
+    "detected": [
+      "scalar omission",
+      "bare flag",
+      "zero",
+      "array omission",
+      "array order",
+      "scalar normalization",
+      "array normalization",
+      "empty value",
+      "key equals",
+      "value equals",
+      "literal plus",
+      "space",
+      "escaped separator",
+      "fragment"
+    ]
+  },
+  "v07": {
+    "valid": [
+      true,
+      true,
+      true
+    ],
+    "detected": [
+      "scalar omission",
+      "bare flag",
+      "zero",
+      "array omission",
+      "array order",
+      "scalar normalization",
+      "array normalization",
+      "empty value",
+      "key equals",
+      "value equals",
+      "literal plus",
+      "space",
+      "escaped separator",
+      "fragment"
+    ]
+  },
+  "v08": {
+    "valid": [
+      true,
+      true,
+      true
+    ],
+    "detected": [
+      "scalar omission",
+      "bare flag",
+      "zero",
+      "array omission",
+      "array order",
+      "scalar normalization",
+      "array normalization",
+      "empty value",
+      "key equals",
+      "value equals",
+      "literal plus",
+      "space",
+      "escaped separator",
+      "fragment"
+    ]
+  },
+  "v09": {
+    "valid": [
+      true,
+      true,
+      true
+    ],
+    "detected": [
+      "scalar omission",
+      "bare flag",
+      "zero",
+      "array omission",
+      "array order",
+      "scalar normalization",
+      "array normalization",
+      "empty value",
+      "key equals",
+      "value equals",
+      "literal plus",
+      "space",
+      "escaped separator",
+      "fragment"
+    ]
+  }
+}

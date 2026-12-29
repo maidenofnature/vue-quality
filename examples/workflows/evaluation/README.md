@@ -1,5 +1,7 @@
 # Reproduce the four-project evaluation
 
+Start with the [final ZIP evaluation](validation/). It covers all 44 sessions again, a separate 36-session comparison and machine-checked test design. The earlier trials below have different build identities and scoring protocols.
+
 The [results](../../../docs/evaluation.md) separate source decisions and executable behavior. Agent responses are evidence to assess, never executable input.
 
 ## Prepare the pinned projects
@@ -83,11 +85,11 @@ ZIP compression may differ between platforms. Verify every extracted file agains
 
 The eleven rows in [transfer.json](transfer.json) specify the workflow, project, two-digit packet number, new request and two criteria. Reuse the indicated source packet with its original request **replaced**. Hide the workflow and criteria. Give each condition three fresh sessions with all eleven questions shuffled in each. Ask for about 80 words per answer with a symbol and a proposed check. No code execution. Condition b receives only source, p receives the v1.2.0 tag's combined skill and n receives the candidate. Keep old responses, grades and this repository outside their context.
 
-Shuffle all nine responses separately for each question. Assign labels A–I and retain the key outside the grading context. An independent grader scores the two predefined criteria for each answer. The [comparisons](comparisons.json) retain the labels and per-round scores. Cases inside each of these sessions share context. Report each round and avoid treating the 99 answers as independent samples. Rotating the order of conditions in a future trial would better control for time.
+Shuffle all nine responses separately for each question. Assign labels A–I and retain the key outside the grading context. An independent grader scores the two predefined criteria for each answer. The [comparisons](comparisons.json) retain the labels and per-round scores. Cases inside each of these sessions share context. Report each round and avoid treating the 99 answers as independent samples. The subsequent [comparison](validation/plan.json) rotated condition order and used a fresh context for every question.
 
 ### Runtime record
 
-The [local runtime record](runtime.json) lists Node and browser test names in execution order, suite counts and elapsed times from the Node test runner. The two Nuxt fixtures deliberately share seven test names. Vitest group totals come from its summary. The intentional failures and repeated recovery test have separate fields. They add no new cases to the total.
+Of the 69 entries per browser job, 62 used the browser, five used Node alone and two used HTTP alone. See the [classification](validation/runtime-sources.json). The [local runtime record](runtime.json) lists Node and browser test names in execution order, suite counts and elapsed times from the Node test runner. The two Nuxt fixtures deliberately share seven test names. Vitest group totals come from its summary. The intentional failures and repeated recovery test have separate fields. They add no new cases to the total.
 
 For a matching run, prepare both Nuxt fixtures, all four projects and the historical builds first. Run the search, workflow, guide and IT-Tools suites once on each Node version. Use the same Node version for all three browser engines in the loop. From the repository root run the following.
 

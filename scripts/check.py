@@ -51,7 +51,7 @@ def check_docs():
                 pending.append(link)
     require(visited == set(SKILL.rglob("*.md")), "Unreachable skill document")
     for path in [*ROOT.glob("*.md"), *ROOT.glob("docs/*.md"), *ROOT.glob("examples/*/README.md"),
-                 *ROOT.glob("examples/workflows/evaluation/*.md")]:
+                 *ROOT.glob("examples/workflows/evaluation/**/*.md")]:
         for link in local_links(path):
             require(link.is_relative_to(ROOT), f"Link leaves repository: {link}")
     for path in (ROOT / "README.md", ROOT / "README.fa.md"):
@@ -143,14 +143,14 @@ def check_install(tmp):
     subprocess.run(["git", "init", "-q", cursor], check=True)
     subprocess.run([*run[:-1], cursor, "--agent", "cursor"], env=env, check=True)
     require(files(cursor / ".cursor/skills/vue-quality") == files(SKILL), "Cursor copy differs")
-    subprocess.run([*run[:-1], "--personal"], env=env, check=True)
+    subprocess.run([*run[:-1], "--personal"], env=env, cwd=personal, check=True)
     require(files(personal / ".agents/skills/vue-quality") == files(SKILL), "Personal copy differs")
     legacy = tmp / "legacy"
     old = legacy / ".codex/skills/vue-quality"
     old.mkdir(parents=True)
     (old / "SKILL.md").write_text("Local notes", encoding="utf-8")
     env.update(HOME=str(legacy), CODEX_HOME=str(legacy / ".codex"))
-    require(subprocess.run([*run[:-1], "--personal"], env=env, capture_output=True).returncode == 1, "Damaged install accepted")
+    require(subprocess.run([*run[:-1], "--personal"], env=env, cwd=legacy, capture_output=True).returncode == 1, "Damaged install accepted")
     require(not (legacy / ".agents").exists(), "Created a duplicate personal skill")
     require((old / "SKILL.md").read_text(encoding="utf-8") == "Local notes", "Changed previous install")
     project = tmp / "other-project"

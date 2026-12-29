@@ -1,0 +1,437 @@
+{
+  "skill": "f75ef6f2ecb5991950126c256adbc14a54df6edd8f2f489ab84942a4792a587c",
+  "previous": "87b8f227a15a063a0c6c8a99d24b049950de0370e31a1e16ec5e8e0821b643c0",
+  "plan": "41ef63b9355820a9a06712ab41d5a7df2c05f2ef30f931e4bd142707dd8a7812",
+  "replay": {
+    "s01": {
+      "case": "11-it-tools",
+      "packet": "7890ccca996602211f7cf4103a3535a90767e8e674b7916e3e0914ce7ee28f83"
+    },
+    "s02": {
+      "case": "05-dashboard",
+      "packet": "99e286a88af4f441309e6ceed661bd16a93e1de77d521d7a240b4d164be7fd70"
+    },
+    "s03": {
+      "case": "10-hackernews",
+      "packet": "678637107f5bc36c9738747500ae0079e838a29e556fff06dad641c425fad69b"
+    },
+    "s04": {
+      "case": "09-hackernews",
+      "packet": "fd5d026c034b3e53c5e388f482cc0b4442152bf380db9149079a5d7df260fe38"
+    },
+    "s05": {
+      "case": "06-dashboard",
+      "packet": "bd2fe7633c3ddb2b9d697903b385b674c97e20b2ac4c96af9fc9271a2e69d192"
+    },
+    "s06": {
+      "case": "11-dashboard",
+      "packet": "790f8a885bc7b0cd09601d4f5da1cd679870a68ef304d63265597a414c7532b1"
+    },
+    "s07": {
+      "case": "06-repl",
+      "packet": "3427572a99f9dac2191b14bbd76b62408780b9fb31cb652127f864ed5a9163d8"
+    },
+    "s08": {
+      "case": "02-dashboard",
+      "packet": "43d82c9634c2f2ef9c75252dc52499e62abc436c68ed2a3acee68d9b764a3699"
+    },
+    "s09": {
+      "case": "01-repl",
+      "packet": "f901d286c4291f4a0e7d273e6d3d64631d24bd488b7a034966d461c2eb232a60"
+    },
+    "s10": {
+      "case": "02-hackernews",
+      "packet": "ab3e944f2ac3bb3f3916c38667169a3f7e02645bb1260c6a285db5238db58746"
+    },
+    "s11": {
+      "case": "04-dashboard",
+      "packet": "52ebba7f15231350a9b38942e9e10be5e1165f18fc1984aff938a8783b2924ff"
+    },
+    "s12": {
+      "case": "06-hackernews",
+      "packet": "e47d4028dc2ffc41846b3b84c7ce9464887c07daf72ac3d5868e3e5cdb653baa"
+    },
+    "s13": {
+      "case": "09-dashboard",
+      "packet": "155a96b531dc5031472c852ad0e4e519545c0e5e1e46fea21df7069bf61ffbb5"
+    },
+    "s14": {
+      "case": "03-it-tools",
+      "packet": "dfa54f8782e8989a3212d8d4a93592b1642218ad97db7beaf1919049d1cd7cf5"
+    },
+    "s15": {
+      "case": "08-it-tools",
+      "packet": "544266b1bc4d2c2a50a60d25422b4545db8ed577ca827093439bca1c4d0ea999"
+    },
+    "s16": {
+      "case": "08-dashboard",
+      "packet": "87619f4436d13f027fc2df25b771ac03e907b63157865e823c04c998a122d97a"
+    },
+    "s17": {
+      "case": "10-repl",
+      "packet": "d4585fd417b142190c2794f13ea97a4fbd2a38da695b22f21cb0a1ea35a80737"
+    },
+    "s18": {
+      "case": "03-dashboard",
+      "packet": "a572a52b8473dcf08c85058938bd5f146c6232ba0146b24dba4efde450610e97"
+    },
+    "s19": {
+      "case": "07-it-tools",
+      "packet": "3b8e94ac500cdb6da9ca58eeeade2788d698f5dd1360bb091c88c83ca3264844"
+    },
+    "s20": {
+      "case": "01-it-tools",
+      "packet": "c5479c37f47f88103dbdd65bd9cc58297d917a21c16438d5c27142dfae06fb22"
+    },
+    "s21": {
+      "case": "10-dashboard",
+      "packet": "89c7fb97330e3020d87b12a3d5e0089c80528ad683f504c6880ac058436bbe3c"
+    },
+    "s22": {
+      "case": "02-it-tools",
+      "packet": "63c8ea923122b7456a72d5faababef53a8cb6c184b13c4937c9b081731c12e93"
+    },
+    "s23": {
+      "case": "09-it-tools",
+      "packet": "34661e9f6f7a63a6460a18c38f3f0bc14e6fc501a8b00b78a748375eb1f4ea62"
+    },
+    "s24": {
+      "case": "01-hackernews",
+      "packet": "6809f98bb871b0434d6427ff60f88e327985ea8677e9cb55fc1acc8c840c3530"
+    },
+    "s25": {
+      "case": "07-hackernews",
+      "packet": "a60b08002aacc42f66ab99037089a1805378cf0246dacebedeaf495428bdd92b"
+    },
+    "s26": {
+      "case": "06-it-tools",
+      "packet": "c510dbd2428f74b50fb39e0e9c69d9983487ca92673a01018954c3fec3005ae4"
+    },
+    "s27": {
+      "case": "04-repl",
+      "packet": "a53719745cca675d2afe50768c84adfa776eddba51c5b4731ad518369f81df57"
+    },
+    "s28": {
+      "case": "01-dashboard",
+      "packet": "b0b0a67321d59d4d9c534e9e69fbd4f173f3f720e0e3e62161432b08b2a86c4d"
+    },
+    "s29": {
+      "case": "05-repl",
+      "packet": "8ea06a3dd824c66616546fe6ff75b3f80a0d8d6c42b16c4566ca4e29909c8eac"
+    },
+    "s30": {
+      "case": "07-dashboard",
+      "packet": "4cdf5e3180f5453e7bc996e450f3008e30e9799834e60751d17a5764860d5f5d"
+    },
+    "s31": {
+      "case": "04-hackernews",
+      "packet": "54a782272bda4f72aa96be9c2577e6fb1f518e36b0c0149367930f0b4f5f920d"
+    },
+    "s32": {
+      "case": "08-repl",
+      "packet": "37eb754a87c974fc30deca70f2ebac78c6062af2309395cd1971b0b52bf43731"
+    },
+    "s33": {
+      "case": "11-repl",
+      "packet": "9f18f2a03ab1f3eacc6b00d0e186d60f63ea70a8f7d3dbc96858d3e3423dc117"
+    },
+    "s34": {
+      "case": "07-repl",
+      "packet": "33df901297bffdecc6949c1aca18e8d4ae297f8026ed5e52ed8522655db26bb7"
+    },
+    "s35": {
+      "case": "03-hackernews",
+      "packet": "8081beedc85464c2c017e45e6972bde90cc1553d52c8f107d59a839fd4f9f589"
+    },
+    "s36": {
+      "case": "10-it-tools",
+      "packet": "90cc815dcd0645556dfa39e6f98658189aa110f1b61a48fb75f7c99cdbfe26a3"
+    },
+    "s37": {
+      "case": "04-it-tools",
+      "packet": "1aa99bebcf4cdf2fc03849d6b98600e59aabeec9a6bb665d5835f2f3160e0ab8"
+    },
+    "s38": {
+      "case": "02-repl",
+      "packet": "72a889fb0062b17574af79da5274d7f04f0deef91a65fe67fb18e89dd052b516"
+    },
+    "s39": {
+      "case": "09-repl",
+      "packet": "38cd46058687506b2fcdf0886298f056c3237c145c83b559b0ffe4437a206554"
+    },
+    "s40": {
+      "case": "05-hackernews",
+      "packet": "d6e3342a92b5dbcf8461f7ec8d4c6b56106627ea28e41e28bc9d6264cf227a90"
+    },
+    "s41": {
+      "case": "11-hackernews",
+      "packet": "6325e9f7eff9a40da28e1ac466ca90054fcd2d0b3c0a9e66da2e63cb47a2d921"
+    },
+    "s42": {
+      "case": "03-repl",
+      "packet": "b3f4258231697f1a6c263285022301b62d6f0d1961446648f9c5f032f8402659"
+    },
+    "s43": {
+      "case": "05-it-tools",
+      "packet": "c21ee9f130efb5aa2952e673ac28241599b64b78cf49a692f46bd57f859d3051"
+    },
+    "s44": {
+      "case": "08-hackernews",
+      "packet": "ac1cc940a2bc986611997904754bdb04161aea3444ac61a0d1567b3fda42d76f"
+    }
+  },
+  "challenge": {
+    "x01": {
+      "case": "A",
+      "condition": "previous",
+      "round": 1,
+      "position": 1,
+      "packet": "7cb59054d6900a8e0269988ff3798ff80ca67b35facc14c971f577b7c90cec65"
+    },
+    "x02": {
+      "case": "B",
+      "condition": "unaided",
+      "round": 1,
+      "position": 1,
+      "packet": "63f1ca7f68d7d48de11f0cd7849f70c95bf1e7364b64887f6d1dcf83e34b6d93"
+    },
+    "x03": {
+      "case": "D",
+      "condition": "previous",
+      "round": 1,
+      "position": 1,
+      "packet": "5c710e5b64704c337895205184ac8f9b3af6bd47ee48e74bb313af9fdf96a71d"
+    },
+    "x04": {
+      "case": "C",
+      "condition": "unaided",
+      "round": 1,
+      "position": 1,
+      "packet": "8bfc7ba22afe881d37289adebe6d377a7ecfdff282016cee506f9fd1983ae886"
+    },
+    "x05": {
+      "case": "B",
+      "condition": "previous",
+      "round": 1,
+      "position": 2,
+      "packet": "63f1ca7f68d7d48de11f0cd7849f70c95bf1e7364b64887f6d1dcf83e34b6d93"
+    },
+    "x06": {
+      "case": "C",
+      "condition": "candidate",
+      "round": 1,
+      "position": 2,
+      "packet": "8bfc7ba22afe881d37289adebe6d377a7ecfdff282016cee506f9fd1983ae886"
+    },
+    "x07": {
+      "case": "D",
+      "condition": "candidate",
+      "round": 1,
+      "position": 2,
+      "packet": "5c710e5b64704c337895205184ac8f9b3af6bd47ee48e74bb313af9fdf96a71d"
+    },
+    "x08": {
+      "case": "A",
+      "condition": "candidate",
+      "round": 1,
+      "position": 2,
+      "packet": "7cb59054d6900a8e0269988ff3798ff80ca67b35facc14c971f577b7c90cec65"
+    },
+    "x09": {
+      "case": "D",
+      "condition": "unaided",
+      "round": 1,
+      "position": 3,
+      "packet": "5c710e5b64704c337895205184ac8f9b3af6bd47ee48e74bb313af9fdf96a71d"
+    },
+    "x10": {
+      "case": "C",
+      "condition": "previous",
+      "round": 1,
+      "position": 3,
+      "packet": "8bfc7ba22afe881d37289adebe6d377a7ecfdff282016cee506f9fd1983ae886"
+    },
+    "x11": {
+      "case": "B",
+      "condition": "candidate",
+      "round": 1,
+      "position": 3,
+      "packet": "63f1ca7f68d7d48de11f0cd7849f70c95bf1e7364b64887f6d1dcf83e34b6d93"
+    },
+    "x12": {
+      "case": "A",
+      "condition": "unaided",
+      "round": 1,
+      "position": 3,
+      "packet": "7cb59054d6900a8e0269988ff3798ff80ca67b35facc14c971f577b7c90cec65"
+    },
+    "x13": {
+      "case": "A",
+      "condition": "candidate",
+      "round": 2,
+      "position": 1,
+      "packet": "7cb59054d6900a8e0269988ff3798ff80ca67b35facc14c971f577b7c90cec65"
+    },
+    "x14": {
+      "case": "C",
+      "condition": "candidate",
+      "round": 2,
+      "position": 1,
+      "packet": "8bfc7ba22afe881d37289adebe6d377a7ecfdff282016cee506f9fd1983ae886"
+    },
+    "x15": {
+      "case": "B",
+      "condition": "previous",
+      "round": 2,
+      "position": 1,
+      "packet": "63f1ca7f68d7d48de11f0cd7849f70c95bf1e7364b64887f6d1dcf83e34b6d93"
+    },
+    "x16": {
+      "case": "D",
+      "condition": "candidate",
+      "round": 2,
+      "position": 1,
+      "packet": "5c710e5b64704c337895205184ac8f9b3af6bd47ee48e74bb313af9fdf96a71d"
+    },
+    "x17": {
+      "case": "B",
+      "condition": "candidate",
+      "round": 2,
+      "position": 2,
+      "packet": "63f1ca7f68d7d48de11f0cd7849f70c95bf1e7364b64887f6d1dcf83e34b6d93"
+    },
+    "x18": {
+      "case": "C",
+      "condition": "previous",
+      "round": 2,
+      "position": 2,
+      "packet": "8bfc7ba22afe881d37289adebe6d377a7ecfdff282016cee506f9fd1983ae886"
+    },
+    "x19": {
+      "case": "D",
+      "condition": "unaided",
+      "round": 2,
+      "position": 2,
+      "packet": "5c710e5b64704c337895205184ac8f9b3af6bd47ee48e74bb313af9fdf96a71d"
+    },
+    "x20": {
+      "case": "A",
+      "condition": "unaided",
+      "round": 2,
+      "position": 2,
+      "packet": "7cb59054d6900a8e0269988ff3798ff80ca67b35facc14c971f577b7c90cec65"
+    },
+    "x21": {
+      "case": "B",
+      "condition": "unaided",
+      "round": 2,
+      "position": 3,
+      "packet": "63f1ca7f68d7d48de11f0cd7849f70c95bf1e7364b64887f6d1dcf83e34b6d93"
+    },
+    "x22": {
+      "case": "A",
+      "condition": "previous",
+      "round": 2,
+      "position": 3,
+      "packet": "7cb59054d6900a8e0269988ff3798ff80ca67b35facc14c971f577b7c90cec65"
+    },
+    "x23": {
+      "case": "C",
+      "condition": "unaided",
+      "round": 2,
+      "position": 3,
+      "packet": "8bfc7ba22afe881d37289adebe6d377a7ecfdff282016cee506f9fd1983ae886"
+    },
+    "x24": {
+      "case": "D",
+      "condition": "previous",
+      "round": 2,
+      "position": 3,
+      "packet": "5c710e5b64704c337895205184ac8f9b3af6bd47ee48e74bb313af9fdf96a71d"
+    },
+    "x25": {
+      "case": "A",
+      "condition": "unaided",
+      "round": 3,
+      "position": 1,
+      "packet": "7cb59054d6900a8e0269988ff3798ff80ca67b35facc14c971f577b7c90cec65"
+    },
+    "x26": {
+      "case": "D",
+      "condition": "unaided",
+      "round": 3,
+      "position": 1,
+      "packet": "5c710e5b64704c337895205184ac8f9b3af6bd47ee48e74bb313af9fdf96a71d"
+    },
+    "x27": {
+      "case": "C",
+      "condition": "previous",
+      "round": 3,
+      "position": 1,
+      "packet": "8bfc7ba22afe881d37289adebe6d377a7ecfdff282016cee506f9fd1983ae886"
+    },
+    "x28": {
+      "case": "B",
+      "condition": "candidate",
+      "round": 3,
+      "position": 1,
+      "packet": "63f1ca7f68d7d48de11f0cd7849f70c95bf1e7364b64887f6d1dcf83e34b6d93"
+    },
+    "x29": {
+      "case": "C",
+      "condition": "unaided",
+      "round": 3,
+      "position": 2,
+      "packet": "8bfc7ba22afe881d37289adebe6d377a7ecfdff282016cee506f9fd1983ae886"
+    },
+    "x30": {
+      "case": "D",
+      "condition": "previous",
+      "round": 3,
+      "position": 2,
+      "packet": "5c710e5b64704c337895205184ac8f9b3af6bd47ee48e74bb313af9fdf96a71d"
+    },
+    "x31": {
+      "case": "A",
+      "condition": "previous",
+      "round": 3,
+      "position": 2,
+      "packet": "7cb59054d6900a8e0269988ff3798ff80ca67b35facc14c971f577b7c90cec65"
+    },
+    "x32": {
+      "case": "B",
+      "condition": "unaided",
+      "round": 3,
+      "position": 2,
+      "packet": "63f1ca7f68d7d48de11f0cd7849f70c95bf1e7364b64887f6d1dcf83e34b6d93"
+    },
+    "x33": {
+      "case": "A",
+      "condition": "candidate",
+      "round": 3,
+      "position": 3,
+      "packet": "7cb59054d6900a8e0269988ff3798ff80ca67b35facc14c971f577b7c90cec65"
+    },
+    "x34": {
+      "case": "B",
+      "condition": "previous",
+      "round": 3,
+      "position": 3,
+      "packet": "63f1ca7f68d7d48de11f0cd7849f70c95bf1e7364b64887f6d1dcf83e34b6d93"
+    },
+    "x35": {
+      "case": "D",
+      "condition": "candidate",
+      "round": 3,
+      "position": 3,
+      "packet": "5c710e5b64704c337895205184ac8f9b3af6bd47ee48e74bb313af9fdf96a71d"
+    },
+    "x36": {
+      "case": "C",
+      "condition": "candidate",
+      "round": 3,
+      "position": 3,
+      "packet": "8bfc7ba22afe881d37289adebe6d377a7ecfdff282016cee506f9fd1983ae886"
+    }
+  }
+}

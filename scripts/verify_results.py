@@ -152,7 +152,7 @@ def verify():
         guides = run['guide snippets']
         require(guides['vue-tsc'] == guides['restored_test'] == 'passed' and
                 guides['controls_detected'] == 2, 'Missing guide controls')
-    print('Recorded runs  140 cases per Node version, including 69 on each browser engine')
+    print('Recorded runs  140 cases per Node version, including 69 entries per browser job')
     # The canonical per-file manifest is stable across ZIP writers and zlib versions.
     manifest = json.loads((DATA / 'skill-files.json').read_text(encoding='utf-8'))
     observed = {p.relative_to(SKILL).as_posix(): sha256(p.read_bytes()).hexdigest()

@@ -6,15 +6,16 @@ import subprocess
 import sys
 import tempfile
 import signal
+import shutil
 
 from package import ROOT
 
 
-def discover(project, home):
+def discover(project, home, codex_home=None):
     with subprocess.Popen(
         ['codex', 'app-server'], cwd=project, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
         stderr=subprocess.DEVNULL, text=True, env={'PATH': os.environ['PATH'],
-        'HOME': str(home), 'CODEX_HOME': str(home / '.codex')},
+        'HOME': str(home), 'CODEX_HOME': str(codex_home or home / '.codex')},
     ) as server:
         def send(message):
             print(json.dumps({'jsonrpc': '2.0', **message}), file=server.stdin, flush=True)
@@ -68,11 +69,65 @@ if __name__ == '__main__':
         # Reuse the isolated home with a different project that has no local install.
         other = base / 'other'
         subprocess.run(['git', 'init', '--quiet', str(other)], check=True)
-        subprocess.run([sys.executable, ROOT / 'scripts/install.py', '--personal'], check=True, env=env)
+        subprocess.run([sys.executable, ROOT / 'scripts/install.py', '--personal'], check=True, env=env, cwd=other)
         personal = discover(other, home)
         expected = home / '.agents/skills/vue-quality/SKILL.md'
         if len(personal) != 1 or Path(personal[0]['path']) != expected or not personal[0]['enabled']:
             raise RuntimeError(f'Expected one enabled personal install, got {len(personal)} matches')
         print('Codex found the project and personal copies in separate checks.')
         both = discover(project, home)
-        print('Enabled copies when both scopes are installed:', sum(skill['enabled'] for skill in both))
+        if sum(skill['enabled'] for skill in both) != 2:
+            raise RuntimeError('Expected Codex to list both deliberately installed copies')
+        print('Two enabled copies when deliberately mixing scopes')
+
+        # Use another home so the default .agents directory cannot satisfy this probe.
+        home = base / 'isolated'
+        custom = base / 'other-codex'
+        legacy = home / '.codex/skills/vue-quality'
+        custom.mkdir()
+        shutil.copytree(ROOT / 'skills/vue-quality', legacy)
+        env.update(HOME=str(home), CODEX_HOME=str(custom))
+
+        def install(*flags, expected=0):
+            result = subprocess.run([sys.executable, ROOT / 'scripts/install.py', *flags],
+                                    env=env, cwd=other, capture_output=True, text=True)
+            if result.returncode != expected:
+                raise RuntimeError(result.stdout + result.stderr)
+
+        def expect(paths):
+            actual = sorted(Path(row['path']).resolve() for row in discover(other, home, custom)
+                            if row['enabled'])
+            if actual != sorted(folder / 'SKILL.md' for folder in paths):
+                raise RuntimeError(f'Codex discovery mismatch: {actual}')
+
+        active = custom / 'skills/vue-quality'
+        expect([])
+        install('--personal', '--check', expected=1)
+        install('--personal', '--for-project', other)
+        expect([active])
+        install('--personal', '--check')
+        install(other, '--doctor')
+        install(other, '--check', expected=1)
+        install('--personal', '--uninstall', '--backup', base / 'uninstalled')
+        expect([])
+        install(other)
+        install('--personal', '--for-project', other, expected=2)
+        expect([other / '.agents/skills/vue-quality'])
+        print('Custom home, inactive legacy copy, scope checks, uninstall and conflicts verified')
+
+        # Existing project .codex entries remain visible in nested packages.
+        nested = other / 'packages/web'
+        nested.mkdir(parents=True)
+        local = other / '.codex/skills/vue-quality'
+        local.parent.mkdir(parents=True)
+        (other / '.agents/skills/vue-quality').rename(local)
+        install(nested, '--doctor')
+        install(nested, '--check', expected=1)
+        shared = home / '.agents/skills/vue-quality'
+        shutil.copytree(ROOT / 'skills/vue-quality', shared)
+        install(nested, '--doctor', expected=2)
+        paths = {Path(row['path']).resolve() for row in discover(nested, home, custom)
+                 if row['enabled']}
+        if paths != {local / 'SKILL.md', shared / 'SKILL.md'}:
+            raise RuntimeError(f'Unexpected nested project discovery: {paths}')
+        print('Nested project and shared personal copy visible under custom CODEX_HOME')

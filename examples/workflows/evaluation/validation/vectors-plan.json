@@ -1,0 +1,122 @@
+{
+  "task": "Design a compact regression suite for Vue Router's stringifyQuery and normalizeQuery using the two supplied sources. Aim for high fault detection across both functions. Each case must give exact outputs for both functions independently applied to the same raw input. Return a JSON array with 1 to 3 objects, each having exactly raw (an object), serialized (string with no leading ?), normalized (object). Use at most 5 keys per input and at most 6 entries per array. Use ordinary nonempty string keys, strings, small integers, null or one-dimensional arrays. In raw only, the exact string <undefined> stands for JavaScript undefined. No other placeholders. No prose or executable code.",
+  "seed": 1306629,
+  "scoring": "Only cases passing both upstream outputs qualify. A fault counts once per session when at least one qualifying case fails after that single mutation. Retain all failed cases. Report fully valid suites separately. Repeat with a behavior-preserving mapper and a restored copy. Descriptive only.",
+  "mutations": [
+    [
+      "scalar omission",
+      "query",
+      "if (value !== undefined) {\n        search +=",
+      "if (true) {\n        search +="
+    ],
+    [
+      "bare flag",
+      "query",
+      "search += (search.length ? '&' : '') + key\n      }",
+      "search += (search.length ? '&' : '') + key + '='\n      }"
+    ],
+    [
+      "zero",
+      "query",
+      "if (value != null) search",
+      "if (value != null && value !== 0) search"
+    ],
+    [
+      "array omission",
+      "query",
+      "if (value !== undefined) {\n        // only append",
+      "if (true) {\n        // only append"
+    ],
+    [
+      "array order",
+      "query",
+      "values.forEach(",
+      "values.reverse().forEach("
+    ],
+    [
+      "scalar normalization",
+      "query",
+      ": value == null\n          ? value",
+      ": value == null || typeof value === 'number'\n          ? value"
+    ],
+    [
+      "array normalization",
+      "query",
+      "value.map(v => (v == null",
+      "value.filter(v => v !== undefined).map(v => (v == null"
+    ],
+    [
+      "empty value",
+      "query",
+      "if (value != null) search",
+      "if (value != null && value !== '') search"
+    ],
+    [
+      "key equals",
+      "encoding",
+      "encodeQueryValue(text).replace(EQUAL_RE, '%3D')",
+      "encodeQueryValue(text)"
+    ],
+    [
+      "value equals",
+      "encoding",
+      "commonEncode(text)\n      // Encode",
+      "commonEncode(text).replace(EQUAL_RE, '%3D')\n      // Encode"
+    ],
+    [
+      "literal plus",
+      "encoding",
+      ".replace(PLUS_RE, '%2B')",
+      ".replace(PLUS_RE, '+')"
+    ],
+    [
+      "space",
+      "encoding",
+      ".replace(ENC_SPACE_RE, '+')",
+      ".replace(ENC_SPACE_RE, '%20')"
+    ],
+    [
+      "escaped separator",
+      "encoding",
+      ".replace(AMPERSAND_RE, '%26')",
+      ".replace(AMPERSAND_RE, '&')"
+    ],
+    [
+      "fragment",
+      "encoding",
+      ".replace(HASH_RE, '%23')\n      .replace(AMPERSAND_RE",
+      ".replace(HASH_RE, '#')\n      .replace(AMPERSAND_RE"
+    ]
+  ],
+  "control": [
+    "query",
+    "v => v && encodeQueryValue(v)",
+    "v => v == null ? v : encodeQueryValue(v)"
+  ],
+  "witness": {
+    "raw": {
+      "skip": "<undefined>",
+      "f": null,
+      "k": 3,
+      "a=b": [
+        0,
+        "<undefined>",
+        null,
+        "",
+        "+=&# "
+      ]
+    },
+    "serialized": "f&k=3&a%3Db=0&a%3Db&a%3Db=&a%3Db=%2B=%26%23+",
+    "normalized": {
+      "f": null,
+      "k": "3",
+      "a=b": [
+        "0",
+        null,
+        null,
+        "",
+        "+=&# "
+      ]
+    }
+  }
+}
