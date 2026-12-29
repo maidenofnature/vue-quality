@@ -1,0 +1,10 @@
+interface:
+  display_name: "Vue Quality"
+  short_description: "Build, review and test Vue 3 and Nuxt projects"
+  icon_small: "./assets/logo.svg"
+  icon_large: "./assets/logo.svg"
+  brand_color: "#08765D"
+  default_prompt: "Use $vue-quality to review this Vue 3 change and suggest focused regression tests."
+
+policy:
+  allow_implicit_invocation: true

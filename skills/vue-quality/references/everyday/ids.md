@@ -1,0 +1,84 @@
+# Vue review IDs
+
+Use only checks relevant to the task. M marks a required outcome when applicable. R marks a recommendation. V marks an optional version-dependent pattern. These are review conventions.
+
+Select an ID only when it describes the actual issue.
+
+- M01 · Respect the supported Vue version
+- M02 · Keep parent data under parent control
+- M03 · Make Cancel discard edits
+- M04 · Match the model on both sides
+- M05 · Deliver each event exactly once
+- M06 · Preserve the component interface
+- M07 · Track changes to inputs
+- M08 · Keep computed getters pure
+- M09 · Preserve reactive connections
+- M10 · Give stateful rows stable keys
+- M11 · Keep loop variables in scope
+- M12 · Prevent update loops
+- M13 · Let the right response win
+- M14 · Handle failure and empty results
+- M15 · Prevent duplicate writes
+- M16 · Release work when its owner stops
+- M17 · Refresh reused route views
+- M18 · Respect navigation outcomes
+- M19 · Keep user content out of templates
+- M20 · Constrain user-controlled destinations
+- M21 · Keep secrets out of the browser
+- M22 · Enforce access on the server
+- M23 · Isolate each SSR request
+- M24 · Match the first render
+- M25 · Give controls a name and a role
+- M26 · Keep keyboard focus usable
+- M27 · Make errors actionable
+- M28 · Respect form behavior
+- M29 · Verify the changed behavior
+- M30 · Pass required project checks
+- R01 · KISS  /  Keep it simple
+- R02 · KISS  /  Make exceptions visible
+- R03 · DRY  /  Don’t repeat yourself
+- R04 · DRY  /  Check why code looks similar
+- R05 · YAGNI  /  You aren’t gonna need it
+- R06 · YAGNI  /  Keep proven requirements
+- R07 · S  /  Single responsibility
+- R08 · O  /  Open-closed
+- R09 · L  /  Liskov substitution
+- R10 · I  /  Interface segregation
+- R11 · D  /  Dependency inversion
+- R12 · Test the boundary
+- R13 · Name components by purpose
+- R14 · Group related components
+- R15 · Keep one coherent responsibility
+- R16 · Make public inputs readable
+- R17 · Keep templates easy to scan
+- R18 · Contain styles deliberately
+- R19 · Choose the right state owner
+- R20 · Choose ref or reactive by identity
+- R21 · Separate pure logic from effects
+- R22 · Make composable inputs explicit
+- R23 · Keep store transitions understandable
+- R24 · Choose communication by distance
+- R25 · Profile a realistic workload
+- R26 · Split heavy features on demand
+- R27 · Keep child props stable
+- R28 · Watch the smallest useful source
+- R29 · Limit unnecessary DOM work
+- R30 · Choose visibility by lifetime
+- R31 · Test the public contract
+- R32 · Cover transitions and failures
+- R33 · Wait for the right update
+- R34 · Use the right test environment
+- R35 · Keep types useful at boundaries
+- R36 · Leave a reproducible review trail
+- V01 · Vue 3.2+  /  script setup
+- V02 · Vue 3.2+  /  defineProps and defineEmits
+- V03 · Vue 3.3+  /  typed event tuples
+- V04 · Vue 3.3+  /  defineSlots
+- V05 · Vue 3.3+  /  toValue
+- V06 · Vue 3.4+  /  defineModel
+- V07 · Vue 3.5+  /  Reactive props destructuring
+- V08 · Vue 3.5+  /  Watcher cleanup
+- V09 · Vue 3.5+  /  Template refs with useTemplateRef
+- V10 · Vue 3.5+  /  Stable form IDs with useId
+- V11 · Vue 3.5+  /  Bounded deep watchers
+- V12 · Vue 3.5+  /  Lazy hydration for SSR

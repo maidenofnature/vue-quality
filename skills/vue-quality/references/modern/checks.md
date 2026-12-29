@@ -1,0 +1,101 @@
+# Modern Vue field guide
+
+Use only checks relevant to the task. M marks a required outcome when applicable. R marks a recommendation. V marks an optional version-dependent pattern. These are review conventions.
+
+In advice, teaching or plan mode these are proposed cases only. Run checks only within the requested task and an isolated environment.
+
+### M01 · Respect the supported Vue version
+
+Check the runtime, SFC compiler and library peer range. Build against the lowest supported version when adding a newer API.
+
+**Try** Compile the published entry in a consumer on the lowest supported peer version. **Expect** No unsupported macro survives compilation. The consumer renders and updates correctly.
+
+### M02 · Keep parent data under parent control
+
+Trace writes to props and nested objects. Emit an update when the parent owns the value. Confirm that shared mutations are intentional.
+
+**Try** Freeze a parent-owned record in a fixture and edit the child. **Expect** A change request reaches the owner. No write targets the frozen record.
+
+### M03 · Make Cancel discard edits
+
+Copy edited branches. Cancel must leave saved data intact. Switch records and submit in one turn. Check the draft belongs to the submitted ID.
+
+**Try** Edit the city inside a nested address, cancel, then reopen. **Expect** The original city is still displayed and no save was sent.
+
+### M04 · Match the model on both sides
+
+Match modelValue and update:modelValue or their named equivalents. Check the actual input type, an empty string, zero and a parent reset without an echoed event.
+
+**Try** Send false, toggle once and reset through the parent. For quantity fields compare untouched, cleared and zero. **Expect** One update per toggle and no echo on reset. Omission, null and zero follow the agreed field contract.
+
+### V01 · Vue 3.2+  /  script setup
+
+For new single-file components, consider `<script setup>`. Bindings are directly available in the template. Use TypeScript where the project supports it.
+
+**Try** Compile a small single-file component using the project's real tooling. **Expect** Template bindings resolve and the chosen style matches the maintenance context.
+
+### V02 · Vue 3.2+  /  defineProps and defineEmits
+
+Declare the public interface in setup. Choose runtime declarations or type declarations for each macro. Keep runtime checks for external data.
+
+**Try** Change a declared event payload type in a test consumer. **Expect** Type checking flags the mismatch and runtime input validation stays explicit.
+
+### V03 · Vue 3.3+  /  typed event tuples
+
+Use named tuple syntax in defineEmits when it makes event payloads easier to read. Older TypeScript setups can use call signatures.
+
+**Try** Compare an event tuple and a call signature at the lowest supported compiler. **Expect** Consumers see the same payload types or retain the compatible fallback.
+
+### V04 · Vue 3.3+  /  defineSlots
+
+Describe named slots and their props for reusable components. This gives template tooling a way to check how each slot is consumed.
+
+**Try** Supply the wrong field name to a scoped slot in a typed consumer. **Expect** Configured template tooling reports the mismatch where supported.
+
+### V05 · Vue 3.3+  /  toValue
+
+Support values, refs and getters in a composable when callers need that flexibility. Call toValue inside a tracked getter to capture dependencies.
+
+**Try** Pass a constant, ref and getter to the same composable. **Expect** Only reactive inputs change later and the getter is read inside a tracked context.
+
+### V06 · Vue 3.4+  /  defineModel
+
+Use a model ref for a two-way contract. Initialize shared defaults in the parent to avoid drift. Earlier versions can keep explicit props and update events.
+
+**Try** Initialize the parent model as undefined and then set it to zero. **Expect** Parent and child agree on initial and reset semantics.
+
+### V07 · Vue 3.5+  /  Reactive props destructuring
+
+A value destructured directly from defineProps stays reactive in the same script setup block. Pass a getter to watch. Older builds can use props.id.
+
+**Try** Compile the same destructured getter with Vue 3.3 and 3.5 defaults. **Expect** The compiler difference is visible. Reading through the props object works in both.
+
+### V08 · Vue 3.5+  /  Watcher cleanup
+
+Register onWatcherCleanup before the first await. Use the callback’s onCleanup argument for earlier Vue 3 versions. Guard late writes even after aborting.
+
+**Try** Invalidate a request while its first await is pending. **Expect** Cleanup was registered in time and no obsolete write reaches the UI.
+
+### V09 · Vue 3.5+  /  Template refs with useTemplateRef
+
+Match the template ref name and account for null before mount or after v-if removes the node. Older code can keep a matching ref(null).
+
+**Try** Toggle a template-ref target out of the DOM. **Expect** Code handles null and focuses only after the new node is mounted.
+
+### V10 · Vue 3.5+  /  Stable form IDs with useId
+
+Create the ID once in setup. Use it for a label and input, including in SSR. It identifies a component instance, so keep record IDs as list keys.
+
+**Try** Mount two labeled inputs and hydrate the same server markup. **Expect** Each label points to its own unique field and the IDs survive hydration.
+
+### V11 · Vue 3.5+  /  Bounded deep watchers
+
+A numeric deep option limits traversal depth. Verify that updates below the cutoff can safely be ignored. Prefer a narrower getter when possible.
+
+**Try** Change data at the configured traversal boundary and one level deeper. **Expect** Only intended mutations trigger the watcher. No required update is silently lost.
+
+### V12 · Vue 3.5+  /  Lazy hydration for SSR
+
+For an async component below the fold, consider hydrateOnVisible. Confirm first interaction, accessibility and performance on a slow device.
+
+**Try** Scroll an async section into view and interact immediately. **Expect** Verify the requested hydration strategy and first usable interaction in a real browser.
