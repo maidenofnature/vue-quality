@@ -1,17 +1,17 @@
 ![Vue Quality — a Codex skill for Vue 3 and Nuxt](assets/vue-quality.svg)
 
 [![Skill checks](https://github.com/maidenofnature/vue-quality/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/maidenofnature/vue-quality/actions/workflows/checks.yml)
-[**Download v1.2.0**](https://github.com/maidenofnature/vue-quality/releases/download/v1.2.0/vue-quality-skill-1.2.0.zip) · [78 checks](skills/vue-quality/references/handbook.md) · [Fillable PDF](skills/vue-quality/assets/Vue-3-Code-Review-Checklist.pdf) · [فارسی](README.fa.md)
+[**Download ZIP**](https://github.com/maidenofnature/vue-quality/releases/download/v1.2.0/vue-quality-skill-1.2.0.zip) · [78 checks](skills/vue-quality/references/handbook.md) · [PDF](skills/vue-quality/assets/Vue-3-Code-Review-Checklist.pdf) · [فارسی](README.fa.md)
 
 # Vue Quality
 
 A single Codex skill for building, reviewing and testing **Vue 3** applications and libraries, including **Nuxt 3 and 4**. Ask for a review to trace a bug to a specific interaction. Ask for a fix to turn that interaction into a regression test.
 
-[Install](#install) · [Example review](#example-review) · [11 workflows](#workflows) · [Review criteria](#review-criteria) · [Contributing](CONTRIBUTING.md)
+[Install](#install) · [Example review](#example-review) · [11 workflows](#workflows) · [Review criteria](#review-criteria)
 
 ## Install
 
-Download the [skill ZIP](https://github.com/maidenofnature/vue-quality/releases/download/v1.2.0/vue-quality-skill-1.2.0.zip) from [Releases](https://github.com/maidenofnature/vue-quality/releases/latest). Extract the complete `vue-quality` folder, keeping its references, scripts and assets together.
+Download the [v1.2.0 skill ZIP](https://github.com/maidenofnature/vue-quality/releases/download/v1.2.0/vue-quality-skill-1.2.0.zip) from [Releases](https://github.com/maidenofnature/vue-quality/releases/latest). Extract the complete `vue-quality` folder, keeping its references, scripts and assets together.
 
 | Scope | The entry file should be here |
 | --- | --- |
@@ -21,8 +21,9 @@ Download the [skill ZIP](https://github.com/maidenofnature/vue-quality/releases/
 Start a fresh Codex session in a Vue project. Try this prompt with a file you have changed.
 
 ```text
-$vue-quality Review my current Vue diff. Rank findings by impact,
-cite the file and line, and propose a regression test for each one.
+$vue-quality Review my Vue diff.
+Rank findings by impact. Cite each file
+and line and propose a regression test.
 ```
 
 <details>
@@ -31,7 +32,9 @@ cite the file and line, and propose a regression test for each one.
 Run these commands from your Vue project. The installer skips an existing skill and leaves your project instructions unchanged.
 
 ```sh
-git clone --depth 1 --branch v1.2.0 https://github.com/maidenofnature/vue-quality.git ../vue-quality-skill
+git clone --depth 1 --branch v1.2.0 \
+  https://github.com/maidenofnature/vue-quality.git \
+  ../vue-quality-skill
 python3 ../vue-quality-skill/scripts/install.py .
 ```
 
@@ -45,10 +48,11 @@ To preview the destination, add `--dry-run` to the second command. To update an 
 Add the following paragraph to your existing `AGENTS.md`. This is optional. The skill also works when invoked directly.
 
 ```md
-Use $vue-quality for Vue 3 applications and libraries, including Nuxt 3
-and 4, even when the prompt omits the framework. In mixed repositories,
-check the target package first. Choose the workflow matching the request
-and respect the project's supported versions and conventions.
+Use $vue-quality for Vue 3 and Nuxt 3 or 4,
+even when the prompt omits the framework.
+In mixed repositories, check the target
+package first. Follow its supported versions
+and conventions.
 ```
 
 </details>
@@ -63,7 +67,8 @@ A user types **A**, then **B**. Request B finishes first. A moment later the lis
 | Search A then B, receive B then A | **A** | **B** |
 | A finishes while B is pending | Spinner disappears | Spinner stays visible |
 
-**Finding · [M13](skills/vue-quality/references/review/checks.md)**
+**[M13](skills/vue-quality/references/review/checks.md) · Let the right response win**
+
 The old watcher can still write rows, errors and loading state. Invalidate the previous request when the query changes and guard all three updates. Test with a loader that ignores cancellation so a late callback can still run.
 
 Run the [example](examples/search/) from this repository with Node 22 or 24. Its [nine tests](examples/search/search.test.js) use real Vue watchers and controlled promises.
@@ -78,9 +83,10 @@ npm test
 For a source review, the skill reports findings and proposed checks without editing files or running your application. To implement and verify a change, ask explicitly.
 
 ```text
-$vue-quality Fix the stale search results without changing the component API.
-Test both response orders and a late error. Run the focused tests with
-mocked requests and report any behavior that remains unverified.
+$vue-quality Fix the stale search results.
+Keep the component API. Test both response
+orders and a late error with mocked requests.
+Run the tests and report any coverage gaps.
 ```
 
 ## Workflows
@@ -116,7 +122,8 @@ The [handbook](skills/vue-quality/references/handbook.md) pairs every check with
 **Unsure which Vue features you can use?** The optional [profiler](skills/vue-quality/scripts/profile.mjs) compares declared, locked and installed versions from local metadata. Run it from this repository with Node.js. An unknown version needs a separate check.
 
 ```sh
-node skills/vue-quality/scripts/profile.mjs /path/to/your/vue-project
+cd skills/vue-quality
+node scripts/profile.mjs /path/to/vue-app
 ```
 
 ## Project

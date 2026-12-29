@@ -1,8 +1,10 @@
 ![Vue Quality](assets/vue-quality.svg)
 
-[English](README.md) · [دانلود نسخهٔ ۱٫۲٫۰](https://github.com/maidenofnature/vue-quality/releases/download/v1.2.0/vue-quality-skill-1.2.0.zip) · [فهرست بررسی](skills/vue-quality/references/handbook.md) · [فرم PDF](skills/vue-quality/assets/Vue-3-Code-Review-Checklist.pdf)
+[دانلود نسخهٔ ۱٫۲٫۰](https://github.com/maidenofnature/vue-quality/releases/download/v1.2.0/vue-quality-skill-1.2.0.zip) · [فهرست بررسی](skills/vue-quality/references/handbook.md) · [فرم بازبینی](skills/vue-quality/assets/Vue-3-Code-Review-Checklist.pdf)
 
 # Vue Quality
+
+[English documentation](README.md)
 
 یک مهارت برای توسعه، بازبینی و آزمون پروژه‌های Vue 3 و Nuxt 3 و 4 در Codex. هر ۱۱ راهنما با یک بار نصب در دسترس‌اند. مهارت بر اساس درخواست شما راهنمای مناسب را انتخاب می‌کند.
 
@@ -25,7 +27,9 @@
 دستورهای زیر را از ریشهٔ پروژه اجرا کنید. نصب‌کننده مهارت موجود را جایگزین نمی‌کند و تنظیمات پروژه را تغییر نمی‌دهد.
 
 ```sh
-git clone --depth 1 --branch v1.2.0 https://github.com/maidenofnature/vue-quality.git ../vue-quality-skill
+git clone --depth 1 --branch v1.2.0 \
+  https://github.com/maidenofnature/vue-quality.git \
+  ../vue-quality-skill
 python3 ../vue-quality-skill/scripts/install.py .
 ```
 
