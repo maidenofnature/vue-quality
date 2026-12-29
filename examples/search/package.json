@@ -1,0 +1,7 @@
+{
+  "name": "vue-quality-search-example",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test search.test.js", "demo": "node demo.js" },
+  "dependencies": { "vue": "3.5.26" }
+}
