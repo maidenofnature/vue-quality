@@ -5,12 +5,14 @@ Run from the repository root using Node 22 or 24, npm and an isolated browser in
 ```sh
 npm ci --prefix examples/workflows --ignore-scripts
 npm test --prefix examples/workflows
-(cd examples/workflows && ./node_modules/.bin/playwright install chromium)
+npm run test:guides --prefix examples/workflows
+(cd examples/workflows && ./node_modules/.bin/playwright install chromium firefox webkit)
 npm run test:browser --prefix examples/workflows
 ```
 
 | Example | Check |
 | --- | --- |
+| [Distributed examples](guide-check.mjs) | vue-tsc, Vitest, real Vue Test Utils mounts, typed consumers, intentional errors and recovery |
 | [Editor and Pinia](state.test.js) | Nested Cancel, same-turn selection, duplicate submission, returning to an older record and store reset |
 | [Vue Router](routing.test.js) | Param reuse, query changes, blocked navigation and redirects |
 | [SSR](ssr.test.js) | Distinct concurrent stores, literal text and stable IDs |

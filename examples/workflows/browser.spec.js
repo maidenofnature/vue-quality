@@ -1,12 +1,12 @@
 import { test, before, after } from 'node:test'
 import assert from 'node:assert/strict'
 import { fileURLToPath } from 'node:url'
-import { chromium } from 'playwright'
+import { launch } from './browser-tools.js'
 import { createSSRApp, h, useId } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 
 let browser
-before(async () => { browser = await chromium.launch({ executablePath: process.env.CHROME_PATH }) })
+before(async () => { browser = await launch() })
 after(async () => { await browser?.close() })
 
 async function mount(t, html = '') {
@@ -57,7 +57,8 @@ test('M05 a declared click event fires exactly once with the keyboard', async t 
       template: '<SaveButton @click="count++" /><output>{{ count }}</output>'
     }).mount('#root')
   })
-  await page.keyboard.press('Tab')
+  const includeControls = process.platform === 'darwin' && browser.browserType().name() === 'webkit'
+  await page.keyboard.press(includeControls ? 'Alt+Tab' : 'Tab')
   await page.keyboard.press('Enter')
   assert.equal(await page.locator('output').innerText(), '1')
 })
@@ -189,7 +190,7 @@ test('M04 composition does not submit an interim candidate', async t => {
 
 test('M23 old viewer completions cannot refill visible or persisted state', async t => {
   const page = await mount(t)
-  await page.route('**/*', route => route.fulfill({ contentType: 'text/html', body: '<div id="root"></div>' }))
+  await page.route('**/*', route => route.fulfill({ contentType: 'text/html', body: '<!doctype html><div id="root"></div>' }))
   await page.goto('http://viewer.test/')
   await page.addScriptTag({ path: fileURLToPath(new URL('./node_modules/vue/dist/vue.global.prod.js', import.meta.url)) })
   await page.evaluate(async () => {
@@ -432,4 +433,34 @@ test('typed field guide | Options parent accepts zero once and resets silently',
   await page.evaluate(() => { instance.cents = 45 })
   assert.equal(await page.locator('output').innerText(), '45')
   assert.deepEqual(await page.evaluate(() => window.updates), [0])
+})
+
+test('Vue 2 legacy model | edit, clear, parent reset and edit after rollback', async t => {
+  const { readFileSync } = await import('node:fs')
+  const md = readFileSync(new URL('../../skills/vue-quality/references/migrate/bridge.md', import.meta.url), 'utf8')
+  const old = md.match(/```vue\n([\s\S]*?)\n```/)[1]
+  const template = old.match(/<template>([\s\S]*?)<\/template>/)[1]
+  const page = await browser.newPage()
+  t.after(() => page.close())
+  await page.setContent('<main id="mount"></main>')
+  await page.addScriptTag({ path: fileURLToPath(new URL('./node_modules/vue2/dist/vue.min.js', import.meta.url)) })
+  await page.evaluate(template => {
+    window.updates = []
+    const app = new Vue({
+      data: { name: 'A' },
+      components: { OldField: { template, props: { value: { type: String, required: true } } } },
+      template: '<OldField v-model="name" @input="record" />',
+      methods: { record(value) { window.updates.push(value) } }
+    })
+    window.legacy = app.$mount('#mount')
+  }, template)
+  const field = page.locator('input')
+  assert.equal(await field.inputValue(), 'A')
+  await field.fill('B')
+  await field.fill('')
+  await page.evaluate(async () => { window.legacy.name = 'C'; await window.legacy.$nextTick() })
+  assert.equal(await field.inputValue(), 'C')
+  assert.deepEqual(await page.evaluate(() => window.updates), ['B', ''])
+  await field.fill('D')
+  assert.equal(await page.evaluate(() => window.legacy.name), 'D')
 })

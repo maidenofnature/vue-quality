@@ -13,3 +13,9 @@ Use a bookmarked book detail as the first slice. Record the page path, middlewar
 For both builds load A cold, follow the link to B, use Back, then fail and retry B. Compare the raw document, hydrated screen, navigation destination and observed API calls separately. Load a second viewer and check the same contract with independent state. Check a denied route as well as a permitted one if the project uses guards. Preserve intentional differences in a parity table.
 
 If discovery changes, restore the previous layout, aliases, manifest and lock as one unit and rerun the same checks. Before retiring a path compare [physical paths and registrations](../inventory.md). Use [writer recovery](cutover.md) only for operations with durable effects. A client-only rehearsal cannot authorize a live switch.
+
+## Rehearse a module and middleware upgrade
+
+Inventory plugin order, module options and layers supplying custom aliases or pages. For each old and new build record the resolved route name, entry URL, layout, named middleware and hydration requests. A valid reader can open a protected screen by URL and client navigation. A denied fixture must land at the documented fallback without a protected fetch. A public sibling remains reachable. On a server redirect observe the status and destination before following it.
+
+Compile a small consumer of an auto-import supplied by a module. Remove that registration only in a disposable negative fixture and expect a missing symbol, then restore and rebuild. If module support or middleware order changes, return traffic in the rehearsal to the old artifact, load the same bookmark, check the old registration and compare the prior payload. Record SSR and browser results separately. An app using no custom middleware cannot prove that a guarded deployment migrated correctly.

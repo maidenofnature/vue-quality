@@ -24,7 +24,9 @@ python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r scripts/requirements.txt
 python scripts/check.py
+python scripts/test_install.py
 python scripts/test_inventory.py
+python scripts/test_results.py
 python scripts/verify_results.py
 npm ci --prefix examples/search --ignore-scripts
 npm test --prefix examples/search
@@ -39,7 +41,7 @@ The handbook supplies the workbook rules. The examples and layout come from `scr
 
 The results verifier pairs evidence with the exact tested skill files in `examples/workflows/evaluation/skill-files.json`. When changing a skill, record the changed cases and the new artifact digests alongside a new evaluation. Keep earlier results available with their scope and limitations. Avoid updating a hash alone to claim an old result for a new build.
 
-To build a local ZIP and its checksum, run `python scripts/package.py`. Only the contents of `skills/vue-quality/` belong in the installable ZIP.
+Build both ZIPs with `python scripts/package.py`. The plain one contains only the installed skill. The Cursor plugin adds its manifest and license. The walkthrough is separate. To reproduce it after installing both example dependencies, use `node examples/workflows/walkthrough.mjs` with local Chromium and an FFmpeg build supporting libx264. Override the encoder path with FFMPEG. Inspect all four scenes before replacing the video in assets.
 
 ## Submit a pull request
 
@@ -47,4 +49,4 @@ Describe the behavior before and after the change, list the checks you ran, and 
 
 ## Maintainer release checks
 
-Update the version in the skill, README files and changelog. After the checks pass on the target commit, create a matching version tag and a draft GitHub release. The manual **Attach skill to draft release** workflow on `main` reruns validation, compares the skill directory against the tag and uploads the ZIP, checksum and blank PDF to the draft. It leaves publication to a maintainer. Inspect the assets before publishing.
+Update the version in the skill, README files and changelog. After the checks pass on the target commit, create a matching version tag and a draft GitHub release. The manual **Attach skill to draft release** workflow on `main` reruns validation, compares the skill, manifest, packager and video against the tag and uploads both ZIPs, their checksums, the walkthrough and blank PDF to the draft. It leaves publication to a maintainer. Inspect the assets before publishing.

@@ -96,10 +96,18 @@ for (const name of ['vue', '@vue/compiler-sfc', '@vitejs/plugin-vue', 'nuxt',
   const locked = lockedVersion(name, declared)
   const manifest = dirs.map(dir => path.join(dir, 'node_modules', name, 'package.json')).find(exists)
   if (name === 'vue') vueManifest = manifest
-  const installed = manifest ? read(manifest)?.version ?? null : null
+  const metadata = manifest && read(manifest)
+  const installed = metadata?.version ?? null
+  const installedName = metadata?.name ?? null
+  const lockedName = npm && dirs.map(dir => {
+    const key = path.relative(base, path.join(dir, 'node_modules', name)).split(path.sep).join('/')
+    return npm.packages?.[key]
+  }).find(Boolean)?.name || null
+  const alias = Object.values(declared).some(range => range.startsWith('npm:') && !range.startsWith('npm:' + name + '@'))
+    || [installedName, lockedName].some(identity => identity && identity !== name)
   if (Object.keys(declared).length || locked || installed || name === 'vue') {
-    const status = !locked || !installed ? 'unknown' : locked === installed ? 'match' : 'mismatch'
-    packages[name] = { declared, locked, installed, status,
+    const status = alias || !locked || !installed ? 'unknown' : locked === installed ? 'match' : 'mismatch'
+    packages[name] = { declared, locked, installed, installedName, lockedName, alias, status,
       location: manifest ? path.relative(base, manifest) : null }
   }
 }

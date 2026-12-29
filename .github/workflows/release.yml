@@ -27,7 +27,7 @@ jobs:
         run: |
           tag="v$(cd scripts && python -c 'from package import version; print(version())')"
           git rev-parse --verify "refs/tags/$tag^{commit}"
-          git diff --exit-code "refs/tags/$tag" HEAD -- skills/vue-quality
+          git diff --exit-code "refs/tags/$tag" HEAD -- skills/vue-quality .cursor-plugin scripts/package.py assets/vue-quality-walkthrough.mp4
           echo "TAG=$tag" >> "$GITHUB_ENV"
       - name: Package the verified skill
         run: |
@@ -39,4 +39,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           test "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = true
-          gh release upload "$TAG" dist/*.zip dist/*.sha256 skills/vue-quality/assets/Vue-3-Code-Review-Checklist.pdf
+          gh release upload "$TAG" dist/*.zip dist/*.sha256 skills/vue-quality/assets/Vue-3-Code-Review-Checklist.pdf assets/vue-quality-walkthrough.mp4

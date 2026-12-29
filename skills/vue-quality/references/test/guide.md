@@ -1,5 +1,7 @@
 # Vue 3 · Testing
 
+For a realistic component test or a failure control, use [Mounted regression and recovery](mounted.md).
+
 After moves, pair [local folder checks](../inventory.md) with a durable test for a retired registration or stale import. Demonstrate that the test rejects a known leftover and accepts an intentional bridge.
 
 In run-only mode, leave application and test source unchanged. Author tests only when requested. A production fix is a separate task. Before running any project code consult the isolation decision in [the test guide](fieldwork.md).

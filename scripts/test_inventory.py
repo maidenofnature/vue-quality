@@ -48,8 +48,28 @@ class InventoryTest(unittest.TestCase):
         self.scan('app/linked', fail=True)
 
     def test_invalid_roots(self):
-        for name in ['../', str(self.root), 'absent', 'app/live/.keep']:
+        for name in ['.', '', '../', str(self.root), 'absent', 'app/live/.keep']:
             self.scan(name, fail=True)
+
+    def test_unreadable_is_a_partial_report(self):
+        # Even a privileged CI runner must observe the simulated permission error.
+        code = """
+import runpy, sys
+from pathlib import Path
+from unittest.mock import patch
+original = Path.iterdir
+def listing(path):
+    if path.name == "live":
+        raise PermissionError
+    return original(path)
+sys.argv = sys.argv[1:]
+with patch.object(Path, "iterdir", listing):
+    runpy.run_path(sys.argv[0], run_name="__main__")
+"""
+        result = subprocess.run([sys.executable, "-c", code, SKILL / "scripts/inventory.py", "app"],
+                                cwd=self.root, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(json.loads(result.stdout)["unreadable"], ["app/live"])
 
     def test_retired_registration_and_bridge(self):
         # A file move alone does not remove a registered path.

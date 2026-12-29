@@ -1,18 +1,13 @@
 # Changelog
 
-## 1.3.0 · Local candidate
+## 1.3.0 · Local release candidate
 
-- Clarified when to audit a design and when to plan an extraction. Added typed component contracts, Options API guidance, independent exercises and a Nuxt 3 to 4 rehearsal.
-- Added a read-only filesystem inventory and guidance for review, audit, cleanup, refactoring, testing and migration.
-- Recorded the [trial method and local results](docs/evaluation.md), with prompts and separate grading criteria for four pinned projects.
-- Added browser and compiler checks, matching Nuxt 3 and 4 apps, package verification and handbook-to-workbook comparisons.
-- Added a third demo sequence and a regression test for the loading flag.
-
-### Repository improvements since v1.2.0
-
-- Added a runnable Vue search example with nine tests for request ordering, errors and cleanup.
-- Added checks for guide links, the blank workbook, the installer, the profiler and ZIP contents.
-- Added a manual GitHub workflow to attach verified assets to a draft release.
+- **Installation** — Added version reporting, file checks, duplicate detection, backup, explicit upgrade and verified rollback. Added a separate Cursor plugin archive.
+- **Documentation** — Revised English and Persian instructions. Added a project policy, review boundaries, a ten-test search example and a short walkthrough.
+- **All 11 workflows** — Added [worked decisions](docs/guide.md) for development, review, audit, cleanup, readability, refactoring, testing, modernization, defensive controls, migration and teaching. Clarified routing and evidence for each.
+- **Executable examples** — Added type and behavior checks against distributed snippets, deliberate failure cases, version resolution checks and a legacy model migration exercise.
+- **Independent evaluation** — Recorded two separate 44-session trials, a four-case readability recheck and an additional blinded comparison with v1.2.0 and unaided answers. See the [full results](docs/evaluation.md).
+- **Release verification** — Added three-engine checks, full Dashboard and historical Nuxt 3 → 4 → 3 application exercises, evidence checksums and regression gates. Prepared the manual draft workflow for both ZIPs, the PDF and the video.
 
 ## [1.2.0](https://github.com/maidenofnature/vue-quality/releases/tag/v1.2.0)
 

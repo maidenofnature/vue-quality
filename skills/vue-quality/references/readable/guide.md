@@ -1,6 +1,10 @@
 # Vue 3 · Readability
 
+For complex template, CSS or localized changes consult [Compare rendered SFCs](sfc.md).
+
 For example, rename a scoped slot local from `{ amount: a }` to `{ amount: cents }` only when units are verified. Preserve the slot key and its binding. Check zero, spacing beside inline text, forwarded class order, accessible name and a single click before repeating the change.
+
+For a filter, parser or formatter preserve the exact input normalization, including where it is absent. Include one concrete input and expected output that distinguish the original from a plausible unintended trim, coercion or case change. Also show the skipped read when a branch short-circuits.
 
 Limit this pass to presentation. Local names and equivalent expressions are in scope. Keep component or module extraction, changed behavior and deletion separate. Show a small before-and-after example in advice mode. Explain when the original is already clear.
 

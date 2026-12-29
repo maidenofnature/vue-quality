@@ -40,5 +40,29 @@ def build(destination):
     return archive
 
 
+def plugin(destination, skill_zip):
+    """Bundle one complete skill along with its Cursor manifest and license."""
+    import json
+    manifest = ROOT / '.cursor-plugin/plugin.json'
+    metadata = json.loads(manifest.read_text(encoding="utf-8"))
+    if metadata['version'] != version() or metadata['name'] != SKILL.name:
+        raise ValueError('Plugin version differs from the skill')
+    name = destination / f"vue-quality-cursor-{version()}.zip"
+    with ZipFile(skill_zip) as skill, ZipFile(name, 'w') as bundle:
+        contents = {'.cursor-plugin/plugin.json': manifest.read_bytes(),
+                    'LICENSE': (ROOT / 'LICENSE').read_bytes()}
+        contents.update({'skills/' + key: skill.read(key) for key in skill.namelist()})
+        if metadata['logo'].removeprefix('./') not in contents:
+            raise ValueError('Missing plugin icon')
+        for key, data in sorted(contents.items()):
+            entry = ZipInfo(key)
+            entry.external_attr = 0o100644 << 16
+            bundle.writestr(entry, data, compress_type=ZIP_DEFLATED)
+    digest = sha256(name.read_bytes()).hexdigest()
+    name.with_suffix(".zip.sha256").write_text(f"{digest}  {name.name}\n", encoding="ascii")
+    return name
+
 if __name__ == "__main__":
-    print(build(ROOT / "dist"))
+    archive = build(ROOT / 'dist')
+    print(archive)
+    print(plugin(ROOT / 'dist', archive))

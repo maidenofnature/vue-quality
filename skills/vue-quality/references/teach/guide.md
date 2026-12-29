@@ -1,5 +1,7 @@
 # Vue 3 · Coaching
 
+When a complete lesson is requested, pair each transfer question with its answer, observable result and reason. When explicitly quizzing interactively, keep the answer for feedback after the attempt.
+
 To practice independently, choose a [learner prompt](practice.md) and keep the [assessor notes](feedback.md) separate until the learner has attempted it or asks for the answer.
 
 Use a prediction, one changed condition and an independent transfer exercise. Record observed understanding separately from verified program output. Keep individual assessment private and distinguish observed reasoning from project quality. Teaching and feedback alone involve no execution or edits.

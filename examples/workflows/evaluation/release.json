@@ -1,0 +1,28 @@
+{
+  "trial_sha256": "5057dfb54e9a63ead9e858ad9000dccdffa766f30fdf90086e4e9794566bfb3c",
+  "trial_changed_files": {
+    "SKILL.md": "c9b52a2b7f506340c2bfbe808dd5fd545baf5dbbe8fad7fe265c46f16c4ed6d5",
+    "references/readable/guide.md": "6c15fa10b3e24d71981eb2d7a319bc9efaefdfdcaaeff6db5b7c3c355415168e"
+  },
+  "independent_sha256": "e408fc25dcc5d47871e95e75f5e7c1720657205a0008ce72e7f4707522a42653",
+  "independent_changed_files": {
+    "references/readable/guide.md": "6c15fa10b3e24d71981eb2d7a319bc9efaefdfdcaaeff6db5b7c3c355415168e"
+  },
+  "archive_sha256": "f75ef6f2ecb5991950126c256adbc14a54df6edd8f2f489ab84942a4792a587c",
+  "files": {
+    "tasks.json": "8cb9dab487f9eb2cd0524b83f7f08fc3b37777e57d979a88d2e344a4a6b35de7",
+    "transfer.json": "fb699802dd750ca828caf4e9911e06074bb9d8f1d37aa0a1a44bd8b3acc2cfe4",
+    "rubric.json": "a84d437bb2c98422d68e4414d34a670b79a0deddad5839d44fccb85240395183",
+    "independent.json": "c5fac4d701527b12b506cfdd78b35c0ab4622bfbee735337f43c0d2e44225a36",
+    "comparisons.json": "b1ee6821847fbb9e4fd5f6f40e394d0b14fc943bef434ee4d603b6f4723cb21e",
+    "results.json": "66baacc80ec6358e92661a36b68ac9ecc50c7d781d7d03cebcecfa76322dda6c",
+    "skill-files.json": "835a5bebfda4481e8ee742eaa64f77a71218964615a5a4c43c217685afc525b9",
+    "controls.json": "6d186da30b2dae5a9e7d4f4ee97cd63b52cbe4d30ea317c828190cdc801ca2f5",
+    "control-answers.json": "0cdef4ef22b4b95d25b1e27f9e6f8fe9040fe5f19dd18c88c3b45bb4295aead3",
+    "readability.json": "d7e8626e58d74928c91455adb92cccbc1af864abb8902090d6c05e6ed08345ee",
+    "../projects.json": "a2d5651416c5244c6c73d53e98a86d05dc9db29c568ecb32fc7d8f8938effa70",
+    "runtime.json": "5f476b5d5194311c30c986d64dab05289b1725e5da038c6341093a1b6e0048d4",
+    "trial.patch": "96ef5958c0379eaf2deae6a5859f54618e39b37b164af7c57c89fe9233ec092a",
+    "independent.patch": "438b5686550070a0f7998f94052194330b11e37f752c55aa8a31ed2ad22d7202"
+  }
+}

@@ -16,7 +16,7 @@ def inventory(base, names):
     roots = set()
     for name in names:
         root = Path(name)
-        if root.is_absolute() or ".." in root.parts:
+        if not root.parts or root.is_absolute() or ".." in root.parts:
             raise ValueError(f"Choose a relative directory below the project: {name}")
         current = base
         for part in root.parts:
@@ -60,6 +60,9 @@ if __name__ == "__main__":
     cli.add_argument("roots", nargs="+", help="Relative source directories, e.g. app shared public")
     args = cli.parse_args()
     try:
-        print(json.dumps(inventory(Path.cwd(), args.roots), indent=2))
+        report = inventory(Path.cwd(), args.roots)
     except (OSError, ValueError) as error:
         cli.error(str(error))
+    print(json.dumps(report, indent=2))
+    if report["unreadable"]:
+        raise SystemExit(1)

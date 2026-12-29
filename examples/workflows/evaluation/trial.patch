@@ -1,0 +1,13 @@
+--- a/skills/vue-quality/SKILL.md
++++ b/skills/vue-quality/SKILL.md
+@@ -27 +27 @@
+-| Verify or implement a specific protection, display policy, safe rendering, isolation or approved dependency maintenance | [Defensive controls](references/security/guide.md) | A scoped control with a positive and negative check |
++| Implement safe rendering, isolation or approved dependency maintenance | [Defensive controls](references/security/guide.md) | A scoped control with a positive and negative check |
+@@ -35 +35 @@
+-For ambiguous requests, choose by the deliverable. A specified protection or literal rendering policy selects defensive controls even for a source-only compliance report. A general patch assessment selects review. Keep source-only scope regardless of selection. A verdict on a patch is review. A decision about removing an unused export is cleanup, even when requested as a report. A local rewrite for clarity is readability. If the question is whether ownership should change, first audit the current design and the case for keeping it. If the requested output is an extraction or a concrete plan to move ownership, use refactoring. Teaching includes learner practice. For a self-contained answer, check that every transfer question has a corresponding expected observation and explanation, including the last one. Withhold answers only during an interactive quiz. A version decision is modern Vue, while mapping old and new consumers is migration. A requested test plan belongs to testing. For mixed requests keep source findings separate from changes and verification.
++For ambiguous requests, choose by the deliverable. A verdict on a patch is review. A decision about removing an unused export is cleanup, even when requested as a report. A local rewrite for clarity is readability. If the question is whether ownership should change, first audit the current design and the case for keeping it. If the requested output is an extraction or a concrete plan to move ownership, use refactoring. Teaching includes learner practice. A version decision is modern Vue, while mapping old and new consumers is migration. A requested test plan belongs to testing. For mixed requests keep source findings separate from changes and verification.
+--- a/skills/vue-quality/references/readable/guide.md
++++ b/skills/vue-quality/references/readable/guide.md
+@@ -6,2 +5,0 @@
+-
+-For a filter, parser or formatter preserve the exact input normalization, including where it is absent. Include one concrete input and expected output that distinguish the original from a plausible unintended trim, coercion or case change. Also show the skipped read when a branch short-circuits.

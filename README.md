@@ -7,89 +7,117 @@
 
 One Codex skill for building, reviewing and testing **Vue 3, Nuxt 3 and Nuxt 4**. Describe the outcome you want. Vue Quality selects one of [11 workflows](#workflows), traces the behavior through the code and suggests a way to verify it.
 
-**New in the v1.3.0 candidate** · [File and directory inventory](skills/vue-quality/references/inventory.md), a [Nuxt 3 to 4 rehearsal](skills/vue-quality/references/migrate/nuxt.md) and [44 source tasks on four projects](examples/workflows/evaluation/). See [what was tested](docs/evaluation.md) and [what remains unverified](#compatibility-and-limits).
+[22-second walkthrough](assets/vue-quality-walkthrough.mp4) · [Engineering guide](docs/guide.md) · [Review scope](docs/review-scope.md) · [Project policy](AGENTS.vue.md) · [Decision exercises](docs/decisions.md)
+
+## Quick start
+
+**Local v1.3.0 candidate.** From the extracted **source** folder with Python 3.10+ and a fresh Codex project, replace the example path with your project directory.
+
+```sh
+python3 scripts/install.py "/path/to/your-project"
+python3 scripts/install.py "/path/to/your-project" --check
+```
+
+Open a fresh Codex session in that project. Try a read-only request.
+
+```text
+$vue-quality Review my current Vue diff. Cite the line and trigger for each
+regression, then propose one focused test. Leave the files unchanged.
+```
+
+**Example** · A user starts search B while A is still pending. Can A's completion hide B's spinner? [Trace the watcher](#example-review) and run the ten-test demo.
 
 ## Install
 
-**Choose one scope.** A personal install covers all your projects. A project install can travel with a repository. If you have an older copy, check it before installing another one. Codex CLI 0.166.0 listed both copies as enabled when we combined the two scopes. Use `python3 scripts/install.py --personal --dry-run` from the source checkout to check your personal folders.
+Choose one scope. A personal installation covers all projects. A project installation can be shared in the repository. The Python installer checks older paths, ancestor directories through the repository root and visible personal copies. It skips existing folders. Run `--check` to verify the exact version and file contents.
 
-**From GitHub** · Run this in the target Vue project to install the public version. The public repository still serves v1.2.0 while v1.3.0 is a local candidate.
+| Method | Requires | Destination or result |
+| --- | --- | --- |
+| Python installer | Source archive or checkout, Python 3.10+ | Codex project or personal, Cursor folder, diagnosis and backup |
+| Skills CLI | Node.js, npm and Git | Shared project directory and a skills lockfile |
+| Manual skill ZIP | Archive utility | One complete vue-quality directory |
+| Cursor plugin ZIP | Compatible plugin loader | Manifest, icon, license and skill in one archive |
+
+### Personal Codex installation
+
+Run from the Vue Quality source checkout. No npm or additional Python packages are needed.
+
+```sh
+python3 scripts/install.py --version
+python3 scripts/install.py --personal --dry-run
+python3 scripts/install.py --personal
+python3 scripts/install.py --personal --doctor
+```
+
+### From GitHub
+
+Run from your target project. The command follows the public default branch. The local v1.3.0 candidate has not been published. For a fixed version, use a tagged source checkout or its release archive and verify the checksum.
 
 ```sh
 npx skills@1.7.4 add maidenofnature/vue-quality --skill vue-quality --agent codex --copy
 ```
 
-**From a local checkout** · Choose one of the following scopes to install this candidate. Run the command from the root of the Vue Quality source checkout. The installer skips an existing copy and leaves project instructions unchanged. No npm dependencies are required for this method.
+<details>
+<summary>Pin a published version or use a local checkout</summary>
 
-**All your Codex projects**
-
-```sh
-python3 scripts/install.py --personal
-```
-
-**One Codex project**
+This example pins the existing v1.2.0 release. To use the candidate locally, substitute the absolute path of the extracted v1.3.0 source folder in the second command and omit the clone. The CLI writes a local source path in `skills-lock.json`. Inspect it before sharing.
 
 ```sh
-python3 scripts/install.py /path/to/your-project --dry-run
-python3 scripts/install.py /path/to/your-project
+git clone --branch v1.2.0 --depth 1 https://github.com/maidenofnature/vue-quality.git ../vue-quality-v1.2.0
+npx skills@1.7.4 add ../vue-quality-v1.2.0 --skill vue-quality --agent codex --copy
 ```
 
-The installer checks `.agents/skills/` and older `.codex/skills/` directories in the chosen scope. It also checks your configured Codex home for personal installs. **Skipped existing** means the installed version is unchanged. A project dry run warns about a personal copy. The project command will still copy the skill if you proceed after that warning.
-
-**Upgrading from v1.2.0** · Move the existing `vue-quality` folder to a backup location outside every skills directory. Run the installer once for your chosen scope. Check the version in the new `SKILL.md` and open a fresh session. To roll back, move the new directory aside and restore the old one at its original path.
-
-In a new Codex session, try a read-only review first.
-
-```text
-$vue-quality Review my current Vue diff.
-Rank regressions by impact. Give the file, line, trigger and one proposed test.
-```
+</details>
 
 <details>
-<summary>Install from a ZIP, with the Skills CLI or in Cursor</summary>
+<summary>Manual ZIP and Cursor</summary>
 
-For the last published version, see [GitHub Releases](https://github.com/maidenofnature/vue-quality/releases/latest). For this checkout, `python3 scripts/package.py` builds `dist/vue-quality-skill-1.3.0.zip`. Extract the complete `vue-quality` directory. Keep its references, scripts, license and assets together.
-
-| Scope | Expected entry file |
-| --- | --- |
-| Codex project | `.agents/skills/vue-quality/SKILL.md` |
-| Codex personal | `~/.agents/skills/vue-quality/SKILL.md` |
-| Cursor project | `.cursor/skills/vue-quality/SKILL.md` |
-
-When using a ZIP, create the destination first. From a new Vue project on macOS or Linux, for example, use the following commands. Stop if the destination already exists to avoid combining two versions.
+For the local candidate use the supplied skill ZIP and checksum or run `python3 scripts/package.py` in the extracted source. The command writes both bundles to `dist/`. The [release page](https://github.com/maidenofnature/vue-quality/releases/latest) contains published versions only. For a new project with no visible copy, run from its root on macOS or Linux.
 
 ```sh
+(cd /path/to/dist && shasum -a 256 -c vue-quality-skill-1.3.0.zip.sha256)
 mkdir -p .agents/skills
-test ! -e .agents/skills/vue-quality && unzip -n /path/to/vue-quality-skill-1.3.0.zip -d .agents/skills
+test ! -e .agents/skills/vue-quality && unzip -n /path/to/dist/vue-quality-skill-1.3.0.zip -d .agents/skills
 test -f .agents/skills/vue-quality/SKILL.md
 ```
 
-Alternatively, from the destination project, point the [Skills CLI](https://github.com/vercel-labs/skills) at the local source checkout.
-
-```sh
-npx skills@1.7.4 add "/path/to/vue-quality" --skill vue-quality --agent codex --copy
-```
-
-The local CLI also writes a `skills-lock.json`. Check its local source path before sharing it. In this trial, CLI 1.7.4 used the shared `.agents/skills/` path even with the Cursor agent selected.
-
-For the dedicated Cursor folder use `python3 scripts/install.py /path/to/your-project --agent cursor` from the source checkout. The installer skips a detected shared copy. Cursor sign-in and live selection were outside these checks.
+Keep the entire folder including references, scripts, assets and license together. For manual personal use choose `~/.agents/skills/`. For Cursor use `python3 scripts/install.py "/path/to/your-project" --agent cursor` from the checkout. The dedicated entry is `.cursor/skills/vue-quality/SKILL.md`. Alternatively, the packaged `vue-quality-cursor-1.3.0.zip` contains the [plugin manifest](.cursor-plugin/plugin.json) at its root. Use a single installation method. Skills CLI 1.7.4 selected the shared directory even for Cursor.
 
 </details>
 
 <details>
-<summary>Request automatic use in Vue projects</summary>
+<summary>Upgrade, repair and rollback</summary>
 
-Add this paragraph to an existing project or personal `AGENTS.md` if you want to make the selection explicit in project policy.
+Use a new backup name each time, outside skill directories on the same filesystem. Review any local modifications first. Replace `--personal` with a project path for a project install.
 
-```md
-Use $vue-quality for Vue 3 and Nuxt 3 or 4, even if a prompt omits the framework.
-In a mixed repository, check the target package first. Respect the project's
-supported versions, local conventions and requested scope.
+```sh
+python3 scripts/install.py --personal --check
+python3 scripts/install.py --personal --upgrade --backup "$HOME/vue-quality-before-upgrade" --dry-run
+python3 scripts/install.py --personal --upgrade --backup "$HOME/vue-quality-before-upgrade"
+python3 scripts/install.py --personal --check
 ```
 
-Implicit invocation is enabled. Editor discovery and the agent's decision to load a skill are separate behaviors. If the skill does not appear, verify the entry file above and restart the session.
+For backup alone, use `--backup` without `--upgrade`. To reverse an upgrade from a verified v1.2.0 backup, use the same candidate installer. It retains the outgoing version as well.
+
+```sh
+python3 scripts/install.py --personal --rollback "$HOME/vue-quality-before-upgrade" --backup "$HOME/vue-quality-before-rollback"
+```
+
+A locally modified backup requires manual inspection and restoration. Restart Codex after any replacement. The installer leaves project policy and CLI lockfiles untouched.
 
 </details>
+
+### Troubleshooting
+
+| Observation | Action |
+| --- | --- |
+| Skipped existing | Inspect the printed version. Use `--check` before assuming an upgrade. |
+| Incomplete or damaged | Back up the folder and use the explicit upgrade command. An empty directory is never a successful check. |
+| Two visible copies | Keep one scope. Move extras outside skill directories. Check the workspace root, nested package, personal directory and configured Codex home. |
+| Missing in a new chat | Check the entry file, restart and try the explicit skill name. See [discovery checks](CONTRIBUTING.md). |
+| Unexpected lockfile | Local CLI installs can refer to a machine-specific source. Use the Python installer when no CLI lock is desired. |
+
+Check mode exits 0 for an exact match, 1 for an absent, older or modified copy and 2 for invalid or conflicting locations. For automatic use, merge the relevant parts of [AGENTS.vue.md](AGENTS.vue.md) into your existing `AGENTS.md`. Implicit selection is enabled. Discovery alone cannot guarantee invocation on every request.
 
 ## Example review
 
@@ -149,9 +177,11 @@ Use one prompt from the table after `$vue-quality`. All 11 guides share [one ent
 
 ## Local test results
 
-[Four real projects](docs/evaluation.md) · 11 workflows per project. The first 44 independent sessions selected 42 intended guides. After clarifying the difference between design assessment and refactoring, the grouped replay selected 44 of 44 and met 86 of 88 answer criteria. The [two missed criteria](docs/evaluation.md#what-the-graders-caught) concern a link destination and a teaching exercise.
+Each of the 11 workflows ran through the combined skill on **IT-Tools, Vue REPL, Nuxt Hacker News and Nuxt UI Dashboard**. In the second full pass, 44 fresh sessions selected the intended guide **44/44** times and earned **87/88** points. A separate four-project rerun after improving the readability guide earned **8/8**. We explicitly supplied the skill in these sessions.
 
-The same 126 runtime cases passed on Node 22 and 24. These include selected upstream components, two Nuxt builds and synthetic fixtures. See the [reproduction guide](examples/workflows/evaluation/) for evidence limits.
+**140 distinct runtime checks** passed on both Node 22 and 24. The 69 browser cases ran in Chromium, Firefox and WebKit. On 11 additional questions repeated three times, the candidate and v1.2.0 each earned 65/66. These examples show no score advantage over the earlier version.
+
+[Results by workflow and limitations](docs/evaluation.md) · [Reproduce the trials](examples/workflows/evaluation/) · [Recorded answers](examples/workflows/evaluation/independent.json)
 
 ## Review criteria
 
@@ -168,7 +198,13 @@ The [handbook](skills/vue-quality/references/handbook.md) pairs every check with
 - [Local results](docs/evaluation.md) separate workflow decisions, application behavior, package checks and editor discovery. The badge above follows GitHub's main branch.
 - Source-only findings cannot establish browser behavior, backend enforcement or production performance. Confirm the affected behavior in an isolated test environment.
 - The [profiler](skills/vue-quality/scripts/profile.mjs) compares locked and installed versions. A match does not establish peer compatibility. The [inventory](skills/vue-quality/scripts/inventory.py) reports paths and empty folders. Determine actual consumers before removing anything.
-- Codex project discovery and Cursor file installation have local checks. Cursor's signed-in picker and automatic selection on every assistant request remain unverified.
+- The optional [project policy](AGENTS.vue.md) tells Codex when to apply Vue Quality. The installer leaves existing project instructions intact.
+
+| Host | Verified locally | Still unverified |
+| --- | --- | --- |
+| Codex | Project and personal discovery in separate homes, v1.2.0 upgrade and rollback, ZIP extraction | Implicit selection for every request |
+| Cursor | Dedicated skill folder, shared CLI copy and plugin contents | Signed-in skill picker and live plugin loading |
+| GitHub | Local source checks and release packaging | Hosted workflow and publication of this candidate |
 
 ```sh
 node skills/vue-quality/scripts/profile.mjs /path/to/vue-app

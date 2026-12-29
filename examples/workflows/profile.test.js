@@ -79,3 +79,24 @@ test('a lock match is independent of the declared range and compiler resolution'
   assert.equal(packages['@vue/compiler-sfc'].installed, '3.2.47')
   assert.equal(compilerFromVue, '3.3.13')
 })
+
+test('identity | an npm alias is unresolved even when both versions agree', t => {
+  const { put, profile } = workspace(t)
+  put('apps/a/package.json', { dependencies: { vue: 'npm:@vue/compat@3.3.13' } })
+  put('node_modules/vue/package.json', { name: '@vue/compat', version: '3.3.13' })
+  put('package-lock.json', { packages: { 'node_modules/vue': { name: '@vue/compat', version: '3.3.13' } } })
+  const vue = profile('a').packages.vue
+  assert.equal(vue.installedName, '@vue/compat')
+  assert.equal(vue.lockedName, '@vue/compat')
+  assert.equal(vue.alias, true)
+  assert.equal(vue.status, 'unknown')
+})
+
+test('identity | hoisted package with unexpected manifest cannot be a match', t => {
+  const { put, profile } = workspace(t)
+  put('package-lock.json', { packages: { 'node_modules/vue': { version: '3.3.13' } } })
+  put('node_modules/vue/package.json', { name: '@vue/compat', version: '3.3.13' })
+  assert.equal(profile('a').packages.vue.status, 'unknown')
+  put('node_modules/vue/package.json', { name: 'vue', version: '3.3.13' })
+  assert.equal(profile('a').packages.vue.status, 'match')
+})

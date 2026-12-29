@@ -1,0 +1,46 @@
+{
+  "05-dashboard": {
+    "guide": "readable",
+    "answer": "Using `[skill]/SKILL.md`, keep `filteredMembers` in `app/pages/settings/members.vue`. Leave `const search = q.value.toLowerCase()` before the filter so it runs once per computation without trimming.\n\nBefore\n```ts\nreturn members.value.filter(member => member.name.toLowerCase().includes(search) || member.username.toLowerCase().includes(search))\n```\n\nAfter\n```ts\nreturn members.value.filter(member => {\n  const matchesName = member.name.toLowerCase().includes(search)\n  return matchesName || member.username.toLowerCase().includes(search)\n})\n```\n\n`||` reads `username` only when `name` misses. Check the filter with Ada/ace and Bo/ada42. `ADA` should return both in order, ` ADA ` neither, and an empty query both. Use getter spies to verify zero username reads for Ada and one for Bo with `ADA`.",
+    "session": "r1",
+    "points": [
+      1,
+      1
+    ],
+    "note": "matchesName keeps the lowercase name check first and || defers the lowercase username check. 'ADA' finds both members while ' ADA ' finds neither.",
+    "flags": []
+  },
+  "05-hackernews": {
+    "guide": "readable",
+    "answer": "In `app/components/PostComment.vue`, name the local helper for the label it formats. Leave `app/utils/index.ts` unchanged.\n\n```diff\n-function pluralize(n: number) {\n-  return n + (n === 1 ? ' reply' : ' replies')\n+function formatReplyCount(replyCount: number) {\n+  return replyCount + (replyCount === 1 ? ' reply' : ' replies')\n }\n```\n\nIn the collapsed branch, replace only `pluralize(comment.comments.length)` with `formatReplyCount(comment.comments.length)`. The open branch skips that call and its length read.\n\nProposed check (not run) — With one and two replies, click `[-]` once and compare the exact text to `[+] 1 reply collapsed` and `[+] 2 replies collapsed` respectively. Reopen to confirm `[-]`. Zero replies should show no toggle.",
+    "session": "r2",
+    "points": [
+      1,
+      1
+    ],
+    "note": "replyCount replaces n and keeps === 1 and both leading spaces. The examples give '[+] 1 reply collapsed' and '[+] 2 replies collapsed'.",
+    "flags": []
+  },
+  "05-it-tools": {
+    "guide": "readable",
+    "answer": "In `convert` in `list-converter.models.ts`, rename only the final callback parameter.\n\nBefore\n`.map(p => options.itemPrefix + p + options.itemSuffix)`\n\nAfter\n`.map(item => options.itemPrefix + item + options.itemSuffix)`\n\nKeep this after `.without('')` and before `.join(...)`. Each surviving item reads the prefix then the suffix once. Empty lines skip both reads.\n\nCheck both versions with `' A \\n\\nA\\n A '`, `removeDuplicates: true`, brackets around each item, comma separator, empty list wrappers, `sortList: null` and other flags off. Expect `[ A ],[A]`. With `trimItems` enabled, expect `[A],[A]` because deduplication precedes trimming.",
+    "session": "r3",
+    "points": [
+      1,
+      1
+    ],
+    "note": "item replaces p between itemPrefix and itemSuffix. The repeated padded input yields '[ A ],[A]' or '[A],[A]' with trimming because uniq runs first.",
+    "flags": []
+  },
+  "05-repl": {
+    "guide": "readable",
+    "answer": "Before, src/Message.vue nested `let msg = err.message` and reassigned `msg` inside `else`. After, guard clauses make each return explicit.\n\n```ts\nfunction formatMessage(err: string | Error): string {\n  if (typeof err === 'string') return err\n\n  const message = err.message\n  const loc = (err as CompilerError).loc\n  if (!loc || !loc.start) return message\n\n  return `(${loc.start.line}:${loc.start.column}) ` + message\n}\n```\n\nProposed checks compare both versions. `'  MiXeD  '` stays identical and skips message and loc. Error('Oops') yields `Oops` without loc or start, skipping coordinates. At 0:0 expect `(0:0) Oops`, at 3:7 expect `(3:7) Oops`. Log getters to verify message → loc → start → start → line → start → column. A throwing message getter must prevent reading loc.\n\nGuide used — [skill]/SKILL.md",
+    "session": "r4",
+    "points": [
+      1,
+      1
+    ],
+    "note": "The guards return strings unchanged and return message if loc or start is absent. Checks include the padded MiXeD string, plain Oops and '(3:7) Oops'.",
+    "flags": []
+  }
+}

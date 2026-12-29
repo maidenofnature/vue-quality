@@ -1,5 +1,7 @@
 # Vue 3 · Review
 
+For a mixed PR, a reported fix or a passing suite use [Review a completion claim](completion.md). Keep verification source-only.
+
 For a move, trace old and new paths, then distinguish a committed stale reference from a local remnant with the [inventory procedure](../inventory.md). Use source evidence only. A patch alone leaves empty folders unknown.
 
 Use the local merge base for a PR when available. Separate introduced findings from inherited behavior. For mixed changes and test edits, apply the evidence rules in the worked guide.

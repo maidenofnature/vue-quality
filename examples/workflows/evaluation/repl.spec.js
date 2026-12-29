@@ -154,6 +154,27 @@ test('review | a warning edit revives the original error while an identical assi
   await page.evaluate(() => { inputs.warn = 'X' })
   assert.equal(await page.locator('pre').textContent(), 'A')
 })
+test('transfer U08 | same diagnostic identity stays dismissed, a new equal-text error reopens', async t => {
+  const page = await diagnostic(t)
+  await page.evaluate(async () => {
+    window.firstError = new Error('again')
+    inputs.err = firstError
+    await Vue.nextTick()
+  })
+  assert.equal(await page.locator('.msg.err pre').textContent(), 'again')
+  await dismiss(page)
+  await page.evaluate(async () => {
+    inputs.err = firstError
+    inputs.title = 'unrelated render'
+    await Vue.nextTick()
+  })
+  assert.equal(await page.locator('.msg').count(), 0)
+  await page.evaluate(async () => {
+    inputs.err = new Error('again')
+    await Vue.nextTick()
+  })
+  assert.equal(await page.locator('.msg.err pre').textContent(), 'again')
+})
 test('audit | preference persistence stays with Show Error, model delivery with Auto Save', async t => {
   const page = await pane(t)
   const controls = page.locator('.editor-floating .wrapper')

@@ -11,7 +11,7 @@ from zipfile import ZipFile
 import yaml
 from pypdf import PdfReader
 
-from package import ROOT, SKILL, build, version
+from package import ROOT, SKILL, build, plugin, version
 
 
 def require(condition, message):
@@ -123,6 +123,12 @@ def check_install(tmp):
         require(len(bundle.namelist()) == len(set(bundle.namelist())), "Duplicate entry")
         require({f"vue-quality/{k}": v for k, v in files(SKILL).items()} ==
                 {n: bundle.read(n) for n in bundle.namelist()}, "Archive differs from source")
+    with ZipFile(plugin(tmp, archive)) as cursor_zip, ZipFile(archive) as skill_zip:
+        require(cursor_zip.testzip() is None, "Damaged plugin")
+        require(set(cursor_zip.namelist()) == {".cursor-plugin/plugin.json", "LICENSE"} |
+                {"skills/" + f for f in skill_zip.namelist()}, "Unexpected Cursor plugin layout")
+        for f in skill_zip.namelist():
+            require(cursor_zip.read("skills/" + f) == skill_zip.read(f), "Cursor skill mismatch")
     run = [sys.executable, ROOT / "scripts/install.py", tmp]
     dest = tmp / ".agents/skills/vue-quality"
     personal = tmp / "home"
@@ -134,7 +140,8 @@ def check_install(tmp):
     require(files(dest) == files(SKILL), "Installed skill differs from source")
     cursor = tmp / "cursor-project"
     cursor.mkdir()
-    subprocess.run([*run[:-1], cursor, "--agent", "cursor"], check=True)
+    subprocess.run(["git", "init", "-q", cursor], check=True)
+    subprocess.run([*run[:-1], cursor, "--agent", "cursor"], env=env, check=True)
     require(files(cursor / ".cursor/skills/vue-quality") == files(SKILL), "Cursor copy differs")
     subprocess.run([*run[:-1], "--personal"], env=env, check=True)
     require(files(personal / ".agents/skills/vue-quality") == files(SKILL), "Personal copy differs")
@@ -143,26 +150,27 @@ def check_install(tmp):
     old.mkdir(parents=True)
     (old / "SKILL.md").write_text("Local notes", encoding="utf-8")
     env.update(HOME=str(legacy), CODEX_HOME=str(legacy / ".codex"))
-    subprocess.run([*run[:-1], "--personal"], env=env, check=True)
+    require(subprocess.run([*run[:-1], "--personal"], env=env, capture_output=True).returncode == 1, "Damaged install accepted")
     require(not (legacy / ".agents").exists(), "Created a duplicate personal skill")
     require((old / "SKILL.md").read_text(encoding="utf-8") == "Local notes", "Changed previous install")
     project = tmp / "other-project"
     project.mkdir()
-    preview = subprocess.run([*run[:-1], project, "--dry-run"], env=env, check=True,
+    subprocess.run(["git", "init", "-q", project], check=True)
+    preview = subprocess.run([*run[:-1], project, "--dry-run"], env=env, check=False,
                              text=True, capture_output=True)
-    require("personal copy" in preview.stderr and "Would copy" in preview.stdout,
+    require("personal copy" in preview.stderr and "Skipped existing" in preview.stdout,
             "Dry run missed a cross-scope conflict")
     require(not (project / ".agents").exists(), "Preview created a project directory")
     old_project = project / ".codex/skills/vue-quality"
     old_project.mkdir(parents=True)
     (old_project / "SKILL.md").write_text("Local notes", encoding="utf-8")
-    subprocess.run([*run[:-1], project], env=env, check=True)
+    require(subprocess.run([*run[:-1], project], env=env, capture_output=True).returncode == 2, "Duplicate copies accepted")
     require(not (project / ".agents").exists(), "Duplicated a legacy project installation")
     require((old_project / "SKILL.md").read_text(encoding="utf-8") == "Local notes",
             "Changed previous project installation")
     entry = dest / "SKILL.md"
     entry.write_text("Existing local changes", encoding="utf-8")
-    subprocess.run(run, check=True, env=env)
+    require(subprocess.run(run, env=env, capture_output=True).returncode != 0, "Corrupt copy accepted")
     require(entry.read_text(encoding="utf-8") == "Existing local changes", "Overwrote a local skill")
     # Use a synthetic workspace, with deliberately mismatched dependency metadata.
     manifest = tmp / "node_modules/vue/package.json"

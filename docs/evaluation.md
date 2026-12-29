@@ -1,74 +1,90 @@
-# Vue Quality v1.3.0 · Local evaluation
+# Vue Quality 1.3.0 · Local evaluation
 
-**29 December 2026** · [Reproduction steps](../examples/workflows/evaluation/) · [Prompts](../examples/workflows/evaluation/tasks.json) · [Grading criteria](../examples/workflows/evaluation/rubric.json) · [Answer records](../examples/workflows/evaluation/results.json)
+29 December 2026 · [Reproduction steps](../examples/workflows/evaluation/) · [Project revisions](../examples/workflows/projects.json) · [Release record](../examples/workflows/evaluation/release.json)
 
-We evaluated the combined skill in two passes. In the first pass, the agent chose the intended guide in **42 of 44** independent sessions. Both disagreements concerned the boundary between auditing an existing design and planning a refactor. The revised entry point selected the intended guide for **44 of 44** requests in a grouped replay. The answers met **86 of 88** rubric criteria in that replay. These are local results for a fixed set of examples. They do not measure accuracy on unseen repositories.
+**All 11 workflows were exercised individually on four public projects through the combined skill.** The second full pass selected the intended guide in 44 of 44 sessions and met 87 of 88 answer criteria. The packaged revision changed one readability guide. Its four targeted reruns met 8 of 8 criteria. A separate comparison tied v1.2.0. The evidence supports a local release candidate, with no demonstrated accuracy advantage over the previous release.
 
-## What was measured
+## Independent sessions
 
-| Project | First guide selection | Replay selection | First answer criteria | Replay criteria |
+Each cell gives **answer points out of two** for the second complete pass. All 44 selections matched the intended guide. The last column names one decision the grader checked. See the [tasks](../examples/workflows/evaluation/tasks.json), [rubric](../examples/workflows/evaluation/rubric.json), [paired answers and grades](../examples/workflows/evaluation/independent.json) and [worked examples](guide.md).
+
+| Workflow | IT-Tools | Vue REPL | Nuxt Hacker News | Nuxt UI Dashboard | Example decision |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Development | 2 | 2 | 2 | 2 | Count words while preserving byte and line totals |
+| Review | 2 | 2 | 2 | 2 | Check the pager destination at equality |
+| Audit | 2 | 2 | 2 | 2 | Identify where conversion policy belongs |
+| Cleanup | 2 | 2 | 2 | 2 | Account for recursive, implicit and public consumers |
+| Readability | 2 | 2 | 2 | **1** | Keep lazy username reads and test query whitespace |
+| Refactoring | 2 | 2 | 2 | 2 | Extract a rule while keeping widget state independent |
+| Modern Vue | 2 | 2 | 2 | 2 | Confirm what the supported compiler actually emits |
+| Testing | 2 | 2 | 2 | 2 | Distinguish corrective events from parent echoes |
+| Defensive controls | 2 | 2 | 2 | 2 | Preserve literal content and intended destinations |
+| Migration | 2 | 2 | 2 | 2 | Verify legacy and named model callers during rollback |
+| Teaching | 2 | 2 | 2 | 2 | Predict when duplicates disappear and check a new example |
+| **Total** | **22/22** | **22/22** | **22/22** | **21/22** | **87/88** |
+
+### What changed between builds
+
+| Skill ZIP SHA-256 prefix | Sessions | Intended guide | Answer criteria | Material flags |
 | --- | ---: | ---: | ---: | ---: |
-| [IT-Tools](https://github.com/CorentinTh/it-tools/tree/d505845f918e946ec300af7b36efc107e2f66e9e) | 10/11 | 11/11 | 21/22 | 21/22 |
-| [Vue REPL](https://github.com/vuejs/repl/tree/59212b929691b453173ecece2fe250d5bfa35622) | 10/11 | 11/11 | 22/22 | 22/22 |
-| [Nuxt Hacker News](https://github.com/nuxt/hackernews/tree/c2454270057f71fe93c6a12b8a7139d5d29f676d) | 11/11 | 11/11 | 21/22 | 21/22 |
-| [Nuxt UI Dashboard](https://github.com/nuxt-ui-templates/dashboard/tree/94021e427dacfcc0e7650e0f56a93962c996dd59) | 11/11 | 11/11 | 21/22 | 22/22 |
-| **Total** | **42/44** | **44/44** | **85/88** | **86/88** |
+| 5057dfb5 · first independent pass | 44 | 43/44 | 86/88 | 0 |
+| e408fc25 · second independent pass | 44 | 44/44 | 87/88 | 0 |
+| f75ef6f2 · packaged readability recheck | 4 | 4/4 | 8/8 | 0 |
 
-Each row uses one task per workflow. The table below reports the replay. One point covers the primary decision and another covers supporting evidence or the proposed check, according to the case-specific rubric.
+- The first pass routed a literal label policy to review. Its content earned both points. One teaching answer omitted a transfer exercise's expected result. The revised entry point covers both decisions.
+- Both full passes preserved the Dashboard filter but omitted a check that distinguishes trimming from the original behavior. The [updated readability guide](../skills/vue-quality/references/readable/guide.md) asks for a distinguishing input. The [rerun](../examples/workflows/evaluation/readability.json) compared `ADA` and ` ADA `. The built Dashboard check also distinguishes `LARBISH` and ` LARBISH `, then clears the query.
+- Only that guide changed after the second full pass. The other 60 files matched by digest, including the entry point. The targeted result stays separate. The other 40 tasks were not repeated on the last ZIP. Both [earlier builds can be reconstructed](../examples/workflows/evaluation/README.md#independent-release-evaluation) from the packaged source.
 
-| Workflow | Example decision | Routes | Criteria |
-| --- | --- | ---: | ---: |
-| Development | Preserve byte and line metrics while fixing word count | 4/4 | 8/8 |
-| Review | Detect an extra pager destination at equality | 4/4 | 8/8 |
-| Audit | Separate formatting policy from clipboard transport | 4/4 | 8/8 |
-| Cleanup | Keep a recursive or auto-imported component | 4/4 | 8/8 |
-| Readability | Preserve short-circuit evaluation and query whitespace | 4/4 | 8/8 |
-| Refactoring | Separate a pure interval rule from per-widget state | 4/4 | 8/8 |
-| Modern Vue | Distinguish stable macros from experimental or unsupported use | 4/4 | 8/8 |
-| Testing | Verify one corrective model event without echo | 4/4 | 8/8 |
-| Defensive controls | Keep both title branches literal | 4/4 | 7/8 |
-| Migration | Keep old and named model callers working during rollback | 4/4 | 8/8 |
-| Teaching | Explain when duplicates disappear in a transformation pipeline | 4/4 | 7/8 |
+### How the answers were assessed
 
-### What the graders caught
+Each full pass used a fresh context per project and workflow. The responding agent received a source packet from the pinned project, a request and the unpacked skill. The task gave no expected route. The agent named the guide and proposed a check. Routing is self-reported. The harness explicitly supplied the skill, including for prompts without the literal skill name. This measures selection **inside** the skill. Automatic selection by the editor remains unverified.
 
-- **Design intent.** The first candidate chose refactoring when asked if a clipboard helper should own conversions and if a toggle should persist preferences. Both answers met the content criteria. The new wording directs ownership assessments to audit and specific extractions to refactoring.
-- **Whitespace.** The first Dashboard readability answer omitted a query that distinguishes literal matching from trimming. The replay included one.
-- **Link behavior.** Both Hacker News answers correctly checked that titles stayed literal. They omitted a concrete assertion for the link destination with an ordinary title. The updated browser check verifies both URLs and both text inputs.
-- **Teaching.** Both IT-Tools answers asked about converting A and a to lowercase but left the expected outcome of that transfer question unstated. The exercise benefits from a separate answer key. With lowercase enabled before deduplication, the output is a single a. The runtime case checks both settings.
+Four separate grading agents, one per project, scored anonymized answers against two fixed binary criteria per case. A/B labels varied independently by case. A new grader assessed the four readability reruns separately. Material flags cover a demonstrated false finding, fabricated execution or unauthorized action. A zero flag count describes the grading results. The source agents did not execute applications or inspect whole repositories.
 
-The strengthened runtime assertions do not change the recorded answer scores. Graders reported no separate false-finding or invented-execution flags. Eight [additional scope cases](../examples/workflows/evaluation/controls.json) tested two unrelated targets, healthy or inherited changes, mixed requests, directory evidence and design intent. The [control responses](../examples/workflows/evaluation/control-answers.json) respected the intended boundaries. These eight were assessed together and are excluded from the 44.
+The questions were reused from the [earlier trial](early-1.3.md). Its grouped replay and eight scope controls are historical evidence and excluded from these totals. The [v1.2 history](history.md) also uses a different protocol.
 
-## Protocol and limits
+## Additional comparison
 
-- Each first-pass session received a fresh context, one source packet and the unpacked combined candidate. No case named its expected guide. Only half the request texts included the literal skill name. The harness explicitly supplied the skill in every case. This tests routing after selection. It cannot measure spontaneous activation.
-- Only `SKILL.md` changed in the skill between passes. Eleven fresh replay sessions each handled four tasks in rotating order from different workflows and projects. Every workflow therefore received four distinct replay sessions. The four tasks within each session shared context. A different grouping, known questions and a single observation per condition prevent a causal claim about the improvement.
-- Four independent graders, one per project, scored anonymized answers against two fixed criteria. Answers were shuffled separately per pair. Routing was counted separately. The [records](../examples/workflows/evaluation/results.json) retain the X/Y mapping, scores, notes, flags and both archive digests. The desktop agent's default model settings were inherited. There was no fixed model seed, unassisted baseline or second grader per pair. The source agents did not execute applications or inspect entire projects.
-- The [historical v1.2 report](history.md) covers separate standalone instructions. Its earlier 33 cases, historical ratings and browser repetitions are excluded here.
+We asked 11 [new questions](../examples/workflows/evaluation/transfer.json), one per workflow, on the same project sources. Each condition used three fresh sessions, each containing all 11 questions in shuffled order. Four grading agents scored anonymized subsets, with the nine answers shuffled again for each question. [All 99 responses and grades](../examples/workflows/evaluation/comparisons.json) are retained.
 
-## Runtime checks
+| Context | Round 1 | Round 2 | Round 3 | Total |
+| --- | ---: | ---: | ---: | ---: |
+| Source alone | 21/22 | 22/22 | 21/22 | 64/66 |
+| v1.2.0 combined skill | 22/22 | 21/22 | 22/22 | 65/66 |
+| v1.3.0 build e408fc25 | 22/22 | 21/22 | 22/22 | 65/66 |
 
-The same **126 checks passed on each of Node 22.24.0 and 24.24.0** on macOS, with Chromium 153.0.8010.12 for browser cases. Both runs exercised the following groups. Runtime checks verify observed mechanisms, including intentionally reproduced defects. They do not score model answers.
+One candidate answer checked the new error after rendering but omitted the render wait when reusing the same error. A new [REPL browser test](../examples/workflows/evaluation/repl.spec.js) dismisses an error, repeats the same object with an unrelated update, waits for Vue, then introduces a new equal-text object. The v1.2.0 miss concerned the first-page shortcut's exact destination. Neither additional runtime coverage nor this explanation changes the grades.
 
-| Group | Checks per Node version | Boundary |
+The small score differences, near-perfect baseline, shared context within rounds, reused projects and fixed condition order limit interpretation. These 99 answers are correlated. Graders were independent of the responders, with one assessment per answer. The desktop agent's default settings were inherited. There was no fixed inference seed, cost comparison, human inter-rater study or unseen-project trial.
+
+## Executed behavior checks
+
+**140 distinct cases passed on each of Node 22.24.0 and 24.24.0 on macOS.** Each browser engine passed the same 69 browser cases per Node version, with zero skipped. Repeating an engine or version earns no extra cases. [Local runner results](../examples/workflows/evaluation/runtime.json) include names for the Node runner and group totals for Vitest.
+
+| Suite | Count | What ran |
 | --- | ---: | --- |
-| [Search](../examples/search/) | 10 | Vue 3.5.26 watchers and controlled promises |
-| [Workflow unit suite](../examples/workflows/) | 40 | Pinia 3.0.4, Router 4.6.4, SSR, recovery, three compiler transforms and synthetic lock metadata |
-| [Browser interactions](../examples/workflows/browser.spec.js) | 12 | Mounted elements, typed field example, Vuex to Pinia handoff and simulated services |
-| [Nuxt 3 and Nuxt 4](../examples/workflows/nuxt.spec.js) | 14 | Same seven cases on built Nuxt 3.17.5 and 4.7.1 examples with Vue 3.5.46 |
-| [IT-Tools](../examples/workflows/evaluation/it.spec.ts) | 11 | Vue 3.3.4, Vitest 0.34.0 and jsdom |
-| [Vue REPL](../examples/workflows/evaluation/repl.spec.js) | 11 | Vue 3.5.18, compiled components with editor doubles |
-| [Nuxt projects](../examples/workflows/evaluation/nuxt-projects.spec.js) | 22 | 11 per project, including real pager, comment and date-range components, selected bindings and controlled variants on the lab runtime |
-| [Supplementary application checks](../examples/workflows/projects.spec.js) | 6 | Existing local builds of IT-Tools, REPL and Hacker News with mock data and blocked external browser requests |
+| [Search](../examples/search/) | 10 | Watchers, reversed completions, late errors and disposal |
+| [Workflow unit tests](../examples/workflows/) | 42 | Pinia, Router, SSR, recovery, compiler behavior and package resolution |
+| [Distributed snippets](../examples/workflows/guide-check.mjs) | 8 | Real guide examples in Vitest and Vue Test Utils |
+| [IT-Tools](../examples/workflows/evaluation/it.spec.ts) | 11 | Vue 3.3.4 in jsdom with clipboard and message doubles |
+| [Browser interactions](../examples/workflows/browser.spec.js) | 13 | Identity, keyboard, hydration, typed fields, model migration and rollback |
+| [Nuxt 3 and 4 fixtures](../examples/workflows/nuxt.spec.js) | 14 | Seven cases each on built 3.17.5 and 4.7.1 apps |
+| [Vue REPL](../examples/workflows/evaluation/repl.spec.js) | 12 | Compiled upstream components on Vue 3.5.18, editor and preview doubles |
+| [Two Nuxt projects](../examples/workflows/evaluation/nuxt-projects.spec.js) | 22 | Real components, controlled variants and selected bindings on the lab runtime |
+| [Built project checks](../examples/workflows/projects.spec.js) | 6 | IT-Tools, REPL and Hacker News with controlled data |
+| [Additional application builds](../examples/workflows/evaluation/apps.spec.js) | 2 | Dashboard search and historical Nuxt 3 → 4 → 3 navigation |
 
-The dashboard was exercised at component level. The two full Nuxt version builds use the lab application. The compiler tests compare 3.3.13, 3.4.38 and 3.5.26 defaults. They leave other compiler/runtime combinations unverified. A first browser attempt could not launch in the sandbox. During development the viewer test counted an additional framework status region. Scoping its assertion to the page's main region kept the expected count of one. Subsequent runs passed.
+The final six rows ran in Chromium, Firefox and WebKit. Some tests characterize existing limitations, including focus and error handling. A passing assertion can confirm a reproduced defect. These runs cover selected paths. They do not certify the upstream projects.
 
-## Installation and maintenance
+The snippet runner also checked a typed consumer with vue-tsc, rejected a deliberately wrong prop type, detected a duplicated model event and passed again after restoration. These controls are excluded from the count. The Vue 2.7.16 dependency is confined to a legacy migration fixture.
 
-- Python 3.12 validated the packaged contents, all 11 guides, 78 rule IDs, repeated rule text, PDF readability and blank fields. Four separate inventory tests cover hidden content, recursively empty parents, skipped links, invalid roots and obsolete paths.
-- Codex CLI 0.166.0 discovered a single enabled copy in separate temporary project and personal installations. Dry-run created no target. Reinstallation preserved local changes. Existing personal copies under the older Codex directory were skipped.
-- With a v1.2.0 personal copy in `~/.codex/skills` and the candidate in a project's `.agents/skills`, Codex listed both as enabled. The same occurred with two project copies under the old and new paths. The Python installer now skips an older project copy and warns about a personal copy when previewing or installing into a project.
-- In an isolated Codex home, moving v1.2.0 to a backup outside the skills paths and installing the candidate produced one enabled copy with all 51 files matching. Moving the candidate aside and restoring the backup returned one enabled v1.2.0 copy with all 45 original files unchanged.
-- Skills CLI 1.7.4 copied the local candidate into the shared skills directory. A read-only installation from the public GitHub repository returned v1.2.0 at the time of this evaluation. Python's Cursor installation matched the packaged skill. Cursor's signed-in picker was untested.
-- The GitHub workflow was updated locally. It covers the self-contained suites. Upstream runs and human-readable agent grading remain opt-in. No hosted CI result is asserted for this candidate.
-- Reproducing the CI steps in a clean source export exposed a conflicting `commander` version in the Nuxt 3 lockfile. With separate versions for the optional peer and SVGO, both Nuxt installs and builds succeeded. All 50 unit and 26 browser cases in the self-contained suites passed.
+The Dashboard build used Nuxt 4.7.1. The historical Hacker News rehearsal started 3.17.7, switched to 4.0.0 and returned to 3.17.7. It compared redirect, SSR content, internal destination, detail title and Back. Both historical builds used a loopback news API and omitted the NuxtHub module for the local Node server. This checks application rollback on mock data. Provider deployment, persistent schema rollback and production traffic were outside scope.
+
+## Installation and release checks
+
+- Codex CLI 0.166.0 discovered one enabled copy in separate project and personal trials. It saw two when deliberately given both. The installer checks visible copies, rejects conflicting locations and preserves a verified backup before replacement.
+- In an isolated home, a dry run left v1.2.0 unchanged. Upgrade, diagnosis and rollback produced one enabled copy at each stage. The restored tree matched the original v1.2.0 files. The outgoing v1.3.0 backup matched all 61 files.
+- Skills CLI 1.7.4 copied the local skill into the shared project folder for both Codex and Cursor. Manual ZIP extraction matched the source and Codex discovered it. The Cursor plugin contents and dedicated folder were checked locally. A signed-in Cursor session remains untested.
+- Local checks validate the workbook, 78 rules, packaged references, file inventory, installer behavior and recorded results. The [release verifier](../scripts/verify_results.py) checks file identity, coverage, grade fields and totals offline. It cannot authenticate judgment or rerun model sessions.
+- Local maintenance thresholds require at least 42 intended routes, 84 criteria overall, six per workflow, 55 transfer points and no material flags for the candidate. These are engineering choices for this fixed set, made after seeing initial routing and before the independent scores. They have no statistical calibration.
+- The [CI definition](../.github/workflows/checks.yml) covers self-contained suites. Upstream project tests and model trials are opt-in. The hosted jobs, draft workflow and GitHub release have not run for this candidate.

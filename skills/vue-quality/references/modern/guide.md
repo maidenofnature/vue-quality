@@ -1,5 +1,7 @@
 # Vue 3 · Modern Vue
 
+For aliases, hoisting or a library distribution use [Consumer compatibility decisions](consumer.md).
+
 For a workspace record compiler, client, server and consumer versions per target. A matching lock and installed copy can still fall outside the declared range. Check all three before approving a feature.
 
 Distinguish a compatibility report from a source change or package upgrade. Reserve dependency changes for an explicit upgrade request. Treat package metadata as evidence only. Use trusted versioned sources and separate release support from symbol deprecation. Use the evidence categories in the worked guide before calling anything deprecated.
@@ -11,7 +13,7 @@ Use isolated fixtures and the existing runner for relevant checks. Avoid live ef
 Identify the target package, runtime, SFC compiler, peer range and distribution format. If metadata inspection with Node is in scope, optionally run `node scripts/profile.mjs /path/to/package` from this skill directory if Node is available. It compares static package metadata, including common npm, pnpm and Yarn workspace layouts. Read the [resolution limits](fieldwork.md) before interpreting unknowns. An empty mismatch list alone cannot establish compatibility.
 
 - Record declared ranges and resolved versions separately. For published source components, consider downstream compiler versions. For precompiled libraries, check emitted runtime helpers.
-- Use [the feature matrix](checks.md) to pair each proposal with its minimum version, a concrete benefit and a compatible fallback. Treat unknown ranges as unresolved.
+- Use [the feature matrix](fieldwork.md#upgrade-decisions) and [the modern checks](checks.md) to pair each proposal with its minimum version, a concrete benefit and a compatible fallback. Treat unknown ranges as unresolved.
 - Preserve Options API code that already works unless migration is requested. Avoid changing dependencies to justify syntax preferences.
 - For a model conversion test initial undefined values, parent resets, modifiers and exact update payloads. For reactive destructuring test a second parent update and any getter passed to another function.
 

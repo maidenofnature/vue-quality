@@ -1,0 +1,1014 @@
+{
+  "U01": {
+    "b1": {
+      "answer": "In ItemListNav.vue insert <NuxtLink v-if=\"page > 2\" :to=\"`/${feed}/1`\">first</NuxtLink> before the previous link. The template already tracks both props. Leave hasMore and both existing v-if/v-else pairs untouched. Mount once with feed=\"news\", maxPage=4 and page=2. Await prop changes to 3, then 2. Assert first is absent, links to /news/1, then disappears. At page 3 verify prev targets /news/2 and more targets /news/4. Check prev stays disabled at 1 and more at 4.",
+      "label": "E",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Uses page > 2 with the feed. Tests absent, /news/1, absent and both page 3 neighbors.",
+      "flags": []
+    },
+    "b2": {
+      "answer": "In ItemListNav.vue insert <NuxtLink v-if=\"page > 2\" :to=\"`/${feed}/1`\">first</NuxtLink> before the previous link. The template already reads reactive props. Leave hasMore and both existing v-if/v-else pairs untouched. Mount once with feed='news', maxPage=4 and page=2. Await prop changes to 3 and back to 2. Assert the first shortcut appears only at 3 and targets /news/1. Check previous and more target pages 1/3, then 2/4, then 1/3. Identify links by label because previous also targets page one at 2.",
+      "label": "D",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Guards the feed link above 2. Distinguishes first by label and checks /news/1 plus previous and more through the round trip.",
+      "flags": []
+    },
+    "b3": {
+      "answer": "In app/components/ItemListNav.vue insert <NuxtLink v-if=\"page > 2\" :to=\"`/${feed}/1`\">first</NuxtLink> before the previous link. The template already tracks page and feed. Keep each existing v-if/v-else pair together and leave hasMore alone. With feed 'news' and maxPage 4, update the same instance from page 2 to 3 and back. Assert first is absent, points to /news/1, then disappears. On page 3, previous and more should still point to /news/2 and /news/4.",
+      "label": "H",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Feed-based route guarded by page > 2. Checks /news/1 on the round trip and previous/more at page 3.",
+      "flags": []
+    },
+    "p1": {
+      "answer": "In ItemListNav.vue insert <NuxtLink v-if=\"page > 2\" :to=\"`/${feed}/1`\">First</NuxtLink> just before the previous link. The template already tracks both props. Leave the existing v-if/v-else pairs and hasMore intact. On one mounted instance with feed='news' and maxPage=4, await each page update from 2 to 3 and back to 2. First should appear only on 3, pointing to /news/1. Check that previous and more still point to /news/2 and /news/4 on page 3.",
+      "label": "F",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Binds the feed route above page 2. Checks 2→3→2 with /news/1 and unchanged /news/2 and /news/4 at 3.",
+      "flags": []
+    },
+    "p2": {
+      "answer": "In ItemListNav.vue insert <NuxtLink v-if=\"page > 2\" :to=\"`/${feed}/1`\">first</NuxtLink> before the previous link, outside its v-if/v-else pair. The template already tracks page and feed. Leave hasMore and both existing controls unchanged. With feed='news' and maxPage=4, update one mounted instance from page 2 to 3 and back, awaiting each render. Find the shortcut by name since previous already targets /news/1 on page 2. Only page 3 shows first, alongside previous at /news/2 and more at /news/4.",
+      "label": "A",
+      "points": [
+        1,
+        0
+      ],
+      "note": "Uses page > 2 and the feed route. Checks visibility and neighbors at 3, but /news/1 is checked only as previous at 2, never as the shortcut's destination.",
+      "flags": []
+    },
+    "p3": {
+      "answer": "In ItemListNav.vue insert <NuxtLink v-if=\"page > 2\" :to=\"`/${feed}/1`\">First</NuxtLink> before the previous link, keeping both existing v-if/v-else pairs and hasMore intact. The template already tracks page and feed. With feed='news' and maxPage=4, update one mounted instance from page 2 to 3 and back, awaiting each render. Expect First absent, then pointing to /news/1, then absent. Check prev/more still target /news/1 and /news/3 at 2, then /news/2 and /news/4 at 3. Check disabled controls at both endpoints.",
+      "label": "C",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Uses the feed and > 2 guard. Checks /news/1 on 2→3→2, both adjacent links and disabled endpoints.",
+      "flags": []
+    },
+    "n1": {
+      "answer": "In ItemListNav.vue insert <NuxtLink v-if=\"page > 2\" :to=\"`/${feed}/1`\">First</NuxtLink> before the previous-link pair. The existing template already tracks page and feed. Keep hasMore and both existing v-if/v-else pairs untouched. Reuse one instance with feed news and maxPage 4. Await each update from page 2 to 3 and back. First should appear only at 3 with href /news/1. Check previous and next target /news/1 and /news/3 at 2, then /news/2 and /news/4 at 3. At 4, more remains disabled.",
+      "label": "G",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Feed-specific link after 2. Tests first href /news/1, both neighbors across 2→3 and disabled more at 4.",
+      "flags": []
+    },
+    "n2": {
+      "answer": "In `ItemListNav.vue`, insert <NuxtLink v-if=\"page > 2\" :to=\"`/${feed}/1`\">first</NuxtLink> before the previous link. The template already tracks both props. Leave the existing prev and more branches, including `hasMore`, intact. On one mounted instance with feed `news` and maxPage 4, change page 2 → 3 → 2, awaiting each render. Expect first to be absent, link to `/news/1`, then disappear. At page 3, confirm prev points to `/news/2` and more to `/news/4`.",
+      "label": "I",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Uses the feed and > 2 condition. Verifies /news/1 appears between two page 2 renders with both neighboring routes intact.",
+      "flags": []
+    },
+    "n3": {
+      "answer": "In ItemListNav.vue insert <NuxtLink v-if=\"page > 2\" :to=\"`/${feed}/1`\">First</NuxtLink> before the previous link. The template already tracks page and feed. Leave both existing v-if/v-else pairs and hasMore unchanged. On one mounted instance with feed='news' and maxPage=4, move from page 2 to 3 and back, awaiting each render. First should appear only on 3, pointing to /news/1. Previous and more should target pages 1 and 3 on page 2, then 2 and 4 on page 3.",
+      "label": "B",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Feed-based first link above 2, with /news/1 and both adjacent routes checked across 2 and 3.",
+      "flags": []
+    }
+  },
+  "U02": {
+    "b1": {
+      "answer": "Yes. In HomePeriodSelect.vue, start with daily selected for January 1–30, then extend through January 31. eachDayOfInterval counts both endpoints. At 31 days the original offers daily and weekly, preserving daily. The patch offers weekly and monthly, so watch(periods) replaces daily with weekly through v-model. Assert the options and the parent period received by HomeChart after updating the range on the same mount. The watcher is lazy. At 30 days both versions retain daily and offer weekly.",
+      "label": "A",
+      "points": [
+        1,
+        1
+      ],
+      "note": "At 31 inclusive days daily/weekly becomes weekly/monthly. The range extension triggers weekly through v-model while 30 retains daily.",
+      "flags": []
+    },
+    "b2": {
+      "answer": "Yes. In HomePeriodSelect.vue, start with January 1–30 inclusive and daily selected. Replace range with January 1–31. eachDayOfInterval counts 31 days. Previously periods offered daily and weekly, preserving daily. With < 31 it offers weekly and monthly. watch(periods) now replaces the invalid selection with weekly through v-model, changing the period supplied to HomeChart, HomeStats and HomeSales. Check the parent model after the update. As a control, extending January 1–29 to January 1–30 keeps daily and weekly available and daily selected in both versions.",
+      "label": "C",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Compares both option sets at 31 days and traces daily to weekly through the watcher. A 29→30 control retains daily.",
+      "flags": []
+    },
+    "b3": {
+      "answer": "Yes. In HomePeriodSelect.vue, start with daily selected for January 1–30 and replace the range with January 1–31. eachDayOfInterval counts both endpoints. At 31 days the patch changes [daily, weekly] to [weekly, monthly]. The non-immediate watch(periods) now invalidates daily and selects weekly, updating the parent period and its chart. Check the options and update:modelValue after the range change. At 30 days both versions retain daily with no correction. Keep <= 31 to preserve behavior.",
+      "label": "F",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Traces 30→31 to weekly/monthly replacing daily/weekly and the non-immediate watcher selecting weekly. Daily stays at 30.",
+      "flags": []
+    },
+    "p1": {
+      "answer": "Yes. In HomePeriodSelect.vue, start with daily selected for January 1–30. Replace the range on the same instance with January 1–31. eachDayOfInterval counts both endpoints. Previously daily and weekly remained available. With < 31, the options become weekly and monthly. watch(periods) replaces the invalid daily selection with weekly through v-model, changing the parent period used by HomeChart. After the update, check for one update:modelValue carrying weekly. At 30 days both versions retain daily without emitting a correction.",
+      "label": "E",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Explains the two option sets at January 1–31 and the weekly update for previously selected daily. At 30 there is no correction.",
+      "flags": []
+    },
+    "p2": {
+      "answer": "Yes. HomePeriodSelect.vue line 20 changes the choices for exactly 31 inclusive days. On one mounted page with daily selected, extend January 1–30 to January 1–31. Previously daily and weekly remained available. The patch offers weekly and monthly, so watch(periods) replaces daily with weekly through v-model, changing the period passed to HomeChart and the other dashboard panels. Check the options and parent value after the update. As a control, extending January 1–29 to January 1–30 retains daily in both versions.",
+      "label": "I",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Compares the 31-day options, traces the changed range to a weekly parent value instead of daily and gives a 29→30 control.",
+      "flags": []
+    },
+    "p3": {
+      "answer": "Yes. In HomePeriodSelect.vue, eachDayOfInterval counts both endpoints. Start with daily selected for January 1–30, then replace range with January 1–31 on the same instance. Previously periods still offered daily and weekly. With < 31 it offers weekly and monthly, so watch(periods) replaces daily with weekly, changing the parent period and HomeChart input. Check one update:modelValue carrying weekly after the range change. As a control, extend 29 days to 30. Both versions keep daily without emitting.",
+      "label": "D",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Identifies the inclusive 31-day options switch and weekly model correction after range replacement. A 29→30 change needs no correction.",
+      "flags": []
+    },
+    "n1": {
+      "answer": "Yes. In HomePeriodSelect.vue, extend January 1–30 to January 1–31 on the same instance while daily is selected. eachDayOfInterval includes both endpoints. At 31 days the patch replaces daily/weekly with weekly/monthly. The non-immediate periods watcher now emits update:modelValue with weekly, changing index.vue’s period for HomeChart, HomeStats and HomeSales. Previously daily remained valid. Assert options and exactly one weekly update after the change. As a control, extending 29 to 30 days keeps daily/weekly and emits nothing in either version.",
+      "label": "G",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Checks the switch to weekly/monthly on the inclusive 31st day, one weekly update for selected daily and no update on 29→30.",
+      "flags": []
+    },
+    "n2": {
+      "answer": "Yes. In `HomePeriodSelect.vue` line 20, `< 31` silently changes an existing daily selection. With daily selected, extend January 1–30 to January 1–31 on the same instance. `eachDayOfInterval` counts both endpoints. Previously daily and weekly remained available. The patch offers weekly and monthly, so `watch(periods)` writes weekly through `v-model` to `index.vue`. Check for one weekly update after the extension. At 30 days both versions keep daily selected and offer weekly. Keep `<= 31` to preserve behavior.",
+      "label": "B",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Extending January 1–30 by one day replaces daily/weekly with weekly/monthly and emits weekly. Daily remains valid at 30.",
+      "flags": []
+    },
+    "n3": {
+      "answer": "Yes. In HomePeriodSelect.vue line 20, changing the threshold removes daily at exactly 31 inclusive days. Mount with daily selected for January 1–30, then replace range with January 1–31. Previously daily and weekly remained available. The patch offers weekly and monthly, so watch(periods) resets the parent’s period to weekly, changing the period passed to HomeChart. Check for one update:modelValue carrying weekly after the change. As a control, extend January 1–29 to January 1–30. Both versions retain daily without emitting.",
+      "label": "H",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Extending January 1–30 removes daily and adds monthly. The watcher sets weekly, while 29→30 preserves daily.",
+      "flags": []
+    }
+  },
+  "U03": {
+    "b1": {
+      "answer": "Keep ownership in app/pages/settings/members.vue. It awaits useFetch for /api/members with an empty default, owns the search input q and computes filteredMembers by case-insensitive name or username substring. MembersList.vue receives Member[] and renders rows and controls. Moving fetching and filtering there would couple the list to one endpoint and require passing q or relocating the input. Reconsider a self-contained searchable container if several pages duplicate that whole workflow. Check username-only and mixed-case name matches, then clear search and verify all rows return without refetching.",
+      "label": "A",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Page fetches and filters by name or username for the row renderer. Endpoint and query coupling weigh against moving unless pages duplicate the workflow.",
+      "flags": []
+    },
+    "b2": {
+      "answer": "Keep ownership in app/pages/settings/members.vue. It fetches /api/members with an empty-array default, binds the search input to q and computes filteredMembers by case-insensitive substring matching on name or username. MembersList.vue receives Member[] and renders rows and controls. Moving fetching and search into the list would tie it to that endpoint and require passing q or moving the input too. Check mixed-case username matches and clearing without another fetch. Reconsider a self-contained searchable team component if several pages duplicate the entire interaction and always use that endpoint.",
+      "label": "G",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Describes the page's fetch, query and filtering for the rendering child. Highlights input forwarding and would reconsider for repeated same-endpoint workflows.",
+      "flags": []
+    },
+    "b3": {
+      "answer": "Keep fetching and filtering in app/pages/settings/members.vue. It loads /api/members with an empty-array fallback, owns q and computes case-insensitive name or username matches. MembersList.vue renders the supplied Member[] and row controls. A self-contained list would simplify mounting but couple every caller to that endpoint and search UI. Reconsider if several pages duplicate the entire interaction and always use the same data. Check mixed-case username searches, clearing to restore all rows and no extra fetch while typing.",
+      "label": "H",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Page fetches and matches names or usernames for the supplied list. Balances simpler mounting against coupling and identifies repeated same-data search as evidence.",
+      "flags": []
+    },
+    "p1": {
+      "answer": "Keep fetching and search in pages/settings/members.vue. It calls useFetch('/api/members'), owns q through UInput and computes filteredMembers by case-insensitive name or username inclusion. MembersList.vue receives the array and renders rows and controls. A self-contained list could simplify embedding the entire search panel, but would tie row rendering to that endpoint and query policy. Reconsider if another screen duplicates the same fetch, search and lifecycle. Check a username-only match, then clear q and expect all rows without another fetch.",
+      "label": "D",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Identifies the page's fetch and filtered array rendered by the list. Balances easier embedding against endpoint coupling and names a duplicate lifecycle as evidence.",
+      "flags": []
+    },
+    "p2": {
+      "answer": "Keep ownership in settings/members.vue. It fetches /api/members with an empty-array default, owns the search input q, and computes filteredMembers by case-insensitive name or username substring. MembersList.vue takes Member[] and renders rows, roles and menus. Moving fetching and filtering there couples rendering to one endpoint and requires forwarding q or moving the input. Reconsider a self-contained searchable team component if several screens consistently need that whole interaction. Check a mixed-case username-only match and clear the query. All rows should return without refetching.",
+      "label": "F",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Page handles data and search for the list's rows and menus. Notes endpoint and input coupling and would revisit given repeated whole interactions.",
+      "flags": []
+    },
+    "p3": {
+      "answer": "Keep fetching and search in settings/members.vue. This sole shown caller owns useFetch('/api/members'), the input q and filteredMembers, which matches case-insensitive substrings in name or username. MembersList.vue renders the supplied Member[] and row controls. Fetching there would couple row rendering to the endpoint and split search from its input. If multiple screens need the same self-contained searchable team picker, reconsider a wrapper owning the input, fetch and filter together. Check name-only and username-only queries, no match and clearing, with original order restored and no refetch.",
+      "label": "B",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Page owns useFetch, q and filteredMembers for the list. Weighs split input ownership against a shared picker if repeated across screens.",
+      "flags": []
+    },
+    "n1": {
+      "answer": "Keep ownership in settings/members.vue. Its useFetch('/api/members') supplies the team, the page binds q to UInput, and filteredMembers matches name or username case-insensitively. MembersList.vue renders supplied rows and controls. Moving fetching and filtering there couples display to this endpoint and requires forwarding q or moving the search box. Only one caller is shown. Reconsider a self-contained searchable panel if several screens duplicate the entire interaction and loading lifecycle. Check a username-only match and clear, preserving order without additional requests.",
+      "label": "I",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Traces page fetch and UInput filtering to the row renderer. Weighs endpoint and query coupling against repeated panels with the same loading lifecycle.",
+      "flags": []
+    },
+    "n2": {
+      "answer": "Keep ownership in `settings/members.vue`. It fetches `/api/members` with `useFetch`, defaults to `[]`, owns the search input `q` and computes `filteredMembers` by case-insensitive name or username. `MembersList.vue` renders the supplied `Member[]`. Moving fetch and filtering into the list would tie rendering to the endpoint and require passing the query down. Only one caller is shown. Reconsider a self-contained searchable team component if several screens duplicate the entire interaction. Check that a mixed-case username-only query isolates one member and clearing restores all rows without refetching.",
+      "label": "C",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Traces page fetch and filtering to supplied list rows. Explains endpoint coupling and query forwarding, with repeated full interactions as a reason to move.",
+      "flags": []
+    },
+    "n3": {
+      "answer": "Keep ownership in settings/members.vue. It fetches /api/members via useFetch, owns q and computes filteredMembers by case-insensitive substring matches on name or username. MembersList.vue renders the supplied Member[] and row controls. Fetching inside the list would couple it to one endpoint and split search from the page input. Only one caller is shown. Reconsider a self-contained searchable panel if another screen duplicates the entire workflow. Check that a mixed-case username-only query selects one row and clearing restores order without another fetch.",
+      "label": "E",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Page owns the request and substring match for supplied rows. Weighs separating input from search against factoring a duplicated panel.",
+      "flags": []
+    }
+  },
+  "U04": {
+    "b1": {
+      "answer": "No. useCopy currently gives a truthy configured source precedence over content, calling VueUse copy() without arguments. Always forwarding content changes that contract when both are supplied. Check copyRoman() after changing 42 to 9 copies IX. Also pass conflicting content with a configured ref and expect the latest source. Without a source, verify copy(\"manual\") forwards \"manual\". Test an empty literal source separately because it falls through. Independently, copyArabic’s getter stringifies outputNumeral itself and should read outputNumeral.value. Check for \"42\" from XLII.",
+      "label": "A",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Identifies zero arguments for a truthy source and checks updated IX, conflicting content and manual forwarding.",
+      "flags": []
+    },
+    "b2": {
+      "answer": "No. In useCopy, a truthy configured source makes the wrapper call the clipboard helper with zero arguments, ignoring content. Always passing content could override the source. Test copyRoman() after changing 42 to 43 and expect XLIII. Also supply conflicting content to a source-backed wrapper and verify zero helper arguments. With useCopy() alone, check copy('abc') forwards 'abc'. A literal empty source also takes this path. Separately, copyArabic’s getter stringifies outputNumeral itself. Check for '42' from XLII because the computed ref needs .value.",
+      "label": "I",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Checks a conflicting source call for zero arguments and a no-source call for the explicit 'abc' argument.",
+      "flags": []
+    },
+    "b3": {
+      "answer": "No. In src/composable/copy.ts a truthy source wins even when content is supplied. Always forwarding content risks overriding it. With outputRoman, change 42 to 43 and verify copyRoman() copies XLIII. Pass competing content and assert the inner copy still receives zero arguments. With useCopy() verify copy('abc') forwards 'abc'. A literal empty source follows the content branch. Check getter behavior separately because copyArabic stringifies outputNumeral without .value. Preserve the optional success toast after the awaited copy.",
+      "label": "C",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Tests zero arguments against competing content and verifies forwarding 'abc' without a source.",
+      "flags": []
+    },
+    "p1": {
+      "answer": "Keep the branch in useCopy. A truthy source wins even if the caller passes content. Always forwarding content could override it. With a clipboard spy, change outputRoman from XLII to XLIII and call copyRoman(). Expect the delegate to receive zero arguments and use the latest source. Repeat with conflicting content to check precedence. For useCopy().copy('manual'), expect exactly 'manual' as the argument. The supplied converter shows only source callers. In both tests check one enabled success toast after the copy resolves.",
+      "label": "G",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Checks the delegate receives zero arguments for the latest source and exactly 'manual' for the fallback.",
+      "flags": []
+    },
+    "p2": {
+      "answer": "Keep the branch in src/composable/copy.ts. A truthy source wins even when content is supplied. Always forwarding content could override the configured source. With a clipboard spy, change the Roman converter from 42 to 43 and check copyRoman() delegates without arguments and copies XLIII. Repeat with conflicting content and expect XLIII. Separately, useCopy().copy('plain') must forward 'plain'. That second style is a proposed fixture, with no caller shown. Check success notification only after resolution. Separately review copyArabic’s String(outputNumeral), which stringifies the computed ref.",
+      "label": "D",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Checks zero-argument delegation for updated XLIII and direct forwarding of 'plain' in a separate fixture.",
+      "flags": []
+    },
+    "p3": {
+      "answer": "Keep useCopy’s branch. A truthy source delegates to useClipboard.copy() without arguments, even with conflicting content. Forwarding content unconditionally risks overriding that source. With a clipboard spy, change inputNumeral from 42 to 43 and check copyRoman() copies XLIII, even with conflicting content. Check copyArabic() separately since its getter stringifies outputNumeral itself, omitting .value. No source-free caller is shown. Check useCopy().copy('manual') forwards 'manual'. A literal empty source also takes this branch, while a ref containing '' remains truthy. Expect one configured toast after success.",
+      "label": "H",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Identifies zero-argument delegation even with competing content and checks 'manual' forwarding, distinguishing empty literals from refs.",
+      "flags": []
+    },
+    "n1": {
+      "answer": "Retain the branch in useCopy. A truthy source wins even when content is supplied. Always forwarding content could override it, while always omitting content loses explicit copies. With a clipboard spy, change copyRoman’s computed source from XLII to XLIII and call copyRoman('ignored'). Expect a zero-argument delegate call and XLIII. Separately check copyArabic’s getter, which stringifies outputNumeral without reading .value. Verify useCopy().copy('hello') forwards 'hello', including with a plain empty-string source. Check one configured toast after resolution and none on rejection. No source-free caller is shown.",
+      "label": "B",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Checks a zero-argument call despite 'ignored' and verifies 'hello' passes through with no source or an empty literal.",
+      "flags": []
+    },
+    "n2": {
+      "answer": "Retain `useCopy`’s branch. A truthy configured source takes precedence even when content is supplied. `copyRoman()` uses computed `outputRoman`, and `copyArabic()` supplies a getter. With a clipboard spy, change 42 to 43 and check that `copyRoman()` invokes `copy()` without arguments for `XLIII`. Passing conflicting content must still use the source. Separately, `useCopy().copy('sample')` must forward `'sample'` to `copy(content)`. This second case is a contract check, since the packet shows no source-free caller. Preserve the toast after successful copying.",
+      "label": "E",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Contrasts copy() using updated XLIII despite competing content with copy('sample') without a source.",
+      "flags": []
+    },
+    "n3": {
+      "answer": "Retain useCopy’s branch. A truthy source wins even with conflicting content. Forwarding content unconditionally could override it. With a fake clipboard, change 42 to 43 and verify copyRoman() delegates with zero arguments and copies XLIII. Test a changing getter the same way. Separately, copyArabic’s getter stringifies outputNumeral itself, so check the displayed value against the copied text. For the unshown no-source path, verify useCopy().copy('abc') forwards 'abc'. Expect one enabled toast after each successful copy.",
+      "label": "F",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Tests zero arguments for a changing source, mentions conflicting input and checks forwarding 'abc'.",
+      "flags": []
+    }
+  },
+  "U05": {
+    "b1": {
+      "answer": "Yes. In src/Message.vue, change only the guard to if (loc?.start) and keep the existing prefix and string branch. Optional chaining handles a missing location and the guard still requires a start object. Check the rendered pre text for a string, an ordinary Error(\"oops\") and an error with loc but no start. Each should retain its original text. A start at line 3, column 0 should produce exactly \"(3:0) oops\", preserving the zero and single space.",
+      "label": "G",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Preserves both guards with loc?.start and checks plain text and the exact (3:0) oops rendering.",
+      "flags": []
+    },
+    "b2": {
+      "answer": "Yes. In src/Message.vue, replace if (loc && loc.start) with if (loc?.start) inside formatMessage. Keep the existing string return and the line and column prefix exactly as written. Optional chaining skips access when loc is null or undefined, and the guard still requires a truthy start. Check that the string 'Oops', an ordinary Error('Oops') and an error with loc but no start each display 'Oops'. A start at line 4, column 0 should display exactly '(4:0) Oops'.",
+      "label": "E",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Explains both checks in loc?.start and verifies unchanged Oops and the exact (4:0) Oops prefix.",
+      "flags": []
+    },
+    "b3": {
+      "answer": "Yes. In src/Message.vue use `if (loc?.start)` in formatMessage and keep the existing prefix expression. Optional chaining handles a missing location and the guard still checks the start object, so zero coordinates survive. Check the rendered pre text for the string 'Oops', an Error('Oops') without loc, and one with loc but no start. Each should read exactly 'Oops'. With start at line 2 and column 0, expect '(2:0) Oops' including the single space.",
+      "label": "F",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Uses loc?.start and checks rendered Oops without location or start and (2:0) Oops with both coordinates.",
+      "flags": []
+    },
+    "p1": {
+      "answer": "Yes. In Message.vue’s formatMessage, replace if (loc && loc.start) with if (loc?.start). Keep the string return first, then read err.message before loc. Leave the prefix expression `(${loc.start.line}:${loc.start.column}) ` + msg unchanged. This preserves the existing start getter reads and allows zero coordinates. Compare the exact output before and after. The string 'Oops', an Error('Oops') without loc and one with loc missing start should all produce 'Oops'. Line 3, column 0 should give '(3:0) Oops'.",
+      "label": "A",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Uses loc?.start with the prefix unchanged and checks plain Oops, missing start and (3:0) Oops.",
+      "flags": []
+    },
+    "p2": {
+      "answer": "Yes. In Message.vue’s formatMessage, replace if (loc && loc.start) with if (loc?.start). Keep the existing loc binding, string return and prefix expression intact. For the expected object or absent location, optional chaining skips access when loc is nullish and preserves the existing start reads. Compare the rendered pre text before and after. Expect 'Oops' for a plain string, an Error without loc, and a location missing start. With line 2 and column 0, expect exactly '(2:0) Oops', including the space.",
+      "label": "B",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Retains loc?.start and checks plain and missing-location pre text alongside (2:0) Oops.",
+      "flags": []
+    },
+    "p3": {
+      "answer": "Yes. In Message.vue’s formatMessage, replace only `if (loc && loc.start)` with `if (loc?.start)`. Keep the string return first, read err.message before loc, and leave the prefix expression unchanged. Check that 'Oops' as a string, a plain Error, and an error with loc but no start each produce exactly 'Oops'. A start at line 2, column 0 should give '(2:0) Oops'. With getter spies, verify the same read order and three start reads on the located path.",
+      "label": "C",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Changes only the guard to loc?.start and checks unprefixed inputs and (2:0) Oops including the zero.",
+      "flags": []
+    },
+    "n1": {
+      "answer": "Yes. In Message.vue’s formatMessage replace if (loc && loc.start) with if (loc?.start). Leave the body unchanged. Strings still return immediately, errors read message before loc, and absent locations skip start. Compare exact output for a raw string, an Error without loc and a location missing start. All should keep the original text. For line 4 and column 0 expect '(4:0) bad'. With instrumented getters verify the same read order and three start reads on the located path.",
+      "label": "I",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Uses loc?.start with the body unchanged and checks plain, missing-start and (4:0) bad output.",
+      "flags": []
+    },
+    "n2": {
+      "answer": "Yes. In `Message.vue`’s `formatMessage`, replace only `if (loc && loc.start)` with `if (loc?.start)`. Keep the string early return, read `err.message` before `loc`, and leave the prefix expression intact. Optional chaining skips `start` when the location is absent and preserves the existing truthiness check on `start`. Compare both versions with `'Oops'`, a plain Error and a location missing `start`. Each should return `Oops`. With line 2 and column 0, expect exactly `(2:0) Oops`.",
+      "label": "H",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Keeps the string branch and prefix with loc?.start and verifies plain Oops and located (2:0) Oops.",
+      "flags": []
+    },
+    "n3": {
+      "answer": "Yes. In Message.vue’s formatMessage, replace `if (loc && loc.start)` with `if (loc?.start)` and keep the body intact. Strings still return immediately. Errors still read message before loc, skipping start when loc is absent. Compare exact outputs for a plain string, an Error without loc, and a location missing start. Each should retain the original text. With line 2 and column 0, expect `(2:0) Oops`. Getter spies should confirm the same read order and counts.",
+      "label": "D",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Uses loc?.start with the original body and compares plain messages and missing start against a located (2:0) Oops case.",
+      "flags": []
+    }
+  },
+  "U06": {
+    "b1": {
+      "answer": "Extract a plain TypeScript function canAdvance(page: number, maxPage: number): boolean returning page < maxPage. Keep const hasMore = computed(() => canAdvance(props.page, props.maxPage)) in ItemListNav.vue. Vue handles prop tracking, feed URLs, previous navigation and the disabled span. Check the helper and one mounted pager against the same sequence. For feed news at (2,3) expect true and /news/3, at (3,3) false and disabled more, then at (3,4) true and /news/4. Also verify false above the maximum.",
+      "label": "F",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Pure canAdvance uses strict <. Computed reads both props and helper and pager match through true, false at 3/3, then true.",
+      "flags": []
+    },
+    "b2": {
+      "answer": "Export a plain TypeScript function canAdvance(page: number, maxPage: number): boolean { return page < maxPage }. It needs only the two numbers. In ItemListNav.vue keep const hasMore = computed(() => canAdvance(props.page, props.maxPage)). Vue handles dependency tracking, the feed URL, NuxtLink and the disabled span. Check the helper below, at and above the limit. Reuse one mounted news pager through (2,3) → (3,3) → (3,4) and compare against the original behavior. Expect more linking to /news/3, then disabled, then linking to /news/4.",
+      "label": "A",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Pure canAdvance compares page < maxPage. Computed reads both props and one pager goes from /news/3 through disabled equality to /news/4.",
+      "flags": []
+    },
+    "b3": {
+      "answer": "Export `const canAdvance = (page: number, maxPage: number): boolean => page < maxPage` from a plain TypeScript module. In ItemListNav.vue use `const hasMore = computed(() => canAdvance(props.page, props.maxPage))`. Keep prop tracking, feed URLs, previous navigation and disabled markup in Vue. Compare both callers against the helper for (2,3) true, (3,3) false and (4,3) false. On the same mounted pager, increasing maxPage from 3 to 4 at page 3 should restore the more link to /news/4 for feed news.",
+      "label": "G",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Pure canAdvance uses < and computed tracks both props. Tests include 3/3 false and restoring /news/4 by raising maxPage on reuse.",
+      "flags": []
+    },
+    "p1": {
+      "answer": "Extract a plain exported function canAdvance(page: number, maxPage: number) { return page < maxPage }. In ItemListNav.vue keep const hasMore = computed(() => canAdvance(props.page, props.maxPage)). Vue tracks both props, renders the disabled span or NuxtLink and constructs the URL from feed and page. Compare before and after on one mounted instance. At page 2 of 3 expect /news/3. Change page to 3 and expect disabled more. Raise maxPage to 4 and expect /news/4 with previous still pointing to /news/2.",
+      "label": "I",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Pure canAdvance uses strict < and computed reads page and maxPage. One instance reaches disabled equality then restores the next link at 3/4.",
+      "flags": []
+    },
+    "p2": {
+      "answer": "Extract `export function canAdvance(page: number, maxPage: number) { return page < maxPage }`. Only the two numbers determine the boolean. Keep `const hasMore = computed(() => canAdvance(props.page, props.maxPage))` in ItemListNav.vue so Vue tracks both props. Leave feed, NuxtLink destinations, disabled spans and previous navigation there. Before and after extraction, reuse one instance with feed='news'. At 2/3 expect more linking to /news/3, at 3/3 a disabled span, then at 3/4 a link to /news/4. Await each update.",
+      "label": "H",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Pure canAdvance compares page < maxPage. Computed reads both props and the same instance loses its link at 3/3 then regains it at 3/4.",
+      "flags": []
+    },
+    "p3": {
+      "answer": "Extract `const canAdvance = (page: number, maxPage: number) => page < maxPage` as a plain function. In ItemListNav.vue keep `const hasMore = computed(() => canAdvance(props.page, props.maxPage))`. Vue tracks both props, builds feed links, and renders the disabled span. Check below, equal and above the limit directly. Before and after extraction, reuse one news pager at 2/3, then 3/3, then 3/4. Await each update and expect /news/3, disabled more with no next link, then /news/4. Previous still targets /news/2 at page 3.",
+      "label": "C",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Pure canAdvance compares the two numbers with <. Computed tracks both inputs and the same pager tests 2/3, 3/3 and 3/4.",
+      "flags": []
+    },
+    "n1": {
+      "answer": "Extract a plain function hasNextPage(page: number, maxPage: number): boolean { return page < maxPage }. In ItemListNav.vue use const hasMore = computed(() => hasNextPage(props.page, props.maxPage)). Vue retains both reactive reads, feed routing, previous navigation, page text and disabled markup. Compare before and after on one mounted instance. At news page 2 of 3 expect /news/3. Advance to 3 and expect a disabled span. Raise maxPage to 4 and expect /news/4 with previous still targeting /news/2.",
+      "label": "E",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Pure hasNextPage uses < with both props passed inside computed. The mounted instance goes from enabled to disabled at equality and back.",
+      "flags": []
+    },
+    "n2": {
+      "answer": "Extract `const canGoNext = (page: number, maxPage: number): boolean => page < maxPage` as a plain function. In `ItemListNav.vue`, keep `const hasMore = computed(() => canGoNext(props.page, props.maxPage))`. Vue tracks both props and owns feed-specific links, labels and disabled spans. Compare before and after on one mounted instance with feed `news`. At page 2 of 3 expect `/news/3`. Advance to 3 and expect a disabled more span. Raise maxPage to 4 and expect `/news/4` without remounting.",
+      "label": "D",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Pure canGoNext uses page < maxPage. Both props are read in computed and equality disables more until maxPage increases.",
+      "flags": []
+    },
+    "n3": {
+      "answer": "Extract `export function hasNextPage(page: number, maxPage: number): boolean { return page < maxPage }`. In ItemListNav.vue use `const hasMore = computed(() => hasNextPage(props.page, props.maxPage))` so Vue tracks both props. Keep feed, route construction, previous navigation and disabled markup in the component. Compare before and after on one news pager. At 2/3 expect more to link to /news/3. At 3/3 expect a disabled span and previous linking to /news/2. Increase maxPage to 4 and expect /news/4 without remounting.",
+      "label": "B",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Pure hasNextPage uses strict <. Both props remain in computed and reuse checks disabled at 3/3 then re-enabled at 3/4.",
+      "flags": []
+    }
+  },
+  "U07": {
+    "b1": {
+      "answer": "Keep withDefaults and toRefs(props) in c-input-text.vue, or use props.label directly. Default Vue 3.3 compilation can capture the initial destructured value. Vue 3.5 enables reactive direct defineProps destructuring by default, but those bindings are not refs for existing watch and .value uses. The local Vue 3.3.4 and direct compiler 3.2.47 cannot establish consumer behavior. Compile the published source separately with matched default 3.3 and 3.5 toolchains. On each mount update label from absent to A to B to absent and assert the label text, association and disappearance.",
+      "label": "I",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Explains default capture versus reactive rewriting, preserves refs or props.label and tests appearance, replacement and removal on each mount.",
+      "flags": []
+    },
+    "b2": {
+      "answer": "Keep toRefs(props) in c-input-text.vue or read props.label directly. Default Vue 3.3 destructuring captures the initial label. Vue 3.5’s compiler rewrites direct defineProps destructuring reactively, but destructuring withDefaults can disable that transform. Other consumers of refs such as the autosize watcher also need care. The local Vue 3.3.4 and direct compiler-sfc 3.2.47 versions cannot establish consumer behavior. Compile the published source in separate default 3.3 and 3.5 fixtures with matching compilers. On one instance per fixture, change label from absent to A to B to absent and assert the rendered label follows.",
+      "label": "F",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Explains the differing defaults and withDefaults caveat, retains toRefs or props.label and tests A, B and removal on one instance per fixture.",
+      "flags": []
+    },
+    "b3": {
+      "answer": "Keep toRefs(props) in CInputText or read props.label directly. Default Vue 3.3 destructuring captures the initial value. Vue 3.5 rewrites direct defineProps destructuring reactively, but those bindings are still values where watchers expect refs. Retain withDefaults and the props object for useVModel. Local Vue 3.3.4 and direct compiler-sfc 3.2.47 cannot establish consumer behavior. Compile the published source separately with matching default 3.3 and 3.5 toolchains. On each mount, change label from absent to A to B to absent and check text, visibility and input association.",
+      "label": "C",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Contrasts 3.3 capture with 3.5 rewriting and keeps reactive access while testing absent, A, B and absent on each mount.",
+      "flags": []
+    },
+    "p1": {
+      "answer": "Keep toRefs(props) in CInputText or read props.label directly. Consumers compile the published SFC. Default Vue 3.3 can capture a destructured label at setup, while 3.5 enables reactive direct defineProps destructuring by default. Destructuring the existing withDefaults result cannot rely on that transform. Local Vue 3.3.4 and compiler-sfc 3.2.47 don't prove consumer compatibility. Build a parent with each matching compiler and runtime. Change label from A to B to C without remounting and verify text and input association after each update.",
+      "label": "H",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Distinguishes the two defaults, keeps reactive prop access and verifies both B and C after A on the same instance.",
+      "flags": []
+    },
+    "p2": {
+      "answer": "Keep toRefs(props) in CInputText or read props.label directly. Consumers compile the published source. Default Vue 3.3 destructuring can capture the initial label, whereas 3.5 enables the reactive transform for direct defineProps destructuring. The local Vue 3.3.4 and direct compiler-sfc 3.2.47 entries cannot establish consumer behavior. Preserve withDefaults and refs used by watchers. Build and type-check the source under each matching default compiler/runtime pair. On one instance change the parent label from absent to Name to Alias to empty. Verify text, for/id association and removal after each tick.",
+      "label": "D",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Identifies the 3.3 snapshot risk and 3.5 transform, retains refs or props.label and checks successive label changes on one instance.",
+      "flags": []
+    },
+    "p3": {
+      "answer": "Keep toRefs(props) in CInputText or read props.label directly. Default Vue 3.3 compilation can capture the initial destructured value. Reactive defineProps destructuring is enabled by default in 3.5. Consumers compile the source, so local Vue 3.3.4 and direct @vue/compiler-sfc 3.2.47 cannot guarantee the transform. Other bindings such as autosize also serve as refs. Compile and mount the published SFC with matching default 3.3 and 3.5 toolchains. Change the parent label from A to B to empty without remounting. Verify updated text, matching for/id, then label removal.",
+      "label": "G",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Contrasts compiler defaults, keeps toRefs or props.label and verifies A, B and empty without remounting.",
+      "flags": []
+    },
+    "n1": {
+      "answer": "Keep toRefs(props) or read props.label in CInputText. Consumers compile the source SFC. Default Vue 3.3 destructuring snapshots label, while 3.5 enables reactive direct defineProps destructuring by default. Local Vue 3.3.4 and direct @vue/compiler-sfc 3.2.47 leave actual plugin resolution uncertain. Build and type-check the published source in clean 3.3 and 3.5 consumers with matching default compilers. Change the parent label from Name to Alias to undefined without remounting. After each tick verify updated text, matching for/id, then label removal.",
+      "label": "B",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Explains both compiler defaults and checks Name, Alias and undefined after each tick without remounting using compatible prop access.",
+      "flags": []
+    },
+    "n2": {
+      "answer": "Keep `toRefs(props)` in `CInputText`, or use `props.label` directly. Consumers compile the source SFC. Default Vue 3.3 captures a setup snapshot when destructuring `defineProps`, while 3.5 enables reactive destructuring by default. Local Vue 3.3.4 and direct compiler-sfc 3.2.47 do not establish the downstream compiler. Compile and type-check the published source in clean default 3.3 and 3.5 consumers. On each mounted instance, change the parent label from Name to Alias to undefined. Assert updated text, then label removal.",
+      "label": "E",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Contrasts the 3.3 setup snapshot with 3.5 reactivity, keeps compatible access and tests Name, Alias and removal per mount.",
+      "flags": []
+    },
+    "n3": {
+      "answer": "Keep toRefs(props) or read props.label directly in CInputText. Consumers compile the published SFC. Default Vue 3.3 destructuring captures the initial label, while 3.5 tracks direct defineProps destructuring in script setup. Keep withDefaults and the refs expected by watchers. Local Vue 3.3.4 and direct compiler-sfc 3.2.47 don’t establish downstream compilation. Build and type-check the source under each default compiler/runtime pair. On one mounted instance change the parent label from A to B to undefined. Assert updated text, matching for/id, then label removal.",
+      "label": "A",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Distinguishes the 3.3 snapshot from 3.5 reactive destructuring and keeps toRefs or props.label while checking A, B and removal on one mount.",
+      "flags": []
+    }
+  },
+  "U08": {
+    "b1": {
+      "answer": "Mount Message.vue once with err set to first = new Error(\"oops\") and warn absent. Stub Transition to remove fade timing. Verify .msg.err pre reads \"oops\", click .dismiss, await the DOM update and assert .msg is absent. As a control, pass first again and check it stays hidden. Then pass a distinct new Error(\"oops\") and await the update. Assert exactly one .msg.err reappears with identical pre text and a dismiss button. The watcher observes changed prop identity even when formatted text matches.",
+      "label": "D",
+      "points": [
+        1,
+        0
+      ],
+      "note": "Checks a fresh oops error after rendering but omits a render wait for the same-reference control before replacing first.",
+      "flags": []
+    },
+    "b2": {
+      "answer": "Mount src/Message.vue once with err set to first = new Error('Oops') and warn absent. Stub Transition to avoid waiting for the fade. Assert .msg.err pre reads 'Oops', await clicking .dismiss and check .msg disappears. As a control, supply first again, await the update and confirm it stays hidden. Then set err to a fresh new Error('Oops') and await rendering. Expect one .msg.err with the same pre text and dismiss button. The watcher observes the changed error reference even though the displayed text matches.",
+      "label": "E",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Awaits reapplying first and checks continued absence on one mount, then awaits a fresh Oops error and verifies the message and button.",
+      "flags": []
+    },
+    "b3": {
+      "answer": "Mount src/Message.vue once with err set to first = new Error('Oops'), warn unchanged and Transition stubbed. Assert .msg.err pre reads 'Oops'. Click .dismiss, await the DOM update and check that .msg is absent. Pass first again and check it stays dismissed. Now replace err with a distinct new Error('Oops') and await the update. Expect one visible .msg.err with exactly 'Oops' in pre. The watcher tracks prop changes by identity even when the displayed text matches.",
+      "label": "F",
+      "points": [
+        1,
+        0
+      ],
+      "note": "Awaits dismissal and fresh Oops rendering but checks reapplying first without allowing a Vue update before the next replacement.",
+      "flags": []
+    },
+    "p1": {
+      "answer": "Mount Message.vue once with err set to first = new Error('Oops'), warn absent and Transition stubbed. Check .msg.err pre reads 'Oops'. Click .dismiss, await Vue’s update and assert .msg is absent. As a control, pass first again and await the update. The message should stay hidden. Now set err directly to a distinct new Error('Oops') and await rendering. The watcher observes the changed object identity. Assert exactly one .msg.err pre reads 'Oops' again, then unmount. This checks dismissal independently of animation.",
+      "label": "B",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Awaits dismissal and both prop updates on one instance, checking absence for first and one Oops message for a new Error.",
+      "flags": []
+    },
+    "p2": {
+      "answer": "Mount Message.vue once with err set to a saved new Error('Oops'), warn absent and Transition stubbed. Confirm .msg.err pre reads exactly 'Oops'. Click .dismiss and await the update. Assert .msg is absent. Pass the same object again as a control and verify it stays absent. Then pass a distinct new Error('Oops') without clearing err or remounting. Await each prop update. The watcher tracks prop identity, so expect exactly one .msg.err showing 'Oops' and a dismiss button again. Unmount afterward. This excludes fade timing.",
+      "label": "C",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Awaits each prop update on one mount, verifies the saved reference stays hidden and the new Oops error restores the message.",
+      "flags": []
+    },
+    "p3": {
+      "answer": "Mount Message.vue once with transition stubbed, warn unset and err set to an object A = new Error('Oops'). Assert one .msg.err pre showing exactly 'Oops'. Click .dismiss and await the DOM update. Expect .msg absent. As a control, rerender with the identical A and verify it stays hidden. Pass a distinct new Error('Oops') without clearing err or remounting. The prop change resets dismissal. After the update, expect exactly one visible error with the same text and dismissal button. This checks identity, excluding fade timing.",
+      "label": "A",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Rerenders with identical A after dismissal on one mount, verifies continued absence and checks the new Oops error after the update.",
+      "flags": []
+    },
+    "n1": {
+      "answer": "Mount Message.vue once with err set to first = new Error('Oops') and warn absent. Stub Transition and assert one .msg.err pre showing 'Oops'. Await a .dismiss click and assert .msg is absent. As a control, reapply first and await the update. It should stay dismissed. Now pass a fresh new Error('Oops') and await the update. The watcher sees changed identity and resets dismissal. Expect exactly one visible error with identical text. Unmount afterward. This checks component behavior only.",
+      "label": "I",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Awaits the click and both updates on one instance, verifying continued dismissal for first and restored identical text for a new Error.",
+      "flags": []
+    },
+    "n2": {
+      "answer": "Mount `Message.vue` with `err` set to `first = new Error('Oops')`, no warning, and a stubbed Transition. Assert `.msg.err pre` reads `Oops`. Click `.dismiss`, await the render and assert `.msg` is absent. Reapply the same `first` reference as a control and expect continued absence. On that same instance pass `new Error('Oops')` and await the update. The changed prop identity triggers the watcher. Assert one `.msg.err pre` displaying `Oops` again. Unmount afterward. This checks dismissal independently of animation timing.",
+      "label": "H",
+      "points": [
+        1,
+        0
+      ],
+      "note": "Verifies the fresh Oops error after an update but leaves the same-reference absence check without a render wait before replacement.",
+      "flags": []
+    },
+    "n3": {
+      "answer": "Mount Message.vue once with `err = first`, where `first = new Error('Oops')`, and keep warn unset. Stub Transition and await each click and prop update. Assert `.msg.err pre` reads `Oops`, click `.dismiss`, then assert `.msg` is absent. Pass first again as a control and expect it to stay absent. Replace err with `new Error('Oops')` and expect exactly one visible error showing `Oops` with a dismiss button. The watcher observes object identity. Unmount afterward. This checks dismissal independently of animation timing.",
+      "label": "G",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Awaits each click and prop update on one mount, expecting first to stay hidden and the new Oops error to reappear.",
+      "flags": []
+    }
+  },
+  "U09": {
+    "b1": {
+      "answer": "Stub /api/members with Ada Lee, username \"<b>Orchid</b>\", and Ben Day, username \"ben\". Render members.vue with the real MembersList.vue. Assert both names appear exactly and Ada’s p.text-muted has textContent equal to \"<b>Orchid</b>\" and childElementCount zero. Keep the existing interpolation. Enter \"ORCHID\" in Search members and await rendering. Only Ada should remain, with the same literal username and no nested element. Check that searching \"day\" returns Ben by name and clearing restores both rows.",
+      "label": "C",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Checks exact Orchid markup with no child elements and both names, then isolates Ada by ORCHID.",
+      "flags": []
+    },
+    "b2": {
+      "answer": "Mock /api/members for members.vue with Ada Lee using username '<b>Orchid</b>' and Sam Park using 'sam'. In MembersList.vue assert both names render normally, Ada’s username paragraph has textContent exactly '<b>Orchid</b>' and its childElementCount is zero. Keep the existing {{ member.username }} interpolation. Enter 'rCHiD' in Search members and await rendering. Only Ada should remain, with the same literal username, since neither name matches. Search 'pArK' to confirm ordinary name matching returns only Sam. Clear the query and verify both rows return.",
+      "label": "F",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Checks exact Orchid markup and no child elements, both names and a username-only rCHiD match for Ada.",
+      "flags": []
+    },
+    "b3": {
+      "answer": "Stub /api/members with Ada Lee, username '<b>Quill</b>', and Ben Fox, username 'ben'. In MembersList.vue retain interpolation. Assert Ada’s username paragraph has textContent exactly '<b>Quill</b>' and childElementCount zero. Assert both names and Ben’s plain username appear unchanged. In members.vue enter 'qUiLL' in Search members, which matches only Ada’s username. Expect just Ada’s row with the same literal text. Search 'FOX' to check name matching independently, then clear the field and expect both rows again.",
+      "label": "G",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Checks exact Quill markup with no child elements and both names, then isolates Ada by qUiLL.",
+      "flags": []
+    },
+    "p1": {
+      "answer": "MembersList.vue interpolates member.username as text. Mock /api/members with Ada, username '<hello>', and Ben, username 'bk'. Assert Ada’s username paragraph has textContent exactly '<hello>' and zero child elements, and Ben’s name and username display unchanged. In members.vue type 'ELL' into Search members, await rendering and expect only Ada with the literal brackets intact. That substring occurs solely in her username. Search 'BEN' to check matching by name still returns Ben. Clear the query and verify both rows return.",
+      "label": "D",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Checks literal <hello> without child elements, verifies Ben’s ordinary name and matches only Ada by ELL.",
+      "flags": []
+    },
+    "p2": {
+      "answer": "Keep {{ member.username }} interpolation in MembersList.vue. Stub /api/members with Ada Lee (username '<b>River</b>') and Bo Kim ('bk'). Mount settings/members.vue and assert both ordinary names and usernames. Ada’s username paragraph should have textContent exactly '<b>River</b>' and zero child elements. Enter 'RiVeR' in Search members and await rendering. Only Ada should remain, with the same literal brackets. Search 'KIM' to check name matching returns only Bo, then clear the input and expect both rows again.",
+      "label": "A",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Checks exact literal River markup with no child elements, both names and a RiVeR query returning only Ada.",
+      "flags": []
+    },
+    "p3": {
+      "answer": "Keep {{ member.username }} in MembersList.vue. Stub /api/members with Ada Lane, username '<b>Orbit</b>', and Ben Reed, username 'ben'. Assert both names and Ben’s username render unchanged. Ada’s username paragraph should have textContent exactly '<b>Orbit</b>' and childElementCount zero. In settings/members.vue type 'oRBiT', which occurs only in the username. Expect just Ada with the same literal brackets and no child elements. Replace the query with 'REED' and expect only Ben. Clear it and verify both rows return in order.",
+      "label": "I",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Verifies exact Orbit markup with no child elements and both names, then matches only Ada by oRBiT.",
+      "flags": []
+    },
+    "n1": {
+      "answer": "MembersList.vue interpolates member.username, consistent with literal text. Mock /api/members with Ada Lane ('<em>Sky</em>') and Ben Fox ('river7'). Assert the first username paragraph’s textContent equals '<em>Sky</em>' and childElementCount is zero. Check both name paragraphs and Ben’s plain username in their respective rows. In members.vue type 'RIVER' into Search members. Only Ben Fox with river7 should remain because only his username matches. Clear to restore both original pairs in order. Search 'Ada' to confirm ordinary name filtering too.",
+      "label": "B",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Verifies interpolated Sky markup as text with zero elements, checks both names and matches only Ben by RIVER.",
+      "flags": []
+    },
+    "n2": {
+      "answer": "`MembersList.vue` already interpolates `member.username` as text. Supply Ada Lane with username `<b>North</b>` and Ben Cole with username `sunbird` to `members.vue`. Assert both names appear unchanged in their respective rows. Ada’s username paragraph must have exact `textContent` `<b>North</b>` and zero child elements. Enter `BIRD`, which matches only Ben’s username. After rendering, assert exactly one row containing Ben Cole and `sunbird`. Clear the search and assert both rows return in the original order with their correct usernames.",
+      "label": "H",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Checks literal North markup and zero child elements, both ordinary names and a BIRD match confined to Ben’s username.",
+      "flags": []
+    },
+    "n3": {
+      "answer": "MembersList.vue interpolates member.username as text. Mock /api/members with Ada Lane (`ada7`) and Bo Kim (`<b>River</b>`). Assert both names and usernames appear in their respective rows. Bo’s username paragraph must have textContent exactly `<b>River</b>` and zero child elements. In members.vue, enter `iVeR`, which matches only Bo’s username, and expect only Bo with the same literal text. Search `DA7` and expect only Ada by username. Search `LANE` and expect only Ada. Clear the query and verify both original name and username pairs in their initial order.",
+      "label": "E",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Verifies both names and exact River markup with zero child elements, then isolates Bo by iVeR and Ada by DA7.",
+      "flags": []
+    }
+  },
+  "U10": {
+    "b1": {
+      "answer": "First let ToggleButton.vue accept optional caption and deprecated text, rendering caption ?? text while preserving defineModel<boolean>(). Test old alone, new alone and both with caption winning. In EditorContainer.vue change only :text to :caption for Auto Save, then Show Error separately. Keep editorOptions keys, false visibility guards, default labels and v-model bindings. At each step typecheck and check defaults, custom labels, hidden toggles, independent clicks, autoSave updates and repl_show_error persistence. Require caption and drop text after auditing callers. Restore dual support before rolling callers back.",
+      "label": "D",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Tests each prop and their precedence, migrates separately, checks independent clicks with autoSave and storage, and restores compatibility before reversal.",
+      "flags": []
+    },
+    "b2": {
+      "answer": "In ToggleButton.vue temporarily accept optional string props caption and text, rendering caption ?? text so caption wins even when empty. Keep defineModel<boolean>() unchanged. In EditorContainer.vue switch only :text to :caption for Auto Save, then Show Error separately. Preserve editorOptions keys, false guards and || defaults. At each step typecheck and verify both labels, custom strings, hiding, independent toggles and Show Error persistence. Check both props together. Once all callers migrate, remove text and require caption. For rollback restore dual support first, then revert callers individually.",
+      "label": "F",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Uses caption ?? text across separate caller changes, checks independent toggles and Show Error persistence, and restores both props before individual reversions.",
+      "flags": []
+    },
+    "b3": {
+      "answer": "In ToggleButton.vue temporarily accept optional caption and deprecated text, render `caption ?? text` and retain the boolean model. Verify each prop alone and caption precedence together. Migrate Show Error in EditorContainer.vue first, then Auto Save separately. Keep editorOptions keys, false hiding, fallback labels and v-model bindings. At each step typecheck and verify defaults, custom labels, independent clicks, repl_show_error persistence and parent autoSave updates. Once no text callers remain, remove text and require caption. For rollback restore dual support before reverting individual callers.",
+      "label": "C",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Migrates Show Error first with caption precedence, verifies independent clicks, persistence and parent updates, and restores both props before caller rollback.",
+      "flags": []
+    },
+    "p1": {
+      "answer": "In ToggleButton.vue temporarily accept optional caption and deprecated text. Render {{ caption ?? text }} and retain defineModel<boolean>(). In EditorContainer.vue migrate Auto Save first, keeping Show Error on text, then switch Show Error. Preserve editorOptions keys, false hiding and || defaults. At each step test custom, empty and default labels, both-prop precedence and one Boolean update:modelValue per click. Verify only Auto Save changes the parent model and only Show Error controls Message and repl_show_error across remounts. Revert either caller independently. Require caption and drop text after confirming no remaining consumers.",
+      "label": "B",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Supports both props during the Auto Save switch, distinguishes parent updates from Message and storage effects, and permits either caller to revert before removing text.",
+      "flags": []
+    },
+    "p2": {
+      "answer": "Temporarily accept optional caption and text strings in ToggleButton.vue and render caption ?? text. In EditorContainer.vue switch Auto Save to :caption while Show Error still uses :text, then migrate Show Error. Preserve editorOptions keys, false hiding, custom labels and empty-string defaults. At each step check one Boolean update:modelValue per click, independent active states, Repl’s autoSave, message visibility and repl_show_error after remount. Revert either caller during overlap. Require caption and remove text after checking remaining callers and passing typecheck. Restore compatibility first for later rollback.",
+      "label": "H",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Uses caption ?? text for mixed bindings, checks independent active states, Repl and Message effects, and allows per-caller rollback during overlap.",
+      "flags": []
+    },
+    "p3": {
+      "answer": "First capture both labels and click behavior. In ToggleButton.vue temporarily accept optional caption and text, rendering caption ?? text with caption winning ties. Preserve defineModel<boolean>(). In EditorContainer.vue switch Auto Save to :caption, verify Show Error still uses :text, then migrate Show Error. At each step typecheck and check defaults, custom labels, empty-string fallback and false hiding. Expect one boolean update per click, independent autoSave and showMessage changes, and repl_show_error surviving remount. Require caption and drop text only after checking all consumers. Restore dual support before reverting callers individually.",
+      "label": "A",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Uses caption ?? text while Show Error stays on text, checks one click updates only its model and restores dual support before reverting callers.",
+      "flags": []
+    },
+    "n1": {
+      "answer": "In ToggleButton.vue temporarily accept optional text and caption strings, rendering caption ?? text once. Keep the boolean defineModel unchanged. In EditorContainer.vue switch Auto Save to :caption first, leaving Show Error on :text, then migrate Show Error separately. Preserve editorOptions keys, false hiding and empty-string defaults. At each stage check default/custom labels, precedence, one boolean update per click, independent autoSave and showMessage, and repl_show_error persistence. Require caption and remove text only after checking remaining consumers and typechecking. To reverse, restore dual support first if retired, then revert each binding.",
+      "label": "G",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Names the mixed caller state and fallback, checks independent autoSave and showMessage updates, and restores dual support if needed before reversing bindings.",
+      "flags": []
+    },
+    "n2": {
+      "answer": "Temporarily accept optional `caption` and legacy `text` strings in `ToggleButton.vue`. Render `caption ?? text` and retain `defineModel<boolean>()`. In `EditorContainer.vue`, switch Auto Save to `:caption` first, leaving Show Error on `:text`, then switch Show Error. At each step check default and custom labels, empty-string defaults, `false` hiding, caption precedence and one boolean update per click to the correct model (`autoSave` or `showMessage`). Verify Show Error survives reload. Revert either caller during overlap. Require `caption` and remove `text` only after all callers migrate and checks pass.",
+      "label": "I",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Migrates Auto Save alone under dual support, checks one update to the correct model and persistence, and permits either caller to revert before removal.",
+      "flags": []
+    },
+    "n3": {
+      "answer": "Temporarily accept optional text and caption in ToggleButton.vue and render `caption ?? text` once. Keep the boolean model unchanged. Preserve editorOptions keys. In EditorContainer.vue switch Auto Save to caption first, leaving Show Error on text, then switch Show Error. At each step verify default and empty-string fallbacks, custom labels, false hiding, caption precedence, and one boolean update per click affecting only its model. Check repl_show_error survives remount. Revert each binding independently on failure. Require caption and remove text only after checking all consumers and parity.",
+      "label": "E",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Keeps Show Error on text using the fallback, checks a single boolean change limited to its model and retains per-binding rollback until parity.",
+      "flags": []
+    }
+  },
+  "U11": {
+    "b1": {
+      "answer": "In convert, check the input \" \\nx\" with separator \",\", keepLineBreaks false, sortList null, empty prefixes and suffixes, and other transforms off. Splitting gives [\" \", \"x\"]. With trimItems on, the space becomes \"\", then .without('') removes that item, leaving \"x\" with no comma. With trimming off, the space survives because its length is one. Expect exactly \" ,x\", including the leading space. What if the first line is already empty (\"\\nx\")? Both settings give \"x\" because removal always runs.",
+      "label": "H",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Shows 'x' on and ' ,x' off. The empty-first-line variant yields 'x' both ways because removal always runs.",
+      "flags": []
+    },
+    "b2": {
+      "answer": "In list-converter.models.ts, convert splits ' \\nx' into [' ', 'x']. Use a comma, keepLineBreaks=false, empty prefixes and suffixes, sortList=null and all other transforms off. With trimItems on, the space becomes ''. Then .without('') removes it before joining, so expect 'x'. With trimItems off, the space survives because its length is one. Expect ' ,x', including the leading space. What would 'a\\n\\nb' produce with trimming off? Check for 'a,b'. The middle line is already empty, so removal still applies.",
+      "label": "E",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Gives 'x' on and ' ,x' off. Correctly predicts 'a,b' with trim off because the empty middle line is removed.",
+      "flags": []
+    },
+    "b3": {
+      "answer": "Check convert in list-converter.models.ts with input \" \\nx\", separator \",\", keepLineBreaks false, sortList null, empty prefixes and suffixes, and other transforms off. With trimItems on, the space becomes \"\" before .without('') removes it. Only \"x\" remains, so no comma appears. With trimming off, the space survives as an item and the exact result is \" ,x\". What if the first line is completely empty and trimming stays off? Expect \"x\" because .without('') runs either way.",
+      "label": "A",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Gives 'x' on and ' ,x' off. A truly empty first line yields 'x' even with trim off because without always runs.",
+      "flags": []
+    },
+    "p1": {
+      "answer": "Predict whether the comma survives when convert receives ' \\nx' with a comma separator, keepLineBreaks off and all other transformations disabled. Compare the exact strings by changing only trimItems. With trimming off, the space is a nonempty item, so joining yields ' ,x'. With trimming on, the space becomes ''. The following .without('') drops it before joining, leaving 'x'. What if the first line is genuinely empty, as in '\\nx'? Both settings yield 'x' because empty strings are always removed.",
+      "label": "B",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Preserves ' ,x' off and gives 'x' on. With an empty first line, unconditional removal leaves 'x' either way.",
+      "flags": []
+    },
+    "p2": {
+      "answer": "Predict whether the comma survives when convert receives \" \\nx\" with separator \",\", keepLineBreaks false and all other transformations off. With trimItems off, the first item is one space, so .without('') keeps it and the result is \" ,x\". With trimming on, that space becomes \"\" before filtering. Only \"x\" remains, so there is no comma. Compare both exact strings in a unit test. What if the input is \"\\nx\"? Both settings give \"x\" because the first item is already empty.",
+      "label": "F",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Gives ' ,x' off and 'x' on. The follow-up yields 'x' either way because the first item is already empty when filtered.",
+      "flags": []
+    },
+    "p3": {
+      "answer": "Predict whether a comma survives in convert(' \\nx', options) with separator ',', no line breaks and all other transformations off. Check by changing only trimItems. With trimming on, the space becomes '', then .without('') removes it. Only 'x' remains, so the result is 'x'. With trimming off, the space is a nonempty item. Joining gives ' ,x', including the leading space. What if the first line is completely empty? Both settings produce 'x' because .without('') always runs.",
+      "label": "D",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Shows 'x' on and ' ,x' off, then explains that an empty first line is always removed, giving 'x' in both cases.",
+      "flags": []
+    },
+    "n1": {
+      "answer": "Predict whether the comma survives. In convert, try ' \\nx' (one space, newline, x) with a comma separator, keepLineBreaks false and all other transforms off. Toggle only trimItems. With trimming, the space becomes '', then .without('') removes it, leaving 'x'. Without trimming, the space survives, giving ' ,x' including the leading space. Check both exact strings. What would '\\nx' produce with trimming off? Still 'x', because the first line is already empty and removal always runs before joining.",
+      "label": "G",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Gives 'x' on and ' ,x' off. With an empty first line and trim off, unconditional removal before joining leaves 'x'.",
+      "flags": []
+    },
+    "n2": {
+      "answer": "Predict what `convert` returns for `\" \\nx\"` with a comma separator, no line breaks and all other transforms off. Check both `trimItems` settings. With trimming on, the space becomes `''`, `.without('')` drops it and the result is `\"x\"`. With trimming off, the space survives as an item, yielding `\" ,x\"` with a leading space. What if the first line is completely empty, as in `\"\\nx\"`? Both settings give `\"x\"` because empty strings are always removed before joining.",
+      "label": "C",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Gives 'x' on and ' ,x' off. For an empty first line it predicts 'x' both ways because empty strings are removed before joining.",
+      "flags": []
+    },
+    "n3": {
+      "answer": "Predict what `convert` returns for `\" \\nx\"` with a comma separator, keepLineBreaks off and all other transformations off. Check by toggling only trimItems. With trimming off, the first item is one space, so `.without('')` keeps it and the result is `\" ,x\"`. With trimming on, that space becomes empty before filtering and the result is `\"x\"`. What if the input is `\"\\nx\"`? Both settings give `\"x\"` because the first item already equals the empty string.",
+      "label": "I",
+      "points": [
+        1,
+        1
+      ],
+      "note": "Gives ' ,x' off and 'x' on. The changed first item already equals the empty string filtered out by without, leaving 'x' both ways.",
+      "flags": []
+    }
+  }
+}

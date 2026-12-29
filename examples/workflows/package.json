@@ -6,7 +6,9 @@
     "test": "node --test *.test.js",
     "test:browser": "node --test browser.spec.js",
     "test:nuxt": "node --test nuxt.spec.js",
-    "test:projects": "node --test --test-concurrency=1 evaluation/*.spec.js",
+    "test:projects": "node --test --test-concurrency=1 evaluation/repl.spec.js evaluation/nuxt-projects.spec.js",
+    "test:apps": "node --test evaluation/apps.spec.js",
+    "test:guides": "node guide-check.mjs",
     "test:nuxt3": "node --test nuxt3.spec.js"
   },
   "dependencies": {
@@ -15,12 +17,19 @@
     "vue-router": "4.6.4"
   },
   "devDependencies": {
+    "@vitejs/plugin-vue": "6.0.4",
+    "@vue/test-utils": "2.4.6",
     "axe-core": "4.10.3",
     "compiler-33": "npm:@vue/compiler-sfc@3.3.13",
     "compiler-34": "npm:@vue/compiler-sfc@3.4.38",
     "date-fns": "4.4.0",
+    "jsdom": "26.1.0",
     "playwright": "1.62.1",
     "typescript": "5.9.3",
+    "vite": "7.3.1",
+    "vitest": "3.2.6",
+    "vue-tsc": "3.4.3",
+    "vue2": "npm:vue@2.7.16",
     "vuex": "4.1.0"
   }
 }

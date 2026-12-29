@@ -1,5 +1,7 @@
 # Vue 3 · Audit
 
+For broad scope or performance claims, use [Worked application audit](report.md) to show the coverage denominator, ownership and measurement plan.
+
 For project-wide or orphan work include a separate [physical inventory](../inventory.md) of all in-scope roots even if capability coverage is sampled. Keep this pass read-only and report missing workspace evidence.
 
 Separate imports, registration, reachable calls and observed execution. An import alone establishes a dependency. Before consolidating policy, change one feature’s rule in a proposed test and specify which sibling outputs must stay unchanged. Editing an input alone cannot prove independent policy evolution.

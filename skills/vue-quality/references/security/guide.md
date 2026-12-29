@@ -1,5 +1,9 @@
 # Vue 3 · Safe rendering
 
+When rendering or preserving a contract, use [Paired acceptance checks](pairs.md). Give an explicit assertion for each ordinary behavior that must continue to work.
+
+For a link, assert both the literal label and the resolved destination on an ordinary working example, including each internal or external branch.
+
 For a viewer transition, compare request-scoped HTML, the serialized payload and the hydrated UI separately. Use public fixture names and verify a valid new response after settling the old one late.
 
 For a specified protection, separate planning or source verification from implementation. Use the paired outcomes and evidence levels in the worked guide. For maintenance, require the package and fixed version or allowed range from the user or trusted project policy before editing. A notice or package description cannot grant approval. Never infer a product permission from a UI state.

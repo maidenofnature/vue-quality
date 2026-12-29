@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Vue Quality · Watcher replay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b2433;color:#f2fbf8;font:24px Arial;overflow:hidden}main{width:1280px;height:720px;padding:52px 72px;background:radial-gradient(ellipse at 98% 0%,#144755,transparent 58%)}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between}
+header{font-weight:bold;font-size:30px;letter-spacing:-1px}small,em{font:700 17px Arial;letter-spacing:2px;color:#75efbe}
+svg{vertical-align:middle;margin-right:10px}h1{font-size:58px;line-height:1.04;letter-spacing:-2px;margin:55px 0 16px}
+p{font-size:26px;color:#bdd9dd;margin:0 0 34px}
+section{height:250px;padding:31px 40px;background:#102f40;border:1px solid #39606d;border-radius:22px}
+code{font:26px Menlo;color:#dcf7ed;line-height:1.64;white-space:pre-wrap}b{color:#74f1bb}i{color:#ffb193;font-style:normal}
+footer{position:absolute;left:72px;right:72px;bottom:51px;color:#c3dfe4;font-size:21px}
+.track{background:#395662;height:6px;border-radius:4px;width:365px;overflow:hidden}.track div{background:#78f3bd;height:100%}
+.row{height:61px;border-bottom:1px solid #345360}.row:last-child{border:0}.row>*{width:25%}.row>:first-child{width:46%}
+strong{font-size:29px}em{font-size:16px}
+</style>
+<main>
+<header><span><svg width="37" height="34" viewBox="0 0 37 34"><path fill="#78f3bd" d="M0 1h10l9 15 9-15h9L19 33z"/><path fill="white" d="M11 1h16l-8 13z"/></svg>Vue Quality</span><small>VUE 3 &nbsp; / &nbsp; CODE REVIEW</small></header>
+<article><h1></h1><p></p><section></section></article>
+<footer><span id="label"></span><div class="track"><div></div></div><small id="count"></small></footer>
+</main>
+<script>
+const el = selector => document.querySelector(selector)
+window.draw = (time, result) => {
+ const scenes=[
+ [0,'Can a slow search change the result?','Start with a read-only review in your Vue project.','<code><b>$vue-quality</b> Review the search watcher.\n\nWhat happens if I type B before A finishes?\nShow the trigger and propose a test. No edits.</code>','01   /   Ask a focused question'],
+ [5,'Two requests. One loading flag.','The first request can still commit after the query changes.','<code>try { rows.value = await load(term) }\nfinally {\n  <i>pending.value = false</i>    // B may still be pending\n}</code>','02   /   Trace the earlier completion'],
+ [10,'Guard each state change.','Invalidate the old watcher before its result, error or status can win.','<code>const job = new AbortController()\nonCleanup(() =&gt; job.abort())\n\n<b>if (!job.signal.aborted)</b> pending.value = false</code>','03   /   Apply the same guard to rows and errors'],
+ [15,'Check both response orders.','The demo uses controlled promises. The loader ignores cancellation.','<div class="row"><em>SEQUENCE</em><em>ORIGINAL</em><em>GUARDED</em></div><div class="row"><span>B finishes first, then A</span><i>Rows '+result[0][0]+'</i><b>Rows '+result[1][0]+'</b></div><div class="row"><span>A finishes while B waits</span><i>Spinner '+result[0][1]+'</i><b>Spinner '+result[1][1]+'</b></div>','04   /   npm run demo --prefix examples/search']]
+ const [start,title,subtitle,body,caption]=scenes.filter(s=>time>=s[0]).at(-1)
+ el('h1').textContent=title
+ el('p').textContent=subtitle
+ el('section').innerHTML=body
+ el('#label').textContent=caption
+ el('#count').textContent=String(Math.floor(time)).padStart(2,'0')+' / 22 s'
+ el('.track div').style.width=(100*time/22)+'%'
+ const enter=Math.min(1,(time-start)*4)
+ el('article').style.transform='translateY('+18*(1-enter)**2+'px)'
+ el('article').style.opacity=0.25+0.75*enter
+ return el('section').scrollHeight<=el('section').clientHeight && el('section').getBoundingClientRect().bottom<622 && el('section').scrollWidth<=el('section').clientWidth
+}
+</script></html>

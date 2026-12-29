@@ -1,0 +1,5 @@
+--- a/skills/vue-quality/references/readable/guide.md
++++ b/skills/vue-quality/references/readable/guide.md
+@@ -6,2 +5,0 @@
+-
+-For a filter, parser or formatter preserve the exact input normalization, including where it is absent. Include one concrete input and expected output that distinguish the original from a plausible unintended trim, coercion or case change. Also show the skipped read when a branch short-circuits.

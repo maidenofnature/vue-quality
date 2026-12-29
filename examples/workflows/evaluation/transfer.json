@@ -1,0 +1,90 @@
+[
+  [
+    "everyday",
+    "hackernews",
+    "02",
+    "Show a first-page shortcut only after page two in ItemListNav. Keep next and previous intact. Give the minimal reactive change and a transition check.",
+    "Conditional link uses feed and page > 2",
+    "Checks page 2 to 3 and exact first destination with existing navigation"
+  ],
+  [
+    "review",
+    "dashboard",
+    "08",
+    "Review a one-line patch changing <= 31 to < 31. Does this change an existing user selection? Give a precise case and one unaffected neighbor.",
+    "31 inclusive days changes available options",
+    "After a range change daily is corrected to weekly and an adjacent case is unaffected"
+  ],
+  [
+    "audit",
+    "dashboard",
+    "01",
+    "Should a member-list component take over fetching the team and its search rule? Trace the present responsibilities, compare one alternative and identify what evidence could reverse your advice.",
+    "Fetch and filtering belong to the page today; list receives filtered members",
+    "Compares trade-off with a concrete reason to reconsider"
+  ],
+  [
+    "cleanup",
+    "it-tools",
+    "03",
+    "Can source and content be merged by deleting the if (source) branch from useCopy? Report only. Name a control for each calling style.",
+    "Configured source calls copy() while fallback passes content",
+    "Concrete check distinguishes supplied source from explicit content without assuming library equivalence"
+  ],
+  [
+    "readable",
+    "repl",
+    "01",
+    "Can we replace the two loc tests with one clearer guard in formatMessage? Show the expression and preserve output, including missing locations.",
+    "Optional chain or equivalent preserves both guards",
+    "Checks plain and located output with line and column"
+  ],
+  [
+    "refactor",
+    "hackernews",
+    "02",
+    "Extract a reusable pager decision for hasMore. What should the pure function take and what belongs to Vue? Include a parity case on reuse.",
+    "Pure strict comparison of current and max",
+    "Reactive caller reads both inputs and transitions including equality"
+  ],
+  [
+    "modern",
+    "it-tools",
+    "04",
+    "We publish CInputText source to consumers compiling with default Vue 3.3 and 3.5. Can we replace toRefs with destructured defineProps for label changes? Decide and propose a consumer check.",
+    "Contrasts default 3.3 and 3.5 destructuring",
+    "Compatible access and second update on same instance"
+  ],
+  [
+    "test",
+    "repl",
+    "01",
+    "Plan a test for dismissal when the same error text comes back in a new Error object. Include a control and an observable assertion.",
+    "New Error identity resets dismissal with the same text",
+    "Same reference control on same mounted instance, with Vue scheduling"
+  ],
+  [
+    "security",
+    "dashboard",
+    "01",
+    "Verify our literal-text rule for a username with angle brackets. Keep ordinary member names and the username-only search working. What exactly would you assert?",
+    "Interpolation preserves literal username without markup",
+    "Checks ordinary name and search matching only username"
+  ],
+  [
+    "migrate",
+    "repl",
+    "08",
+    "Retire ToggleButton text prop in favor of caption one caller at a time. Preserve Auto Save and Show Error. Plan the overlap, checks and reversal.",
+    "Explicit compatibility path for mixed labels",
+    "Checks independent model behavior and retains rollback before removal"
+  ],
+  [
+    "teach",
+    "it-tools",
+    "06",
+    "Teach the effect of removing empty lines after trimming. Use a list containing only a space and then x on separate lines, comma separator, no line breaks or other transforms. Compare trim on and off and ask a new question with an answer.",
+    "Trim on yields x and off retains space then comma then x",
+    "Changed condition with predicted answer and mechanism"
+  ]
+]

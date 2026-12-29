@@ -1,5 +1,7 @@
 # Vue 3 · Migration
 
+For the old value/input contract and a staged cutover read [Rehearse a Vue 2 to Vue 3 field migration](bridge.md).
+
 For Nuxt 3 to 4, rehearse [one cold load and client transition](nuxt.md). When retiring a path compare [source and destination inventories](../inventory.md) and retain required bridges.
 
 Keep replacement design, trial, cutover and retirement separate. A parity report is read-only. For overlapping writers, use [the cutover decision](cutover.md). A trial or implementation does not authorize a live switch. Before the first writer switch and again before rollback, pause new submissions, account for pending operations across old tabs and queues, reconcile uncertain outcomes and require zero unresolved writes. Report this gate separately from the results of a trial.
