@@ -3,9 +3,9 @@
   <desc id="desc">Vue 3 code review, from the first diff to a regression test.</desc>
   <rect width="1240" height="326" rx="24" fill="#102c3b"/>
   <g font-family="Arial, Helvetica, sans-serif">
-    <text x="64" y="67" font-weight="700" font-size="18" letter-spacing="3.5" fill="#65e7b5">VUE 3   /   ENGINEERING GUIDE</text>
+    <text x="64" y="67" font-weight="700" font-size="18" letter-spacing="3.5" fill="#65e7b5">CODEX SKILL   /   VUE 3 + NUXT</text>
     <text x="58" y="177" fill="#f2faf8" font-size="102" font-weight="700" letter-spacing="-5">Vue Quality</text>
-    <text x="65" y="251" fill="#d2e6e9" font-size="29">Code review, from the first diff to a regression test.</text>
+    <text x="65" y="251" fill="#d2e6e9" font-size="29">From the first diff to a regression test.</text>
   </g>
   <g transform="translate(857 32)">
     <path d="M0 26h68l83 142 83-142h68L151 282Z" fill="#245461"/>
