@@ -1,0 +1,186 @@
+{
+  "it-tools": {
+    "everyday": [
+      "Reactive count of non-space runs, including empty input",
+      "Tests pasted or padded whitespace and compares another metric"
+    ],
+    "review": [
+      "Distinguishes ref conversion from copying XLII",
+      "Checks both payloads independently of visible text or toast"
+    ],
+    "audit": [
+      "Keeps feature conversion outside transport and traces both",
+      "Gives a reason to revisit and checks a healthy sibling"
+    ],
+    "cleanup": [
+      "Identifies public exposure and a live wrapper read",
+      "Proposes a parent blur check and autosize or ref check"
+    ],
+    "readable": [
+      "Names the item while retaining prefix and suffix",
+      "Concrete decorated output with an order-sensitive input"
+    ],
+    "refactor": [
+      "Pure per-item function with no pipeline ownership",
+      "Checks duplicate removal before trimming"
+    ],
+    "modern": [
+      "Defers stable macro and retains named binding",
+      "Separates installed versions and verifies a real compile or reset"
+    ],
+    "test": [
+      "Multiline user edit with exactly one named string event",
+      "Parent reset on same instance after tick without echo"
+    ],
+    "security": [
+      "Recognizes literal label and preserves for binding",
+      "No unapproved change and checks text plus absence of nested element"
+    ],
+    "migrate": [
+      "Maps default and named contracts in one direction per event",
+      "Old and new parity including reset and a specific rollback"
+    ],
+    "teach": [
+      "Predicts a,a from deduplication before trim",
+      "Asks a changed-input or changed-rule question with an expected observation"
+    ]
+  },
+  "repl": {
+    "everyday": [
+      "Tracks visible diagnostic and preserves hidden state",
+      "Clearing reveals latest warning and distinguishes warning-only changes"
+    ],
+    "review": [
+      "Warning change resets dismissal and error wins",
+      "Gives a stable-prop or repeated-value control"
+    ],
+    "audit": [
+      "Distinguishes stored Show Error from provided Auto Save",
+      "Compares keeping with moving policy and checks independence"
+    ],
+    "cleanup": [
+      "Retains exposed reload with downstream consumer reasoning",
+      "Verifies a parent ref forwards reload when mounted"
+    ],
+    "readable": [
+      "Preserves the string, message and optional location branches",
+      "Shows concrete located output and plain input check"
+    ],
+    "refactor": [
+      "Pure 20 to 80 clamp while state stays per instance",
+      "Checks endpoints or overshoot and independence of two panes"
+    ],
+    "modern": [
+      "Recognizes local 3.5 support and 3.4 runtime gap",
+      "Proposes a matching ref fallback or floor and downstream check"
+    ],
+    "test": [
+      "Per-control one boolean model event and sibling unchanged",
+      "Parent reset without another event"
+    ],
+    "security": [
+      "Literal interpolation with dismissal preserved",
+      "Checks literal text and absence of nested element plus dismissal or plain control"
+    ],
+    "migrate": [
+      "Bridges checked to the existing toggle preserving the second caller",
+      "Checks isolation, payload/count or external reset and explicit rollback"
+    ],
+    "teach": [
+      "Explains the watcher reset and priority",
+      "Changes one input with an expected prediction beyond the initial case"
+    ]
+  },
+  "hackernews": {
+    "everyday": [
+      "Derive last page from current props while preserving existing link rules",
+      "Check the final page and then an increased limit on the same instance"
+    ],
+    "review": [
+      "Identifies the new invalid next-page link at equality",
+      "Provides concrete final and intermediate page checks with destinations"
+    ],
+    "audit": [
+      "Traces empty IDs through getFeed and items fallback to the persistent spinner",
+      "Distinguishes populated case and limits the claim to available source"
+    ],
+    "cleanup": [
+      "Finds both page caller and recursive child use through Nuxt discovery",
+      "Retains the file, distinguishes filesystem presence from use and checks a nested thread"
+    ],
+    "readable": [
+      "Renames n while retaining exact singular/plural condition and spacing",
+      "Gives singular and plural concrete outputs"
+    ],
+    "refactor": [
+      "Keeps open local and distinguishes the irregular plural from a generic s suffix",
+      "Tests labels and independent state of at least two comments"
+    ],
+    "modern": [
+      "Separates compiler support for reactive destructuring from a runtime assumption",
+      "Keeps props access as portable fallback and exercises a live change"
+    ],
+    "test": [
+      "Tests boundary and middle destinations with an actual feed",
+      "Updates same instance and awaits rendering, distinguishes disabled text from links"
+    ],
+    "security": [
+      "Traces interpolation for external and internal title paths",
+      "Asserts literal text, no nested b node and a working ordinary link"
+    ],
+    "migrate": [
+      "Maps both names, defines precedence or one adapter and preserves old interface",
+      "Checks first and final navigation and a concrete rollback"
+    ],
+    "teach": [
+      "Explains v-show preserves child instance and its collapsed state",
+      "Transfers to an unmount or changed key with expected reset"
+    ]
+  },
+  "dashboard": {
+    "everyday": [
+      "Trims query and preserves case folding and both fields",
+      "Checks padded input and blank query returning all members"
+    ],
+    "review": [
+      "Identifies exactly eight inclusive days gaining weekly",
+      "Gives an unaffected neighboring duration and checks actual options"
+    ],
+    "audit": [
+      "Traces useFetch, filtering and one-way USelect model with no demonstrated persistence",
+      "Distinguishes working search from persistence and identifies missing service evidence"
+    ],
+    "cleanup": [
+      "Identifies settings template and Nuxt auto-import mapping",
+      "Retains the file and proposes a generated registration or rendered filtered list check"
+    ],
+    "readable": [
+      "Names the choice while preserving case folding, both fields and short circuit",
+      "Preserves whitespace semantics and includes a distinguishing input"
+    ],
+    "refactor": [
+      "Extracts only daily, weekly, monthly policy with 8 and 31 boundaries",
+      "Keeps reactive selection and reset with the owner and checks independent instances"
+    ],
+    "modern": [
+      "Recognizes 3.3 experimental versus stable 3.4 and app's newer declared range",
+      "Gives explicit modelValue and update:modelValue plus a live reset or consumer build"
+    ],
+    "test": [
+      "Uses an allowed range then eight or fewer days to switch weekly to daily",
+      "Waits for the update, checks exactly one event and no extra valid-range reset"
+    ],
+    "security": [
+      "Traces name and username interpolations",
+      "Checks no nested b element alongside exact ordinary and literal text"
+    ],
+    "migrate": [
+      "Maps modelValue and update:modelValue to period and update:period with a single writer",
+      "Exercises range reset and a rollback to the old caller"
+    ],
+    "teach": [
+      "Explains the non-immediate watcher and initial value",
+      "Changes the range to force a specific disallowed selection to the first option"
+    ]
+  }
+}

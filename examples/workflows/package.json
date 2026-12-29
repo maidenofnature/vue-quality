@@ -1,0 +1,26 @@
+{
+  "name": "vue-quality-workflows",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test *.test.js",
+    "test:browser": "node --test browser.spec.js",
+    "test:nuxt": "node --test nuxt.spec.js",
+    "test:projects": "node --test --test-concurrency=1 evaluation/*.spec.js",
+    "test:nuxt3": "node --test nuxt3.spec.js"
+  },
+  "dependencies": {
+    "pinia": "3.0.4",
+    "vue": "3.5.26",
+    "vue-router": "4.6.4"
+  },
+  "devDependencies": {
+    "axe-core": "4.10.3",
+    "compiler-33": "npm:@vue/compiler-sfc@3.3.13",
+    "compiler-34": "npm:@vue/compiler-sfc@3.4.38",
+    "date-fns": "4.4.0",
+    "playwright": "1.62.1",
+    "typescript": "5.9.3",
+    "vuex": "4.1.0"
+  }
+}

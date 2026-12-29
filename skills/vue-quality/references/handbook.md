@@ -1,4 +1,4 @@
-# Vue Quality 1.2.0 review checklist
+# Vue Quality 1.3.0 review checklist
 
 Use the IDs to find the relevant checks. For a source review, propose each case without running it.
 

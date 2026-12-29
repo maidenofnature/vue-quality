@@ -1,5 +1,7 @@
 # Vue 3 · Review
 
+For a move, trace old and new paths, then distinguish a committed stale reference from a local remnant with the [inventory procedure](../inventory.md). Use source evidence only. A patch alone leaves empty folders unknown.
+
 Use the local merge base for a PR when available. Separate introduced findings from inherited behavior. For mixed changes and test edits, apply the evidence rules in the worked guide.
 
 When a change claims to fix one UI state, pair that case with a successful alternative. For a list, specify the spinner and exact rendered content after both zero rows and a populated result. Do not rely on a generic retry as the control.

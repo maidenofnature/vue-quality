@@ -1,5 +1,7 @@
 # Vue 3 · Readability
 
+For example, rename a scoped slot local from `{ amount: a }` to `{ amount: cents }` only when units are verified. Preserve the slot key and its binding. Check zero, spacing beside inline text, forwarded class order, accessible name and a single click before repeating the change.
+
 Limit this pass to presentation. Local names and equivalent expressions are in scope. Keep component or module extraction, changed behavior and deletion separate. Show a small before-and-after example in advice mode. Explain when the original is already clear.
 
 Flag structural DRY opportunities separately. For equivalent expressions compare [read order and frequency](fieldwork.md), including short circuits and getters.

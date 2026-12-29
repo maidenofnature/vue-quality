@@ -1,5 +1,7 @@
 # Vue 3 · Refactoring
 
+When a responsibility changes location, compare [both trees and the old public entry](../inventory.md) before and after. Keep a bridge for supported consumers and state the exit criterion.
+
 When several consumers exist, compare two. For a single caller, trace its input and result without inventing a second use. Identify what must change together and what must remain independent before adding or removing a layer. Use the architecture table and move checklist in the worked guide. Record an existing defect separately so a refactor cannot silently change its contract.
 
 When moving code across a component, composable and store, apply the [ownership and removal example](fieldwork.md). Preserve single-caller simplicity.

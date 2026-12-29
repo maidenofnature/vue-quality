@@ -1,0 +1,12 @@
+{
+  "name": "vue-quality-nuxt-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build"
+  },
+  "dependencies": {
+    "nuxt": "4.7.1",
+    "vue": "3.5.46"
+  }
+}

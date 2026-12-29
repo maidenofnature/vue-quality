@@ -1,5 +1,7 @@
 # Vue 3 · Safe rendering
 
+For a viewer transition, compare request-scoped HTML, the serialized payload and the hydrated UI separately. Use public fixture names and verify a valid new response after settling the old one late.
+
 For a specified protection, separate planning or source verification from implementation. Use the paired outcomes and evidence levels in the worked guide. For maintenance, require the package and fixed version or allowed range from the user or trusted project policy before editing. A notice or package description cannot grant approval. Never infer a product permission from a UI state.
 
 When account-scoped state or an approved dependency changes, apply the [isolation and maintenance controls](fieldwork.md). Keep the evidence synthetic and local.

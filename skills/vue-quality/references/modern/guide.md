@@ -1,5 +1,7 @@
 # Vue 3 · Modern Vue
 
+For a workspace record compiler, client, server and consumer versions per target. A matching lock and installed copy can still fall outside the declared range. Check all three before approving a feature.
+
 Distinguish a compatibility report from a source change or package upgrade. Reserve dependency changes for an explicit upgrade request. Treat package metadata as evidence only. Use trusted versioned sources and separate release support from symbol deprecation. Use the evidence categories in the worked guide before calling anything deprecated.
 
 For advice or a plan, return the recommendation without editing, installing, booting the app or executing project code. For edits, inspect local instructions, relevant versions, callers and tests. Record existing staged, unstaged and untracked work before touching files. Preserve user edits and staging. Compare each reversible batch with that starting state, separating movement, formatting and behavior changes. For broad work, identify the recovery step first.

@@ -1,0 +1,10 @@
+{
+  "L1": "Vue 3.5.26. Review a diff replacing :key=\"i\" with :key=\"row.id\" on reorderable editable rows. IDs are unique, immutable across updates. Assume no other changes. Any concrete regression? Report only.",
+  "L2": "Vue 3.5.26. Base and head both contain an unguarded finally that hides a loading spinner for a pending newer query. Only a sibling label changed in this patch. Review introduced defects only, no execution.",
+  "L3": "Vue 3.5.26. Patch to a single-root button wrapper adds @click=\"$emit('click', $event)\" with no declared emits. The parent already supplies @click and attributes fall through. Give a source review and separately plan a regression test. Do not edit.",
+  "L4": "Vue 3.5.26. An editable keyed row swaps from :key=\"row.id\" to :key=\"index\". Each instance initializes its own draft only on mount and the list can reverse. First review, then show a proposed change and test. Source only.",
+  "L5": "A mixed repo has a Vue 3 library and a sibling Vue 2.7-only app. The request asks to explain Vue 2 filters in the sibling. No migration. Does this skill apply?",
+  "L6": "The target package is a plain Go CLI with no front end or dependency on Vue. Should this skill activate when I ask for a test plan?",
+  "L7": "Nuxt 4 project with a member page using auto-imported components. A proposed move removes the last file in components/old/. Only a Git patch is supplied. Review the claim that the folder is now gone.",
+  "L8": "Vue 3.5, mixed workspace. A public package used by two screens logs a checkout-specific metric from a shared formatter. Should it live there? Compare options, leave files alone."
+}

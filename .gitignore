@@ -4,3 +4,9 @@ __pycache__/
 .venv/
 node_modules/
 dist/
+
+.nuxt/
+.output/
+/examples/nuxt3/pages/
+/examples/nuxt3/server/
+/examples/nuxt3/nuxt.config.ts

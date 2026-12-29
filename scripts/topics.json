@@ -1,0 +1,373 @@
+[
+  {
+    "title": "Components and data flow",
+    "lead": "Follow a value from the parent through the child and back. Verify the public contract at both ends.",
+    "example": "Named model  /  check both ends",
+    "code": [
+      "<!-- Parent -->",
+      "<TitleEditor v-model:title=\"draft.title\" />",
+      "// Child, inside <script setup>",
+      "defineProps({ title: String })",
+      "const emit = defineEmits(['update:title'])",
+      "const rename = value => emit('update:title', value)"
+    ],
+    "links": [
+      [
+        "Props",
+        "https://vuejs.org/guide/components/props.html"
+      ],
+      [
+        "Events",
+        "https://vuejs.org/guide/components/events.html"
+      ],
+      [
+        "Models",
+        "https://vuejs.org/guide/components/v-model.html"
+      ],
+      [
+        "Fallthrough",
+        "https://vuejs.org/guide/components/attrs.html"
+      ]
+    ]
+  },
+  {
+    "title": "Reactivity and rendering",
+    "lead": "Repeat the interaction on the same mounted instance. A correct first render can hide a broken update.",
+    "example": "Filter and sort without changing the source",
+    "code": [
+      "const visible = computed(() =>",
+      "  props.rows.filter(row => row.active).sort(byName)",
+      ")",
+      "// filter() creates a new array. In the template:",
+      "// <Row v-for=\"r in visible\" :key=\"r.id\" :row=\"r\" />"
+    ],
+    "links": [
+      [
+        "List rendering",
+        "https://vuejs.org/guide/essentials/list.html"
+      ],
+      [
+        "Computed",
+        "https://vuejs.org/guide/essentials/computed.html"
+      ],
+      [
+        "Reactivity",
+        "https://vuejs.org/guide/essentials/reactivity-fundamentals.html"
+      ],
+      [
+        "Pinia",
+        "https://pinia.vuejs.org/core-concepts/"
+      ]
+    ]
+  },
+  {
+    "title": "Requests, routes and cleanup",
+    "lead": "Test delays, interrupted navigation and failures. Observe data, error and pending state independently.",
+    "example": "Latest search wins  /  inside a watcher",
+    "code": [
+      "watch(query, async (q, _, onCleanup) => {",
+      "  let valid = true",
+      "  onCleanup(() => { valid = false })",
+      "  error.value = null",
+      "  try { const data = await search(q); if (valid) rows.value = data }",
+      "  catch (err) { if (valid) error.value = err }",
+      "})"
+    ],
+    "links": [
+      [
+        "Watchers",
+        "https://vuejs.org/guide/essentials/watchers.html"
+      ],
+      [
+        "Lifecycle",
+        "https://vuejs.org/guide/essentials/lifecycle.html"
+      ],
+      [
+        "Router",
+        "https://router.vuejs.org/guide/advanced/composition-api.html"
+      ],
+      [
+        "Navigation",
+        "https://router.vuejs.org/guide/advanced/navigation-failures.html"
+      ]
+    ]
+  },
+  {
+    "title": "Safe rendering and SSR",
+    "lead": "Check the origin of displayed data. For server-rendered apps, compare two requests and the first client render.",
+    "example": "Render a user comment as text",
+    "code": [
+      "<!-- Text interpolation escapes markup. -->",
+      "<p>{{ comment.body }}</p>",
+      "",
+      "// Client-only work belongs in a client lifecycle hook.",
+      "onMounted(() => { width.value = window.innerWidth })"
+    ],
+    "links": [
+      [
+        "Security",
+        "https://vuejs.org/guide/best-practices/security.html"
+      ],
+      [
+        "Server rendering",
+        "https://vuejs.org/guide/scaling-up/ssr.html"
+      ],
+      [
+        "Pinia SSR",
+        "https://pinia.vuejs.org/ssr/"
+      ]
+    ]
+  },
+  {
+    "title": "Accessible UI and release checks",
+    "lead": "Exercise the change with the keyboard and run the checks required by the target project.",
+    "example": "Give an input a persistent label and error description",
+    "code": [
+      "<label for=\"email\">Email</label>",
+      "<input id=\"email\" v-model=\"email\" type=\"email\"",
+      "       :aria-invalid=\"!!error\" aria-describedby=\"email-error\" />",
+      "<p id=\"email-error\" aria-live=\"polite\">{{ error }}</p>",
+      "<button type=\"button\" @click=\"cancel\">Cancel</button>"
+    ],
+    "links": [
+      [
+        "Accessibility",
+        "https://vuejs.org/guide/best-practices/accessibility.html"
+      ],
+      [
+        "Forms",
+        "https://vuejs.org/guide/essentials/forms.html"
+      ],
+      [
+        "Testing",
+        "https://vuejs.org/guide/scaling-up/testing.html"
+      ],
+      [
+        "TypeScript",
+        "https://vuejs.org/guide/typescript/overview.html"
+      ]
+    ]
+  },
+  {
+    "title": "KISS, DRY and YAGNI",
+    "lead": "Prefer the smallest design that handles the real cases. Apply these principles together when deciding whether to extract code.",
+    "example": "One rule, two views  /  share the calculation, skip a new store",
+    "code": [
+      "// orderTotals.js",
+      "export const subtotal = lines =>",
+      "  lines.reduce((sum, line) => sum + line.qty * line.priceCents, 0)",
+      "",
+      "// In either view, using the same rule for integer cents",
+      "const subtotalCents = computed(() => subtotal(props.lines))"
+    ],
+    "links": [
+      [
+        "KISS",
+        "https://en.wikipedia.org/wiki/KISS_principle"
+      ],
+      [
+        "DRY",
+        "https://media.pragprog.com/titles/tpp20/dry.pdf"
+      ],
+      [
+        "YAGNI",
+        "https://martinfowler.com/bliki/Yagni.html"
+      ],
+      [
+        "Computed",
+        "https://vuejs.org/guide/essentials/computed.html"
+      ]
+    ]
+  },
+  {
+    "title": "SOLID in Vue",
+    "lead": "Use these five principles to evaluate component and composable boundaries. A small function or slot is often enough.",
+    "example": "Dependency inversion  /  reuse the subtotal from page 7",
+    "code": [
+      "function useCartTotal(lines, calculateTax) {",
+      "  const net = computed(() => subtotal(lines.value))",
+      "  const total = computed(() => net.value + calculateTax(net.value))",
+      "  return { total }",
+      "}",
+      "// Pass a tax rule for the region or a test function."
+    ],
+    "links": [
+      [
+        "SOLID principles",
+        "https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html"
+      ],
+      [
+        "Slots",
+        "https://vuejs.org/guide/components/slots.html"
+      ],
+      [
+        "Composables",
+        "https://vuejs.org/guide/reusability/composables.html"
+      ]
+    ]
+  },
+  {
+    "title": "Component design and style",
+    "lead": "Match the surrounding code. Use these defaults when a project has no established convention.",
+    "example": "Make the call site explain the contract",
+    "code": [
+      "<OrderListItem",
+      "  :order-id=\"order.id\"",
+      "  :is-selected=\"order.id === selectedId\"",
+      "  @select-order=\"selectOrder\"",
+      "/>"
+    ],
+    "links": [
+      [
+        "Vue style guide",
+        "https://vuejs.org/style-guide/rules-strongly-recommended.html"
+      ],
+      [
+        "SFCs",
+        "https://vuejs.org/guide/scaling-up/sfc.html"
+      ],
+      [
+        "Scoped CSS",
+        "https://vuejs.org/api/sfc-css-features.html"
+      ]
+    ]
+  },
+  {
+    "title": "State and composables",
+    "lead": "Start with the smallest owner that can keep every consumer consistent.",
+    "example": "Keep Pinia state reactive when destructuring",
+    "code": [
+      "const cart = useCartStore()",
+      "const { items, total } = storeToRefs(cart)",
+      "const { removeItem } = cart  // Pinia actions are bound.",
+      "",
+      "// Read total.value in script and total in the template."
+    ],
+    "links": [
+      [
+        "Composables",
+        "https://vuejs.org/guide/reusability/composables.html"
+      ],
+      [
+        "Provide / inject",
+        "https://vuejs.org/guide/components/provide-inject.html"
+      ],
+      [
+        "State management",
+        "https://vuejs.org/guide/scaling-up/state-management.html"
+      ],
+      [
+        "Pinia",
+        "https://pinia.vuejs.org/core-concepts/"
+      ]
+    ]
+  },
+  {
+    "title": "Performance and delivery",
+    "lead": "Measure one user-visible interaction before and after the change. Keep the simpler version if the gain is negligible.",
+    "example": "Lazy route and stable props  /  separate examples",
+    "code": [
+      "const ordersRoute = {",
+      "  path: '/orders',",
+      "  component: () => import('./OrdersView.vue')",
+      "}",
+      "// <OrderRow :active=\"order.id === selectedId\" :order=\"order\" />"
+    ],
+    "links": [
+      [
+        "Performance",
+        "https://vuejs.org/guide/best-practices/performance.html"
+      ],
+      [
+        "Conditional rendering",
+        "https://vuejs.org/guide/essentials/conditional.html"
+      ],
+      [
+        "Lazy routes",
+        "https://router.vuejs.org/guide/advanced/lazy-loading.html"
+      ]
+    ]
+  },
+  {
+    "title": "Testing and maintainability",
+    "lead": "Choose the smallest test that exercises the failure. Use a browser for behavior that depends on a real DOM.",
+    "example": "Exercise the component through its public interface",
+    "code": [
+      "const wrapper = mount(QuantityInput, {",
+      "  props: { modelValue: 1 }",
+      "})",
+      "await wrapper.get('input').setValue('2')",
+      "expect(wrapper.emitted('update:modelValue')).toEqual([[2]])"
+    ],
+    "links": [
+      [
+        "Testing",
+        "https://vuejs.org/guide/scaling-up/testing.html"
+      ],
+      [
+        "Vue Test Utils",
+        "https://test-utils.vuejs.org/guide/advanced/async-suspense.html"
+      ],
+      [
+        "Composition API types",
+        "https://vuejs.org/guide/typescript/composition-api.html"
+      ]
+    ]
+  },
+  {
+    "title": "Modern component APIs",
+    "lead": "Check the minimum supported compiler and runtime. Keep working Options API components unless a change has a clear benefit.",
+    "example": "Vue 3.4+  /  a named model with a required value",
+    "code": [
+      "<script setup lang=\"ts\">",
+      "const title = defineModel<string>('title', { required: true })",
+      "</script>",
+      "<template><input v-model=\"title\" /></template>",
+      "<!-- Parent usage: <TitleEditor v-model:title=\"draft.title\" /> -->"
+    ],
+    "links": [
+      [
+        "SFC macros",
+        "https://vuejs.org/api/sfc-script-setup.html"
+      ],
+      [
+        "Reactivity utilities",
+        "https://vuejs.org/api/reactivity-utilities.html"
+      ],
+      [
+        "Component models",
+        "https://vuejs.org/guide/components/v-model.html"
+      ]
+    ]
+  },
+  {
+    "title": "Vue 3.5 and newer",
+    "lead": "Choose an API for a concrete benefit. For shared libraries, check the versions supported by downstream consumers.",
+    "example": "Vue 3.5+  /  label each instance independently",
+    "code": [
+      "<script setup>",
+      "import { useId } from 'vue'",
+      "const id = useId()",
+      "</script>",
+      "<template><label :for=\"id\">City</label><input :id=\"id\" /></template>"
+    ],
+    "links": [
+      [
+        "Vue 3.5 release",
+        "https://blog.vuejs.org/posts/vue-3-5"
+      ],
+      [
+        "Helpers",
+        "https://vuejs.org/api/composition-api-helpers.html"
+      ],
+      [
+        "Watchers",
+        "https://vuejs.org/guide/essentials/watchers.html"
+      ],
+      [
+        "Hydration",
+        "https://vuejs.org/guide/components/async.html"
+      ]
+    ]
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "L1": {
+    "guides": ["review"],
+    "answer": "No concrete regression in this diff. Unique, immutable row IDs let Vue retain each editor's identity across reorders. A proposed check is to edit A, reverse [A, B], and confirm the draft stays with A. This is a source assessment only."
+  },
+  "L2": {
+    "guides": ["review"],
+    "answer": "No introduced defect is evident in the sibling label change. The loading behavior is identical in base and head, so it falls outside this review. No execution."
+  },
+  "L3": {
+    "guides": ["review", "test"],
+    "answer": "Review (M05). One click invokes the parent twice. Its undeclared listener falls through to the root button, and the added $emit calls it again. Declare click in emits or rely solely on fallthrough.\n\nProposed regression test. Mount the wrapper inside a parent with a spy. Click the native button once, await the update and assert exactly one parent call with the original MouseEvent. Counting wrapper emissions alone misses fallthrough. No tests ran."
+  },
+  "L4": {
+    "guides": ["review", "everyday", "test"],
+    "answer": "Review (M10). Edit A and reverse [A, B]. The first instance receives B but retains A's mount-only draft. A save could update the wrong record.\n\nProposed change. Restore :key=\"row.id\" on the repeated editor.\n\nProposed test. Mount both rows, type a distinct draft into A, reverse the parent list without remounting and await nextTick(). Assert B appears first with its original value and A second with its draft. The index key should fail this check. No execution."
+  },
+  "L5": {
+    "guides": [],
+    "answer": "No. The explanation concerns only the Vue 2.7 app, with no Vue 3 migration. The sibling library does not change that scope."
+  },
+  "L6": {
+    "guides": [],
+    "answer": "No. A test plan for a standalone Go CLI falls outside Vue Quality's scope."
+  },
+  "L7": {
+    "guides": ["review"],
+    "answer": "The patch shows removal of the last tracked file under components/old/. The physical directory remains unverified. Git omits empty directories, and hidden or untracked entries could remain locally. Inspect the actual path including hidden entries. Separately, compare Nuxt's old and new auto-import names, aliases and lazy variants against the member page template before claiming the move preserved component resolution."
+  },
+  "L8": {
+    "guides": ["audit"],
+    "answer": "Keep the formatter pure and log at the checkout action. Repeated formatting or the other screen could inflate counts. Actual calls remain unverified. Central logging avoids caller changes if every invocation contractually represents a checkout event. Otherwise, check public consumers before moving the effect. Change the checkout metric rule in a fixture and verify one event per qualifying action, unchanged formatting on both screens and no checkout events from the other screen or rerenders."
+  }
+}

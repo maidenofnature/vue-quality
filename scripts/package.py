@@ -26,7 +26,7 @@ def build(destination):
             if not path.is_file() or path.name == ".DS_Store":
                 continue
             relative = path.relative_to(SKILL)
-            if relative.as_posix() not in ("SKILL.md", "LICENSE") and not (
+            if relative.as_posix() not in ("SKILL.md", "LICENSE", "scripts/inventory.py") and not (
                 relative.parts[0] in ("references", "agents", "assets", "scripts")
                 and path.suffix in (".md", ".yaml", ".svg", ".pdf", ".mjs")
                 and not any(part.startswith(".") for part in relative.parts)

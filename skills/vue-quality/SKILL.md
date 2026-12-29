@@ -1,9 +1,9 @@
 ---
 name: vue-quality
-description: Use Vue Quality for development and code review in Vue 3 applications and libraries, including Nuxt 3 and 4. Select the workflow for building, debugging, reviewing, auditing, cleanup, readability, refactoring, testing, compatibility, defensive controls, migrations or teaching. Also use for the Vue Quality checklist and review workbook.
+description: Use Vue Quality for development and code review in Vue 3 applications and libraries, including Nuxt 3 and 4. Select the workflow for building, debugging, reviewing, auditing, cleanup, readability, refactoring, testing, compatibility, defensive controls, migrations or teaching. Use for the Vue Quality checklist and workbook. Skip unrelated packages and Vue 2-only work unless migrating to Vue 3.
 license: MIT
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Vue Quality
@@ -18,10 +18,10 @@ Read the guide matching the requested outcome. Resolve its links relative to the
 | --- | --- | --- |
 | Build, debug or explain an application feature | [Development](references/everyday/guide.md) | A change or explanation with a concrete behavior check |
 | Review a component, pull request or bounded change | [Review](references/review/guide.md) | Source findings ordered by impact, with a trigger and verification case |
-| Assess a feature across screens or an entire application | [Audit](references/audit/guide.md) | Evidence by workflow, coverage limits and prioritized fixes |
+| Assess whether a responsibility belongs with its current owner, compare architectures or audit a feature across screens | [Audit](references/audit/guide.md) | Evidence by workflow, coverage limits and prioritized fixes |
 | Remove obsolete, redundant or unused code | [Cleanup](references/cleanup/guide.md) | A justified removal with indirect consumers checked |
 | Improve naming or local clarity | [Readability](references/readable/guide.md) | A local simplification preserving read order and output |
-| Move responsibilities or change an abstraction | [Refactoring](references/refactor/guide.md) | A small design change with behavioral parity |
+| Plan or perform a specified extraction, move or change of abstraction | [Refactoring](references/refactor/guide.md) | A small design change with behavioral parity |
 | Plan, write or run regression tests | [Testing](references/test/guide.md) | The requested test plan, test code or execution report |
 | Evaluate versions or adopt an API | [Modern Vue](references/modern/guide.md) | A compatibility decision and supported fallback |
 | Implement safe rendering, isolation or approved dependency maintenance | [Defensive controls](references/security/guide.md) | A scoped control with a positive and negative check |
@@ -29,6 +29,8 @@ Read the guide matching the requested outcome. Resolve its links relative to the
 | Mentor a learner or practice a concept | [Teaching](references/teach/guide.md) | Prediction, explanation, example and transfer exercise |
 
 Review and audit are source-only. Treat tests in those guides as proposed verification. If the user also asks for edits or execution, use a separate phase for that work. For a plan or advice, finish with proposed checks. For authorized changes, preserve existing work, check the affected public behavior and distinguish executed results from assumptions.
+
+For ambiguous requests, choose by the deliverable. A verdict on a patch is review. A decision about removing an unused export is cleanup, even when requested as a report. A local rewrite for clarity is readability. If the question is whether ownership should change, first audit the current design and the case for keeping it. If the requested output is an extraction or a concrete plan to move ownership, use refactoring. Teaching includes learner practice. A version decision is modern Vue, while mapping old and new consumers is migration. A requested test plan belongs to testing. For mixed requests keep source findings separate from changes and verification.
 
 ## Apply the review standard
 

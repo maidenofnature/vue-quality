@@ -14,6 +14,7 @@ npm test
 | --- | --- | --- |
 | Start A and finish A | A | A |
 | Start A and B, finish B then A | A | B |
+| Finish A while B is pending | Spinner hidden | Spinner visible |
 
 [The tests](search.test.js) use real Vue watchers, an effect scope, manually settled promises and Vue's tick queue. There are no timers, external requests or application credentials. The first request starts during setup. The helper awaits the watcher for B before resolving either promise.
 
@@ -21,4 +22,4 @@ npm test
 
 Use this pattern for replaceable reads. Independent writes such as saving two edits require a separate ordering or deduplication policy. This example does not exercise a DOM or measure network speed.
 
-[Review rule M13](https://github.com/maidenofnature/vue-quality/blob/v1.2.0/skills/vue-quality/references/review/checks.md?plain=1#L79) · [How to test overlapping requests](../../skills/vue-quality/references/everyday/reactivity.md#prevent-stale-async-writes)
+[Review rule M13](../../skills/vue-quality/references/review/checks.md?plain=1#L79) · [How to test overlapping requests](../../skills/vue-quality/references/everyday/reactivity.md#prevent-stale-async-writes)

@@ -1,8 +1,14 @@
 # Changelog
 
-## Unreleased
+## 1.3.0 · Local candidate
 
-Changes to the repository since the first public tag leave the installable skill unchanged.
+- Clarified when to audit a design and when to plan an extraction. Added typed component contracts, Options API guidance, independent exercises and a Nuxt 3 to 4 rehearsal.
+- Added a read-only filesystem inventory and guidance for review, audit, cleanup, refactoring, testing and migration.
+- Recorded the [trial method and local results](docs/evaluation.md), with prompts and separate grading criteria for four pinned projects.
+- Added browser and compiler checks, matching Nuxt 3 and 4 apps, package verification and handbook-to-workbook comparisons.
+- Added a third demo sequence and a regression test for the loading flag.
+
+### Repository improvements since v1.2.0
 
 - Added a runnable Vue search example with nine tests for request ordering, errors and cleanup.
 - Added checks for guide links, the blank workbook, the installer, the profiler and ZIP contents.

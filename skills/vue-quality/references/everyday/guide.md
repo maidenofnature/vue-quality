@@ -1,5 +1,7 @@
 # Vue 3 best practices
 
+For named models, slots and existing Options API parents, use [the typed field contract](contracts.md).
+
 The requested mode governs. In particular a review or audit stays source-only, even if general guidance below suggests running checks. Advice and planning end with proposed verification. For a specialist request, follow the workflow selected in the Vue Quality entry point. Use [the review IDs](ids.md) when helpful. M means required when applicable, R means recommended with trade-offs and V means optional on a supported version.
 
 For composition input, returning to an editor or sharing Nuxt reads, use the [interaction cases](fieldwork.md). Trace the lifetime of the draft or response as well as the record ID.

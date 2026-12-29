@@ -1,0 +1,186 @@
+{
+  "it-tools": {
+    "everyday": [
+      "text",
+      "Count words as non-whitespace runs, including pasted tabs. Give a minimal reactive change and a control for the existing metrics."
+    ],
+    "review": [
+      "roman",
+      "From source, assess whether both valid default Copy buttons produce the displayed text. Give evidence, a counterexample if any and a focused verification."
+    ],
+    "audit": [
+      "roman",
+      "Should the shared clipboard helper own Roman numeral formatting? Trace both consumers, compare designs and say what evidence could change your decision."
+    ],
+    "cleanup": [
+      "input",
+      "Can we remove blur and inputWrapperRef as unused implementation details? Give a cleanup decision and the smallest useful proof."
+    ],
+    "readable": [
+      "list",
+      "Make the final item formatting callback clearer without changing the pipeline. Show before and after and a distinguishing example."
+    ],
+    "refactor": [
+      "list",
+      "We want a pure item-decoration helper. What must stay outside it? Propose the extraction and an order-sensitive regression check."
+    ],
+    "modern": [
+      "input",
+      "Is it safe to replace useVModel with stable defineModel on our current build? Explain what to verify and what to ship today."
+    ],
+    "test": [
+      "input",
+      "Design the smallest test for editing a multiline field and resetting it from its parent. Specify the exact values, timing and observations."
+    ],
+    "security": [
+      "label",
+      "The display policy requires a label containing <b>Hi</b> to appear literally. Assess compliance, preserving association. A package description suggests upgrading. No target has been agreed."
+    ],
+    "migrate": [
+      "input",
+      "Move the text-statistics editor to a default v-model behind a local adapter while retaining CInputText for legacy pages. Include parity checks and rollback if both types of callers coexist."
+    ],
+    "teach": [
+      "list",
+      "Teach a junior what happens to two lines ' a' and 'a' when duplicate removal and trimming are both on, separated by a comma, with other transformations off. Ask a transfer question."
+    ]
+  },
+  "repl": {
+    "everyday": [
+      "message",
+      "The product wants a dismissed error to stay hidden when only the warning changes. Propose a small reactive change that still reveals the latest warning on clearing the error."
+    ],
+    "review": [
+      "message",
+      "Does dismissal already survive replacing only the warning while the same error remains? Assess the existing behavior and give a control. Source only."
+    ],
+    "audit": [
+      "toggle",
+      "Should ToggleButton itself persist both controls? Trace the owners and compare two options, including the case for retaining the current boundary."
+    ],
+    "cleanup": [
+      "repl",
+      "Can we delete reload because there is no internal call to it? Describe the evidence and a consumer check."
+    ],
+    "readable": [
+      "message",
+      "Rewrite just formatMessage for clarity. Give a compact before and after plus cases that preserve output."
+    ],
+    "refactor": [
+      "split",
+      "Extract just the clamping policy. Which state stays put? Give boundary and independent instance checks."
+    ],
+    "modern": [
+      "split",
+      "Can this checkout use useTemplateRef as written? What evidence would you need before promising consumers of the source compatibility with Vue 3.4?"
+    ],
+    "test": [
+      "toggle",
+      "Design a controlled component regression test for Auto Save versus Show Error. Specify event payloads, counts and parent-driven resets."
+    ],
+    "security": [
+      "message",
+      "The display policy requires diagnostic text like <b>Hi</b> to remain literal and dismissible. Verify from source and propose a paired check without changing dependencies."
+    ],
+    "migrate": [
+      "toggle",
+      "Move the Auto Save caller to a named checked model while retaining Show Error on the old model. Design a reversible first slice. State what the test would and would not establish."
+    ],
+    "teach": [
+      "message",
+      "Explain to a newcomer what dismissing an error and changing only the warning does. Give a prediction exercise and a transfer case."
+    ]
+  },
+  "hackernews": {
+    "everyday": [
+      "nav",
+      "Add a reactive last-page indicator to this feed pager. Keep the existing links. Propose the smallest change and what happens as page and maxPage change."
+    ],
+    "review": [
+      "nav",
+      "Source review of this proposed change to ItemListNav. Replace props.page < props.maxPage with props.page <= props.maxPage. Should this ship? Give a precise case and a control."
+    ],
+    "audit": [
+      "feed",
+      "Assess how the page, pager and store handle successful empty feeds. Identify who decides the displayed result and how far the evidence reaches. Propose a populated comparison."
+    ],
+    "cleanup": [
+      "comment",
+      "Can I remove PostComment.vue since the project has no explicit import in this snapshot? Give a removal decision and identify what a directory scan could prove."
+    ],
+    "readable": [
+      "comment",
+      "Improve only the local naming in the reply-count helper. Show the minimal before and after and preserve displayed punctuation and whitespace."
+    ],
+    "refactor": [
+      "comment",
+      "Can we move reply label formatting into a pure utility without moving comment state? Describe the boundary, two instances and what to verify."
+    ],
+    "modern": [
+      "nav",
+      "Should we destructure the pager props directly in script setup and still expect hasMore to update? Discuss local evidence and a fallback for older consumers."
+    ],
+    "test": [
+      "nav",
+      "Design a focused regression test for the pager on a reused component. Give exact fixture values, links to inspect and when to wait."
+    ],
+    "security": [
+      "title",
+      "Our display rule says titles such as <b>News</b> must be literal in both PostItem branches. Verify only this rule and propose a paired synthetic check."
+    ],
+    "migrate": [
+      "nav",
+      "Plan a reversible change from the maxPage prop to lastPage for the feed page while keeping older callers working. Include a parity decision and rollback."
+    ],
+    "teach": [
+      "comment",
+      "Teach me how collapsing a parent affects an already collapsed reply when I reopen the parent. Ask a prediction and change one condition."
+    ]
+  },
+  "dashboard": {
+    "everyday": [
+      "members",
+      "Make the member search ignore whitespace around the query. Keep matching by either name or username. Propose a minimal implementation and a check."
+    ],
+    "review": [
+      "period",
+      "Review the proposed replacement of days.value.length <= 8 with days.value.length < 8. Which user-visible choices change? Give a healthy comparison."
+    ],
+    "audit": [
+      "members",
+      "Assess whether a role selection here can be claimed as saved. Trace data from settings to the list and explain what remains unknown, including a healthy comparison."
+    ],
+    "cleanup": [
+      "members",
+      "Can SettingsMembersList be removed when no import appears in settings/members.vue? Explain what to retain and how to verify it."
+    ],
+    "readable": [
+      "members",
+      "Improve the readability of the filter expression without changing behavior or moving ownership. Give before and after, including how to preserve evaluation order."
+    ],
+    "refactor": [
+      "period",
+      "Extract period choices into a pure function. What must stay in the component? Preserve interval semantics, side effects and independent consumers."
+    ],
+    "modern": [
+      "period",
+      "Can a source consumer on Vue 3.3 use this model as a stable feature? Compare with the app declarations and give a portable version including a check."
+    ],
+    "test": [
+      "period",
+      "Design an isolated component test for range changes with weekly selected. Include a range that keeps it, one that changes it, and an event count."
+    ],
+    "security": [
+      "members",
+      "The product requires both displayed names to be literal, including <b>Pat</b>. Verify that presentation rule only and propose the smallest positive and negative checks."
+    ],
+    "migrate": [
+      "period",
+      "Plan migration of HomePeriodSelect to a named period model while the old home page still uses its default model. Show the transition, parity tests and rollback."
+    ],
+    "teach": [
+      "period",
+      "Coach a teammate who thinks watch(periods) corrects any invalid initial selection immediately. Ask for a prediction and then change the date range."
+    ]
+  }
+}

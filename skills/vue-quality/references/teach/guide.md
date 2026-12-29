@@ -1,5 +1,7 @@
 # Vue 3 · Coaching
 
+To practice independently, choose a [learner prompt](practice.md) and keep the [assessor notes](feedback.md) separate until the learner has attempted it or asks for the answer.
+
 Use a prediction, one changed condition and an independent transfer exercise. Record observed understanding separately from verified program output. Keep individual assessment private and distinguish observed reasoning from project quality. Teaching and feedback alone involve no execution or edits.
 
 For learner feedback use the [prediction and transfer exercise](fieldwork.md). Credit the explanation separately from a correct result.

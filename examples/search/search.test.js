@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { nextTick } from 'vue'
 import { naiveSearch, useSearch } from './search.js'
-import { scenario, replay } from './scenario.js'
+import { scenario, replay, spinner } from './scenario.js'
 
 test('one search hides the defect', async () => {
   for (const search of [naiveSearch, useSearch]) assert.equal(await replay(search, false), 'A')
@@ -70,4 +70,9 @@ test('disposing the owner aborts the request and stops the watcher', async () =>
   await view.type('B')
   assert.equal(view.requests.length, 1)
   assert.deepEqual(view.snapshot(), stopped)
+})
+
+test('B owns pending even if A finishes first', async () => {
+  assert.equal(await spinner(naiveSearch), 'hidden')
+  assert.equal(await spinner(useSearch), 'visible')
 })

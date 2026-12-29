@@ -1,77 +1,118 @@
 ![Vue Quality — a Codex skill for Vue 3 and Nuxt](assets/vue-quality.svg)
 
 [![Skill checks](https://github.com/maidenofnature/vue-quality/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/maidenofnature/vue-quality/actions/workflows/checks.yml)
-[**Download ZIP**](https://github.com/maidenofnature/vue-quality/releases/download/v1.2.0/vue-quality-skill-1.2.0.zip) · [78 checks](skills/vue-quality/references/handbook.md) · [PDF](skills/vue-quality/assets/Vue-3-Code-Review-Checklist.pdf) · [فارسی](README.fa.md)
+[**Install**](#install) · [Local test results](docs/evaluation.md) · [78 checks](skills/vue-quality/references/handbook.md) · [Fillable PDF](skills/vue-quality/assets/Vue-3-Code-Review-Checklist.pdf) · [فارسی](README.fa.md)
 
 # Vue Quality
 
-A single Codex skill for building, reviewing and testing **Vue 3** applications and libraries, including **Nuxt 3 and 4**. Ask for a review to trace a bug to a specific interaction. Ask for a fix to turn that interaction into a regression test.
+One Codex skill for building, reviewing and testing **Vue 3, Nuxt 3 and Nuxt 4**. Describe the outcome you want. Vue Quality selects one of [11 workflows](#workflows), traces the behavior through the code and suggests a way to verify it.
 
-[Install](#install) · [Example review](#example-review) · [11 workflows](#workflows) · [Review criteria](#review-criteria)
+**New in the v1.3.0 candidate** · [File and directory inventory](skills/vue-quality/references/inventory.md), a [Nuxt 3 to 4 rehearsal](skills/vue-quality/references/migrate/nuxt.md) and [44 source tasks on four projects](examples/workflows/evaluation/). See [what was tested](docs/evaluation.md) and [what remains unverified](#compatibility-and-limits).
 
 ## Install
 
-Download the [v1.2.0 skill ZIP](https://github.com/maidenofnature/vue-quality/releases/download/v1.2.0/vue-quality-skill-1.2.0.zip) from [Releases](https://github.com/maidenofnature/vue-quality/releases/latest). Extract the complete `vue-quality` folder, keeping its references, scripts and assets together.
+**Choose one scope.** A personal install covers all your projects. A project install can travel with a repository. If you have an older copy, check it before installing another one. Codex CLI 0.166.0 listed both copies as enabled when we combined the two scopes. Use `python3 scripts/install.py --personal --dry-run` from the source checkout to check your personal folders.
 
-| Scope | The entry file should be here |
-| --- | --- |
-| One project | `.agents/skills/vue-quality/SKILL.md` in the project root |
-| All your projects | `~/.agents/skills/vue-quality/SKILL.md` |
+**From GitHub** · Run this in the target Vue project to install the public version. The public repository still serves v1.2.0 while v1.3.0 is a local candidate.
 
-Start a fresh Codex session in a Vue project. Try this prompt with a file you have changed.
+```sh
+npx skills@1.7.4 add maidenofnature/vue-quality --skill vue-quality --agent codex --copy
+```
+
+**From a local checkout** · Choose one of the following scopes to install this candidate. Run the command from the root of the Vue Quality source checkout. The installer skips an existing copy and leaves project instructions unchanged. No npm dependencies are required for this method.
+
+**All your Codex projects**
+
+```sh
+python3 scripts/install.py --personal
+```
+
+**One Codex project**
+
+```sh
+python3 scripts/install.py /path/to/your-project --dry-run
+python3 scripts/install.py /path/to/your-project
+```
+
+The installer checks `.agents/skills/` and older `.codex/skills/` directories in the chosen scope. It also checks your configured Codex home for personal installs. **Skipped existing** means the installed version is unchanged. A project dry run warns about a personal copy. The project command will still copy the skill if you proceed after that warning.
+
+**Upgrading from v1.2.0** · Move the existing `vue-quality` folder to a backup location outside every skills directory. Run the installer once for your chosen scope. Check the version in the new `SKILL.md` and open a fresh session. To roll back, move the new directory aside and restore the old one at its original path.
+
+In a new Codex session, try a read-only review first.
 
 ```text
-$vue-quality Review my Vue diff.
-Rank findings by impact. Cite each file
-and line and propose a regression test.
+$vue-quality Review my current Vue diff.
+Rank regressions by impact. Give the file, line, trigger and one proposed test.
 ```
 
 <details>
-<summary>Install from Git with Python 3</summary>
+<summary>Install from a ZIP, with the Skills CLI or in Cursor</summary>
 
-Run these commands from your Vue project. The installer skips an existing skill and leaves your project instructions unchanged.
+For the last published version, see [GitHub Releases](https://github.com/maidenofnature/vue-quality/releases/latest). For this checkout, `python3 scripts/package.py` builds `dist/vue-quality-skill-1.3.0.zip`. Extract the complete `vue-quality` directory. Keep its references, scripts, license and assets together.
+
+| Scope | Expected entry file |
+| --- | --- |
+| Codex project | `.agents/skills/vue-quality/SKILL.md` |
+| Codex personal | `~/.agents/skills/vue-quality/SKILL.md` |
+| Cursor project | `.cursor/skills/vue-quality/SKILL.md` |
+
+When using a ZIP, create the destination first. From a new Vue project on macOS or Linux, for example, use the following commands. Stop if the destination already exists to avoid combining two versions.
 
 ```sh
-git clone --depth 1 --branch v1.2.0 \
-  https://github.com/maidenofnature/vue-quality.git \
-  ../vue-quality-skill
-python3 ../vue-quality-skill/scripts/install.py .
+mkdir -p .agents/skills
+test ! -e .agents/skills/vue-quality && unzip -n /path/to/vue-quality-skill-1.3.0.zip -d .agents/skills
+test -f .agents/skills/vue-quality/SKILL.md
 ```
 
-To preview the destination, add `--dry-run` to the second command. To update an existing copy, preserve any local changes before replacing the folder.
+Alternatively, from the destination project, point the [Skills CLI](https://github.com/vercel-labs/skills) at the local source checkout.
+
+```sh
+npx skills@1.7.4 add "/path/to/vue-quality" --skill vue-quality --agent codex --copy
+```
+
+The local CLI also writes a `skills-lock.json`. Check its local source path before sharing it. In this trial, CLI 1.7.4 used the shared `.agents/skills/` path even with the Cursor agent selected.
+
+For the dedicated Cursor folder use `python3 scripts/install.py /path/to/your-project --agent cursor` from the source checkout. The installer skips a detected shared copy. Cursor sign-in and live selection were outside these checks.
 
 </details>
 
 <details>
-<summary>Use automatically in Vue projects</summary>
+<summary>Request automatic use in Vue projects</summary>
 
-Add the following paragraph to your existing `AGENTS.md`. This is optional. The skill also works when invoked directly.
+Add this paragraph to an existing project or personal `AGENTS.md` if you want to make the selection explicit in project policy.
 
 ```md
-Use $vue-quality for Vue 3 and Nuxt 3 or 4,
-even when the prompt omits the framework.
-In mixed repositories, check the target
-package first. Follow its supported versions
-and conventions.
+Use $vue-quality for Vue 3 and Nuxt 3 or 4, even if a prompt omits the framework.
+In a mixed repository, check the target package first. Respect the project's
+supported versions, local conventions and requested scope.
 ```
+
+Implicit invocation is enabled. Editor discovery and the agent's decision to load a skill are separate behaviors. If the skill does not appear, verify the entry file above and restart the session.
 
 </details>
 
 ## Example review
 
-A user types **A**, then **B**. Request B finishes first. A moment later the list changes back to A, even though the search box still says B.
+A user types **A**, then **B**. A finishes first. The list still needs B, yet the loading indicator disappears.
 
-| Sequence | [Original watcher](examples/search/search.js#L8) | [Guarded watcher](examples/search/search.js#L26) |
+> **Medium · [search.js, line 20](examples/search/search.js#L20) · Source trace · [M13](skills/vue-quality/references/review/checks.md?plain=1#L79)**
+>
+> The first watcher's `finally` block clears the shared loading flag while the second search is still pending. Invalidate the previous callback when the query changes and guard every update. To reproduce it, start A and B with a loader that ignores cancellation, resolve A and check that B still owns the spinner.
+
+```diff
+- state.pending.value = false
++ if (!signal.aborted) state.pending.value = false
+```
+
+The [complete change](examples/search/search.js#L26) registers cleanup before awaiting and also guards results and errors.
+
+| Sequence | Original | Guarded |
 | --- | --- | --- |
 | Search A, receive A | A | A |
 | Search A then B, receive B then A | **A** | **B** |
 | A finishes while B is pending | Spinner disappears | Spinner stays visible |
 
-**[M13](skills/vue-quality/references/review/checks.md) · Let the right response win**
-
-The old watcher can still write rows, errors and loading state. Invalidate the previous request when the query changes and guard all three updates. Test with a loader that ignores cancellation so a late callback can still run.
-
-Run the [example](examples/search/) from this repository with Node 22 or 24. Its [nine tests](examples/search/search.test.js) use real Vue watchers and controlled promises.
+Run the [demo and ten tests](examples/search/) from **the repository checkout** with Node 22 or 24. The smaller installation ZIP contains only the skill. For a fresh demo checkout, clone the branch containing this README. The older v1.2.0 tag predates the demo.
 
 ```sh
 cd examples/search
@@ -80,54 +121,61 @@ npm run demo
 npm test
 ```
 
-For a source review, the skill reports findings and proposed checks without editing files or running your application. To implement and verify a change, ask explicitly.
+Review and audit inspect source only. If you also want a change, ask for a separate implementation and verification step.
 
 ```text
-$vue-quality Fix the stale search results.
-Keep the component API. Test both response
-orders and a late error with mocked requests.
-Run the tests and report any coverage gaps.
+$vue-quality Fix the stale search results. Keep the public API.
+Test both response orders and a late error using controlled requests.
+Run the focused checks and report what remains unverified.
 ```
 
 ## Workflows
 
-The [skill entry point](skills/vue-quality/SKILL.md) selects the relevant guide. All eleven ship in one installation.
+Use one prompt from the table after `$vue-quality`. All 11 guides share [one entry point](skills/vue-quality/SKILL.md).
 
-| Task | Use this workflow |
-| --- | --- |
-| Build a feature or debug a component | [Development](skills/vue-quality/references/everyday/guide.md) |
-| Identify a regression in a component or pull request | [Review](skills/vue-quality/references/review/guide.md) |
-| Follow a behavior across routes, stores and services | [Audit](skills/vue-quality/references/audit/guide.md) |
-| Check indirect callers before deleting code | [Cleanup](skills/vue-quality/references/cleanup/guide.md) |
-| Simplify names and control flow | [Readability](skills/vue-quality/references/readable/guide.md) |
-| Move responsibilities while preserving behavior | [Refactoring](skills/vue-quality/references/refactor/guide.md) |
-| Reproduce failures and verify fixes | [Testing](skills/vue-quality/references/test/guide.md) |
-| Check an API against Vue and compiler versions | [Modern Vue](skills/vue-quality/references/modern/guide.md) |
-| Improve safe rendering and isolate user data | [Defensive controls](skills/vue-quality/references/security/guide.md) |
-| Plan incremental upgrades and rollback | [Migration](skills/vue-quality/references/migrate/guide.md) |
-| Learn through examples and exercises | [Teaching](skills/vue-quality/references/teach/guide.md) |
+| Workflow | Example request | Expected result |
+| --- | --- | --- |
+| [Development](skills/vue-quality/references/everyday/guide.md) | Add Cancel to the address editor. Preserve the saved address. | A scoped change and observable behavior check |
+| [Review](skills/vue-quality/references/review/guide.md) | Check this diff for duplicate events. Leave files unchanged. | Evidence, impact and a proposed regression case |
+| [Audit](skills/vue-quality/references/audit/guide.md) | Should the clipboard helper own formatting? Trace both callers. | A design decision, alternative and coverage limits |
+| [Cleanup](skills/vue-quality/references/cleanup/guide.md) | Can I remove this auto-imported component? Report only. | Consumers, uncertain paths and removal criteria |
+| [Readability](skills/vue-quality/references/readable/guide.md) | Clarify this computed filter without changing its order. | A local before-and-after example |
+| [Refactoring](skills/vue-quality/references/refactor/guide.md) | Extract period selection rules. Keep each widget independent. | A small boundary change and parity checks |
+| [Testing](skills/vue-quality/references/test/guide.md) | Plan a test for a silent parent reset after one edit. | A fixture, action, assertion and evidence limits |
+| [Modern Vue](skills/vue-quality/references/modern/guide.md) | Can a library supporting Vue 3.3 adopt defineModel? | Version evidence, decision and fallback |
+| [Defensive controls](skills/vue-quality/references/security/guide.md) | Verify that two synthetic viewers see their own SSR state. | Allowed and excluded outcomes at the requested boundary |
+| [Migration](skills/vue-quality/references/migrate/guide.md) | Plan a reversible Vuex to Pinia move for the basket. | Parity table, rollback and unresolved dependencies |
+| [Teaching](skills/vue-quality/references/teach/guide.md) | Teach me why reversing rows can move my draft. | Prediction, explanation and a transfer exercise |
+
+## Local test results
+
+[Four real projects](docs/evaluation.md) · 11 workflows per project. The first 44 independent sessions selected 42 intended guides. After clarifying the difference between design assessment and refactoring, the grouped replay selected 44 of 44 and met 86 of 88 answer criteria. The [two missed criteria](docs/evaluation.md#what-the-graders-caught) concern a link destination and a teaching exercise.
+
+The same 126 runtime cases passed on Node 22 and 24. These include selected upstream components, two Nuxt builds and synthetic fixtures. See the [reproduction guide](examples/workflows/evaluation/) for evidence limits.
 
 ## Review criteria
 
-The [handbook](skills/vue-quality/references/handbook.md) pairs every check with a verification case and an expected result.
+The [handbook](skills/vue-quality/references/handbook.md) pairs every check with a verification case and expected result. The [19-page English workbook](skills/vue-quality/assets/Vue-3-Code-Review-Checklist.pdf) includes examples, decision exercises and a fillable review log.
 
-| Level | Count | Review decision |
+| Level | Count | Decision |
 | --- | ---: | --- |
-| [Mandatory](skills/vue-quality/references/handbook.md#mandatory-checks) | 30 | Flag a concrete failure when the rule applies. |
-| [Recommended](skills/vue-quality/references/handbook.md#recommended-practices) | 36 | Explain the benefit and trade-off. Includes KISS, DRY, YAGNI and all five SOLID principles. |
-| [Modern](skills/vue-quality/references/handbook.md#modern-patterns) | 12 | Confirm version support and a practical benefit before adopting a newer API. |
+| [Mandatory](skills/vue-quality/references/handbook.md#mandatory-checks) | 30 | Flag a concrete failure when applicable. |
+| [Recommended](skills/vue-quality/references/handbook.md#recommended-practices) | 36 | Explain the trade-off, including KISS, DRY, YAGNI and all five SOLID principles. |
+| [Modern](skills/vue-quality/references/handbook.md#modern-patterns) | 12 | Confirm compiler, runtime and consumer support and a practical benefit. |
 
-**Reviewing by hand?** Save a copy of the [19-page English workbook](skills/vue-quality/assets/Vue-3-Code-Review-Checklist.pdf) for each review. Record evidence, follow-up actions and checks that do not apply.
+## Compatibility and limits
 
-**Unsure which Vue features you can use?** The optional [profiler](skills/vue-quality/scripts/profile.mjs) compares declared, locked and installed versions from local metadata. Run it from this repository with Node.js. An unknown version needs a separate check.
+- [Local results](docs/evaluation.md) separate workflow decisions, application behavior, package checks and editor discovery. The badge above follows GitHub's main branch.
+- Source-only findings cannot establish browser behavior, backend enforcement or production performance. Confirm the affected behavior in an isolated test environment.
+- The [profiler](skills/vue-quality/scripts/profile.mjs) compares locked and installed versions. A match does not establish peer compatibility. The [inventory](skills/vue-quality/scripts/inventory.py) reports paths and empty folders. Determine actual consumers before removing anything.
+- Codex project discovery and Cursor file installation have local checks. Cursor's signed-in picker and automatic selection on every assistant request remain unverified.
 
 ```sh
-cd skills/vue-quality
-node scripts/profile.mjs /path/to/vue-app
+node skills/vue-quality/scripts/profile.mjs /path/to/vue-app
+# From the project root, choose existing first-party directories.
+python3 .agents/skills/vue-quality/scripts/inventory.py app public
 ```
 
-## Project
+[Contributing and verification](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [MIT license](LICENSE)
 
-[Contributing and verification](CONTRIBUTING.md) · [Release history](CHANGELOG.md) · [MIT license](LICENSE)
-
-The workflow format was inspired by [Laravel Quality](https://github.com/ardavanshamroshan/laravel-quality). The guidance, examples and tests here focus on Vue.
+The workflow format was inspired by [Laravel Quality](https://github.com/ardavanshamroshan/laravel-quality). The guidance and examples here focus on Vue.

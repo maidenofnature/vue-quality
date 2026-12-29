@@ -24,12 +24,20 @@ python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r scripts/requirements.txt
 python scripts/check.py
+python scripts/test_inventory.py
+python scripts/verify_results.py
 npm ci --prefix examples/search --ignore-scripts
 npm test --prefix examples/search
 npm run demo --prefix examples/search
 ```
 
+Run the [behavior lab](examples/workflows/README.md) for the other Node, browser and Nuxt checks. The [four-project trial](examples/workflows/evaluation/README.md) uses opt-in disposable upstream clones. To check editor discovery on macOS or Linux with Codex CLI installed, run `python scripts/discovery.py`. It uses a temporary home and two temporary projects.
+
 The Python checks inspect the skill metadata, referenced documents, workbook fields and packaged files. They exercise dry-run, first install and repeat install in a temporary project. A synthetic version mismatch checks the profiler. The Vue tests cover request ordering, late errors, clearing the query and disposal.
+
+The handbook supplies the workbook rules. The examples and layout come from `scripts/topics.json` and `docs/decisions.md`. After changing those inputs, run `python scripts/workbook.py`, inspect the form and rerun the checks. Source-only review and audit have separate wording for M29 and M30.
+
+The results verifier pairs evidence with the exact tested skill files in `examples/workflows/evaluation/skill-files.json`. When changing a skill, record the changed cases and the new artifact digests alongside a new evaluation. Keep earlier results available with their scope and limitations. Avoid updating a hash alone to claim an old result for a new build.
 
 To build a local ZIP and its checksum, run `python scripts/package.py`. Only the contents of `skills/vue-quality/` belong in the installable ZIP.
 

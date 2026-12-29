@@ -39,3 +39,15 @@ export async function replay(search, overlap) {
     view.stop()
   }
 }
+
+export async function spinner(search) {
+  const view = scenario(search)
+  try {
+    await view.type('B')
+    view.requests[0].resolve(['A'])
+    await nextTick()
+    return view.snapshot()[2] ? 'visible' : 'hidden'
+  } finally {
+    view.stop()
+  }
+}

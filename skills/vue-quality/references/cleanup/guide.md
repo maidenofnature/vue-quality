@@ -1,5 +1,7 @@
 # Vue 3 · Cleanup
 
+For structural cleanup, inspect [physical paths and consumers](../inventory.md) before and after each authorized batch. Give retained, removable, misplaced and unverified counts separately.
+
 Leave structural extraction to a separate change. Classify comments, packages and runtime flags separately using the worked guide. Removing a local import does not authorize uninstalling a dependency.
 
 Treat duplicated policies as follow-up observations only. Apply the [indirect-use and removal checks](fieldwork.md) before deleting a symbol or package.
