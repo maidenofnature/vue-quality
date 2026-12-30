@@ -19,3 +19,9 @@ If discovery changes, restore the previous layout, aliases, manifest and lock as
 Inventory plugin order, module options and layers supplying custom aliases or pages. For each old and new build record the resolved route name, entry URL, layout, named middleware and hydration requests. A valid reader can open a protected screen by URL and client navigation. A denied fixture must land at the documented fallback without a protected fetch. A public sibling remains reachable. On a server redirect observe the status and destination before following it.
 
 Compile a small consumer of an auto-import supplied by a module. Remove that registration only in a disposable negative fixture and expect a missing symbol, then restore and rebuild. If module support or middleware order changes, return traffic in the rehearsal to the old artifact, load the same bookmark, check the old registration and compare the prior payload. Record SSR and browser results separately. An app using no custom middleware cannot prove that a guarded deployment migrated correctly.
+
+## Preserve middleware timing and rendering policy
+
+List pages affected by route rules, including cached pages and static payloads. Compare a cold URL, warm revisit, client transition and reload with synthetic data. Preserve which sections are public, viewer-specific and client-only. For any change in rendering mode, define how earlier documents and payloads expire on rollback. A successful local render does not establish a deployed cache policy.
+
+Use `to` and `from` in middleware. A helper using `useRoute()` there can describe a different page. In the page use Nuxt's route composable and check navigation while the new data is delayed. Compare redirect targets and browser history, including Back after a denied navigation.

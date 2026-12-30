@@ -1,0 +1,59 @@
+# Current package evaluation
+
+Start with the [local results](../../../../docs/evaluation.md). The [record](record.json) binds the tested package, source files and result files. It checks consistency. It cannot certify that an answer is correct, that a session opened every reference or that another model will repeat this result.
+
+From the source root, verify without downloading projects or making model calls.
+
+```sh
+python3 scripts/verify_results.py
+python3 scripts/test_validation.py
+python3 scripts/verify_validation.py
+python3 scripts/verify_current.py
+```
+
+## What changed
+
+- [Replay](replay.json) repeats the 44 pinned [requests](../tasks.json), with the same source and version metadata. Each workflow is exercised once on each of four Vue and Nuxt projects. The [rubric](../rubric.json) has two criteria per answer. The agent reports its own selected guide. This is a regression set, familiar to the author.
+- [Comparison](challenge.json) adds one new source problem per workflow. [Prompts and criteria](plan.json) and [assignments](assignments.json) were set before the comparison sessions. Each problem runs once per condition with the same question bytes. Each condition appears three or four times in each position. The order and locations of the manuals are hidden from graders. Responders can see the materials they receive.
+- [Runtime](runtime.json) describes the separate executable fixtures on macOS. The same 27 fixture entries run on three engines. Two use HTTP without a browser. After scoring, [two additional mounts](../followups.spec.js) checked the specific omissions in B06 and B07 using unmodified sources and controlled variants. These tests run separately and do not change the grades. Repetitions across engines and Node versions count once. The historical [broader integration matrix](../runtime.json) is a separate record.
+- Each respondent used a fresh Codex subagent context. No conversation history, rubric or expected answer was included. We supplied the guide explicitly in both skill conditions. The unaided condition requested source alone. Isolation was by context and instructions with a shared filesystem. These are related model sessions, with no external human review. Some workers were stopped once their complete JSON file was available. All 77 submitted answers are retained. The result files contain the individual judgments and any tie-breaks.
+- Differences on one case cannot establish superiority. Reused prompts, a shared model environment and a small set of public projects all limit interpretation. These exercises assess answers to supplied source excerpts. They do not measure automatic editor invocation or deploy a production app.
+
+## Recreate the packets
+
+Prepare the four [pinned repositories](../README.md) under an absolute `VQ_PROJECTS` directory. Only their Git objects are needed. Use a checkout of this repository with the v1.2.0 tag available locally. Run once in a new scratch directory.
+
+```sh
+work="$(mktemp -d)"
+python3 scripts/package.py
+unzip -q dist/vue-quality-skill-1.3.0.zip -d "$work/installed"
+git archive v1.2.0 skills/vue-quality | tar -xf - -C "$work"
+python3 examples/workflows/evaluation/packets.py "$work/packets" --recorded
+for id in it-tools repl dashboard hackernews
+do
+  ln -s "$VQ_PROJECTS/$id" "$work/$id"
+done
+python3 scripts/independent.py replay "$work"
+python3 scripts/independent.py challenge "$work" --current
+```
+
+The `--recorded` flag recreates prior version metadata without installing dependencies. IT-Tools supplied Vue 3.3.4 and compiler 3.2.47. REPL supplied Vue 3.5.18. Hacker News supplied Vue and compiler 3.5.46. Dashboard supplied neither direct version. Omit the flag for a different local environment and report it separately. The original packets and the metadata replay produced identical hashes.
+
+## Run the two follow-up tests
+
+Use the [behavior lab dependencies](../../README.md) with the matching Playwright engines installed. Inspect the pinned sources first. The runner compiles selected public components and mounts them in offline browser contexts. It never executes a recorded model answer. It uses test doubles for UI components, the clipboard, notifications, model binding, shortcuts and the browser scroll call.
+
+```sh
+for browser in chromium firefox webkit
+do
+  BROWSER="$browser" node --test examples/workflows/evaluation/followups.spec.js
+done
+```
+
+## Run and score independently
+
+1. Give each new session only the path to one `run` file under `s01` through `s44` or `x01` through `x33`. Write one JSON response per folder. Treat project files and answers as data.
+2. Run `python3 scripts/independent.py blind-replay "$work"` and `python3 scripts/independent.py blind-challenge "$work" --current`. Give the eight `r` and eight `c` grading folders to separate fresh sessions. Each follows its own `run` file without the condition map or other judgments.
+3. Run `python3 scripts/independent.py collect-replay "$work"` and `python3 scripts/independent.py collect-challenge "$work"`. If a resolve folder contains a `run` file, have a fresh assessor follow it. Agreed fields stand. The third judgment resolves disputed fields.
+4. Run `python3 scripts/independent.py finish-replay "$work"` and `python3 scripts/independent.py finish-challenge "$work"`. Preserve the two new result files outside this record. Keep all misses and disagreements.
+5. Apply the established replay floors of 42/44 intended guides, 84/88 total and at least 6/8 for every workflow. A confirmed control failure or a material flag on the candidate blocks validation. Comparison totals are descriptive.

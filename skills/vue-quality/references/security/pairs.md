@@ -12,3 +12,11 @@ For a changed text binding, check the text and what the surrounding control does
 | Approved maintenance | The agreed package and supported peers resolve in a clean install | The old consumer contract still renders and the documented rollback reinstates the prior lock |
 
 Trace each representation separately. For a Nuxt link verify the resolved URL after the router applies its base. Where a parent overrides navigation, inspect the actual destination through the parent. Until the responsible server or transport is in scope, label its behavior a required contract rather than a verified guarantee.
+
+## Match the representation to its delivery policy
+
+In a Nuxt review, identify whether a page is generated at build time, rendered per request or reused by a route rule. A public catalog may use a shared response only for public fields. A personalized price or viewer label needs a separate private read or a request-specific document with an appropriate delivery policy. Never derive a static artifact from a particular viewer. Trace the HTML, extracted payload, client query state and HTTP cache independently.
+
+For approved fixtures warm the public route, switch between two synthetic viewers at the same URL, then sign out. Require the common public title on each visit, only the current viewer's permitted projection and a cleared personalized area after sign-out. Repeat a permitted request after the switch. Distinguish application evidence from the behavior of any external cache.
+
+Use synthetic markers for configuration checks. Keep server-only settings outside `runtimeConfig.public` and avoid returning full configuration objects in loaders or errors. A public API base should be available on both sides while a server-only fixture value stays out of client output. Check production overrides using the project's documented deployment process. [Nuxt runtime configuration](https://nuxt.com/docs/4.x/guide/going-further/runtime-config)

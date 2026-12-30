@@ -93,6 +93,7 @@ def release_results(tasks):
 
 
 def verify():
+    print('Historical trials and runtime records. See verify_current.py for this package.')
     tasks, rubric = read('tasks.json'), read('rubric.json')
     results = read('results.json')
     projects = json.loads((DATA.parent / 'projects.json').read_text(encoding='utf-8'))
@@ -157,17 +158,18 @@ def verify():
     manifest = json.loads((DATA / 'skill-files.json').read_text(encoding='utf-8'))
     observed = {p.relative_to(SKILL).as_posix(): sha256(p.read_bytes()).hexdigest()
                 for p in SKILL.rglob('*') if p.is_file() and p.name != '.DS_Store'}
-    require(observed == manifest, 'Skill changed since evaluation. Recheck the affected cases.')
+    current = json.loads((ROOT / 'scripts/current-files.json').read_text(encoding='utf-8'))
+    require(observed == current, 'Skill changed since evaluation. Recheck the affected cases.')
     record = read('release.json')
     readable = 'references/readable/guide.md'
     require(set(record['independent_changed_files']) == {readable},
             'More than readability changed after the independent evaluation')
     require(set(record['trial_changed_files']) == {readable, 'SKILL.md'} and
             record['trial_changed_files'][readable] == record['independent_changed_files'][readable]
-            != observed[readable], 'Inconsistent revision log')
+            != manifest[readable], 'Inconsistent revision log')
     with tempfile.TemporaryDirectory() as tmp:
         digest = sha256(build(Path(tmp)).read_bytes()).hexdigest()
-    print('Local archive matches recorded ZIP' if digest == read('release.json')['archive_sha256']
+    print('Current local archive matches the recorded ZIP' if digest == read('current/record.json')['archive']
           else 'ZIP encoding differs. Verified all individual skill files instead.')
 
 

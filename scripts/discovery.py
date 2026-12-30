@@ -110,10 +110,14 @@ if __name__ == '__main__':
         install(other, '--check', expected=1)
         install('--personal', '--uninstall', '--backup', base / 'uninstalled')
         expect([])
+        install('--personal', '--restore', base / 'uninstalled')
+        expect([active])
+        install('--personal', '--uninstall', '--backup', base / 'retired')
+        expect([])
         install(other)
         install('--personal', '--for-project', other, expected=2)
         expect([other / '.agents/skills/vue-quality'])
-        print('Custom home, inactive legacy copy, scope checks, uninstall and conflicts verified')
+        print('Custom home, inactive legacy copy, scope checks, uninstall, restore and conflicts verified')
 
         # Existing project .codex entries remain visible in nested packages.
         nested = other / 'packages/web'

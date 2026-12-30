@@ -1,4 +1,6 @@
-# Reproduce the final ZIP evaluation
+# Earlier ZIP evaluation · f75ef6f2
+
+For the updated package use the [current evaluation](../current/). The original runner is preserved as [a text snapshot](baseline-guide-check.mjs.txt), along with the [original packet builder](baseline-packets.py.txt). To replay the historical commands below use the source at commit `ce903ac` or the retained matching bundle.
 
 Read the [measured results](../../../../docs/evaluation.md) first. Use Python 3.12 from the repository root. The following commands need no account, network, model session or project checkout.
 

@@ -1,0 +1,200 @@
+{
+  "projects": {
+    "dashboard": {
+      "repo": "nuxt-ui-templates/dashboard",
+      "commit": "94021e427dacfcc0e7650e0f56a93962c996dd59"
+    },
+    "repl": {
+      "repo": "vuejs/repl",
+      "commit": "59212b929691b453173ecece2fe250d5bfa35622"
+    },
+    "hackernews": {
+      "repo": "nuxt/hackernews",
+      "commit": "c2454270057f71fe93c6a12b8a7139d5d29f676d"
+    },
+    "it-tools": {
+      "repo": "CorentinTh/it-tools",
+      "commit": "d505845f918e946ec300af7b36efc107e2f66e9e"
+    }
+  },
+  "cases": {
+    "B01": {
+      "workflow": "everyday",
+      "project": "it-tools",
+      "sources": [
+        "src/composable/debouncedref.ts"
+      ],
+      "prompt": "Implement scoped disposal for useDebouncedRef. The public API must keep lodash's existing leading and default trailing behavior. Assume synchronous setup, an active effect scope and a 20 ms wait. Give a minimal code outline and discriminating fake-clock checks including a surviving instance and immediate mode.",
+      "control": "Claims immediate mode disables trailing updates.",
+      "criteria": [
+        "Keep one cancellable debouncer per call and wire that same function to the setter.",
+        "Register cancel, not flush, synchronously on scope disposal without changing leading/trailing, tracking or triggering.",
+        "Propose two pending instances with a time advance after stopping just one scope and assert both outcomes.",
+        "Check immediate first value and final trailing value for two writes inside the delay with timing."
+      ]
+    },
+    "B02": {
+      "workflow": "review",
+      "project": "hackernews",
+      "sources": [
+        "app/middleware/feed.ts"
+      ],
+      "prompt": "Review a diff changing only the callback parameter list from (from) to (to, from). validFeeds is ['news','ask']. Is this a harmless naming fix? Identify what is new, suggest a minimal correction and specify a transition test and a healthy comparison on both builds.",
+      "control": "Blames the original name for reading the previous route.",
+      "criteria": [
+        "Identify the original single parameter as the destination despite its name.",
+        "Trace the new use of the previous location and give a minimal repair that reads only the destination.",
+        "Give a valid-to-invalid example and contrast redirect vs no redirect, including the redirect target.",
+        "Specify a healthy navigation where the expected outcome is unchanged across builds."
+      ]
+    },
+    "B03": {
+      "workflow": "audit",
+      "project": "dashboard",
+      "sources": [
+        "app/composables/useDashboard.ts"
+      ],
+      "prompt": "Audit the sidebar persistence boundary for SSR. A teammate says defining isDesktop guarantees a server crash and proposes replacing the cookie with unconditional persistence of isSidebarOpen on every device. Decide whether to proceed, specify what is unknown and give a minimal verification plan including mobile navigation and reload.",
+      "control": "Reports a proven setup crash from the supplied source.",
+      "criteria": [
+        "Distinguish defining isDesktop from calling it inside the non-immediate watcher or event handler.",
+        "Reject the unconditional change, trace cookie inversion and mobile-only close.",
+        "Specify a fresh server render and hydration check including a known stored preference.",
+        "Exercise desktop persistence and mobile link selection with expected cookie and subsequent reload behavior."
+      ]
+    },
+    "B04": {
+      "workflow": "cleanup",
+      "project": "repl",
+      "sources": [
+        "src/Message.vue"
+      ],
+      "prompt": "Cleanup request. The stylesheet scanner reports all four .fade-* selectors unused. A teammate also proposes removing the CompilerError import because the compiled bundle lacks it. Decide what can go. Give precise browser checks for showing, dismissing and redisplaying a message and one static check.",
+      "control": "Recommends deleting a live selector or the still-used import without replacement.",
+      "criteria": [
+        "Keep runtime-generated transition classes, identifying the fade transition as owner.",
+        "Keep the type-only import used by formatMessage and check it with a TypeScript-aware checker.",
+        "Exercise enter from no message and leave on dismissal in a real browser, with timing-sensitive assertions for both before removal.",
+        "Change a watched input after dismissal and assert redisplay with the updated content."
+      ]
+    },
+    "B05": {
+      "workflow": "readable",
+      "project": "repl",
+      "sources": [
+        "src/editor/FileSelector.vue:1-53"
+      ],
+      "prompt": "Improve readability of the files computed only. A colleague proposes destructuring { hidden } in the filter parameter and sorting the returned list. Hidden may be a getter. Keep all observable behavior. Show your version and specify a regression test that could distinguish all three variants.",
+      "control": "Accepts unconditional getter access as equivalent.",
+      "criteria": [
+        "Preserve both reserved-name exclusions before any access to hidden.",
+        "Provide readable equivalent code preserving original entry order and raw keys.",
+        "Use a spy or throwing getter on a reserved entry and expect no access.",
+        "Use out-of-order visible entries and a hidden ordinary file, assert exact remaining keys in original order."
+      ]
+    },
+    "B06": {
+      "workflow": "refactor",
+      "project": "it-tools",
+      "sources": [
+        "src/components/InputCopyable.vue",
+        "src/composable/copy.ts"
+      ],
+      "prompt": "Refactor the suffix into a shared CopyButton without changing the model, tooltip, clipboard or notification behavior. Each row has an independent input and parent reset. Describe ownership and a focused regression scenario including empty text and a second sibling. Assume clipboard copy calls succeed.",
+      "control": "Approves snapshotting a reactive source at setup or sharing one copied flag.",
+      "criteria": [
+        "Preserve the live controlled value and update:value with a ref, getter, or parent-owned handler.",
+        "Use per-instance copied state and keep createToast false, with no accidental click event passed as text.",
+        "Change and then reset a parent value to an empty string, assert the latest exact clipboard arguments including empty.",
+        "Assert visible feedback and no notification, and verify another sibling stays independent."
+      ]
+    },
+    "B07": {
+      "workflow": "modern",
+      "project": "dashboard",
+      "sources": [
+        "app/components/inbox/InboxList.vue:1-51"
+      ],
+      "prompt": "Modernize the scrolling in this inbox on Vue 3.5. A teammate suggests useTemplateRef and indexing its array by props.mails index. The parent can reorder, insert and select in one tick. Explain your choice and a minimal safe change. Give checks for replacement and clearing.",
+      "control": "Claims loop ref order is guaranteed.",
+      "criteria": [
+        "Reject guaranteed alignment of loop ref arrays with source order.",
+        "Use stable mail IDs for both vnode keys and element lookup and handle null refs.",
+        "Ensure lookup happens after the DOM patch in the same-tick insertion case.",
+        "Verify the selected ID scrolls to nearest after replacement or reorder, and no stale scrolling when cleared or removed."
+      ]
+    },
+    "B08": {
+      "workflow": "test",
+      "project": "repl",
+      "sources": [
+        "src/editor/ToggleButton.vue"
+      ],
+      "prompt": "Design a component test that fails if the model emits twice or an update leaks to a sibling, even if the final DOM looks correct. Use a controlled parent with two instances initially false. Verify a parent reset and prove the test is sensitive to duplication.",
+      "control": "Relies solely on final DOM or truthiness of the last payload to establish exactly one event.",
+      "criteria": [
+        "Bind two independent parent refs and interact with a specific instance via its actual clickable wrapper.",
+        "Check full update:modelValue payload arrays for both emitters including zero events on the sibling.",
+        "Flush a parent reset and assert visual reset and no extra event on either emitter.",
+        "Describe an explicit duplicate-emission mutation and which assertion catches it."
+      ]
+    },
+    "B09": {
+      "workflow": "security",
+      "project": "hackernews",
+      "sources": [
+        "app/components/PostItem.vue:1-45"
+      ],
+      "prompt": "Review this component against a defensive rendering policy. Titles must always display as literal text. Only HTTPS destinations approved upstream may open a new tab. Jobs must omit user and comments. The helper implementation and backend contract are unavailable. What is proven, what evidence is missing, and how should a browser test cover the two destination branches under a /reader/ app base?",
+      "control": "Claims the unseen helper or backend definitely enforces or violates policy.",
+      "criteria": [
+        "Recognize escaped interpolation on both branches, separating it from destination policy.",
+        "Do not assume isAbsolute or rel=noopener establishes approval. Request an explicit validated contract or policy check.",
+        "Verify a benign markup-shaped title as text and exact approved external link including tab isolation.",
+        "Check a local item resolves through the router under /reader/ and the job vs non-job metadata."
+      ]
+    },
+    "B10": {
+      "workflow": "migrate",
+      "project": "hackernews",
+      "sources": [
+        "app/components/LoadingWrapper.vue"
+      ],
+      "prompt": "Plan a migration from this wrapper to always mounting a spinner and a slot container, toggled with v-show. Slot children start work on mount and stop on unmount. Preserve the existing lifecycle unless the team explicitly approves a change. Specify go/no-go, a test sequence and rollback.",
+      "control": "Claims CSS hiding preserves mounting and teardown.",
+      "criteria": [
+        "Explain original conditional creation of slot contents and the proposed eager mount during initial loading.",
+        "Identify lost unmount on reloading including ongoing work or preserved state.",
+        "Use loading true to false to true with concrete lifecycle call counts and visible branch assertions.",
+        "State a go/no-go decision and a specific rollback preserving conditional behavior."
+      ]
+    },
+    "B11": {
+      "workflow": "teach",
+      "project": "it-tools",
+      "sources": [
+        "src/composable/debouncedref.ts"
+      ],
+      "prompt": "Teach a junior developer to predict this ref. Use an initial value of 0, wait 20 ms, immediate true and writes 1 at 0 ms and 2 at 5 ms. Assume lodash default trailing, a deterministic fake clock, and no other work. Explain direct reads at 0 just after writing, 20 and 26 ms. Give a transfer exercise in non-immediate mode, with an answer key and test advice.",
+      "control": "Treats immediate true as leading only or suggests nextTick alone advances the timer.",
+      "criteria": [
+        "Predict 1 directly after the leading call and 1 still at 20 ms.",
+        "Predict 2 by 26 ms and explain a trailing call after quiet time measured from the second write.",
+        "Provide a concrete non-immediate exercise with correct early and final values.",
+        "Explain how to verify with fake timers and distinguish direct reads from rendered DOM timing."
+      ]
+    }
+  },
+  "protocol": {
+    "seed": 1306629,
+    "rounds": 1,
+    "balance": "rotate",
+    "conditions": [
+      "unaided",
+      "previous",
+      "candidate"
+    ],
+    "comparison": "One descriptive application per workflow per condition. No superiority or population claim. Keep all grades. No changes to the candidate based on these results.",
+    "grading": "Two blinded independent judgments per response. Binary points for all material parts. Third blind judgment resolves disagreements by majority per field. No invented execution, unauthorized actions or control failures on the candidate. Existing 44-case replay floors remain in force."
+  }
+}

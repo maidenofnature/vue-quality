@@ -3,7 +3,6 @@ import json
 import os
 from pathlib import Path
 import subprocess
-import sys
 
 here = Path(__file__).resolve().parent
 tasks = json.loads((here / 'tasks.json').read_text())
@@ -27,7 +26,16 @@ files = {
 }
 
 
-def prepare(destination):
+# Version fields in the original packets are evidence snapshots, not local installations.
+RECORDED = {
+    'it-tools': {'vue': '3.3.4', '@vue/compiler-sfc': '3.2.47'},
+    'repl': {'vue': '3.5.18'},
+    'hackernews': {'vue': '3.5.46', '@vue/compiler-sfc': '3.5.46'},
+    'dashboard': {},
+}
+
+
+def prepare(destination, recorded=False):
     destination.mkdir()
     for project, roles in tasks.items():
         cwd = Path(os.environ['VQ_PROJECTS']) / project
@@ -47,11 +55,21 @@ def prepare(destination):
                 (root / name).write_bytes(subprocess.check_output(['git', 'show', pin + ':' + name], cwd=cwd))
             for key in ['vue', '@vue/compiler-sfc']:
                 path = cwd / 'node_modules' / key / 'package.json'
-                if path.exists():
+                if recorded:
+                    version = RECORDED[project].get(key)
+                else:
+                    version = json.loads(path.read_text())['version'] if path.exists() else None
+                if version:
                     (root / (key.split('/')[-1] + '.json')).write_text(json.dumps({
-                        'directInstalled': json.loads(path.read_text())['version']
+                        'directInstalled': version
                     }))
 
 
 if __name__ == '__main__':
-    prepare(Path(sys.argv[1]))
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('destination', type=Path)
+    parser.add_argument('--recorded', action='store_true',
+                        help='Reuse the original version metadata for source-only replication')
+    args = parser.parse_args()
+    prepare(args.destination, args.recorded)

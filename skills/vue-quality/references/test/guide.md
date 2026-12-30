@@ -1,5 +1,7 @@
 # Vue 3 · Testing
 
+For sibling controls, trace each child’s emitted argument lists separately after every action and parent reset. A parent call, storage write or class cannot prove another child emitted exactly once. See [sibling controls and Nuxt fixtures](fieldwork.md#give-each-sibling-its-own-event-trace).
+
 For a realistic component test or a failure control, use [Mounted regression and recovery](mounted.md).
 
 After moves, pair [local folder checks](../inventory.md) with a durable test for a retired registration or stale import. Demonstrate that the test rejects a known leftover and accepts an intentional bridge.

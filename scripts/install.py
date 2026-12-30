@@ -11,7 +11,8 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'skills/vue-quality'
-MANIFEST = ROOT / 'examples/workflows/evaluation/skill-files.json'
+MANIFEST = ROOT / 'scripts/current-files.json'
+BASELINE = ROOT / 'examples/workflows/evaluation/skill-files.json'
 OLD = ROOT / 'scripts/v1.2.0-files.json'
 NAMES = ('.agents', '.codex', '.cursor')
 
@@ -37,7 +38,7 @@ def inspect(root):
     version = match[1] if match else 'unknown'
     if not re.search(r'^name: vue-quality$', entry, re.M):
         return 'damaged', version
-    for status, path in [('current', MANIFEST), ('previous', OLD)]:
+    for status, path in [('current', MANIFEST), ('previous', OLD), ('previous', BASELINE)]:
         expected = json.loads(path.read_text(encoding='utf-8'))
         if observed == expected:
             return status, version
@@ -160,6 +161,8 @@ def run(args):
             print('Missing in requested scope:', target)
             return 1
         return 0 if states[selected[0]] == 'current' else 1
+    if args.restore and found:
+        raise ValueError('Restore needs an empty scope with no visible copy. Use --rollback to replace.')
     if found and not args.backup:
         print('Skipped existing:', found[0])
         if not local and args.personal:
@@ -193,11 +196,22 @@ def run(args):
             return 0
     else:
         backup = None
-    source = external(args.rollback, target) if args.rollback else SOURCE
+    # The shared destination also affects Cursor, even when Codex is the requested host.
+    if not local and args.agent == 'codex' and target.parent.parent.name == '.agents':
+        dedicated = [Path.home().resolve() / '.cursor/skills' / SOURCE.name]
+        for location in requested + inherited:
+            if location.parent.parent.name == '.agents':
+                dedicated.append(location.parents[2] / '.cursor/skills' / SOURCE.name)
+        conflicts = existing(dedicated)
+        if conflicts:
+            raise ValueError(f'Shared copy would duplicate a Cursor installation at {conflicts[0]}. '
+                             'Choose one location before installing.')
+    saved = args.rollback or args.restore
+    source = external(saved, target) if saved else SOURCE
     if backup is not None and (source == backup or source in backup.parents):
         raise ValueError('Keep the outgoing backup outside the installation source.')
     state, version = inspect(source)
-    if state not in (('previous', 'current') if args.rollback else ('current',)):
+    if state not in (('previous', 'current') if saved else ('current',)):
         raise ValueError('Unverified source. Restore custom backups manually after review.')
     if args.dry_run:
         print('Would copy:', version, 'to', target)
@@ -225,11 +239,14 @@ def main():
     modes.add_argument('--doctor', action='store_true', help='Diagnose one visible installation')
     modes.add_argument('--uninstall', action='store_true', help='Move the selected copy to --backup')
     modes.add_argument('--upgrade', action='store_true', help='Replace installed folder, preserving a backup')
+    modes.add_argument('--restore', type=Path, help='Copy a verified backup into an empty scope')
     modes.add_argument('--rollback', type=Path, help='Restore a verified original backup')
     parser.add_argument('--version', action='version', version=inspect(SOURCE)[1])
     args = parser.parse_args()
     if args.personal == (args.project is not None):
         parser.error('Choose an existing project directory or --personal, exclusively.')
+    if args.restore and args.backup:
+        parser.error('Use --restore alone for an empty scope, or --rollback with --backup to replace.')
     if args.for_project and not args.personal:
         parser.error('Use --for-project with --personal only.')
     if (args.check or args.doctor) and (args.backup or args.dry_run):

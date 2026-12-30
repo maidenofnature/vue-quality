@@ -78,3 +78,15 @@ Trace display → selector → cached record → writer → governing rule. Comp
 | Mutation timed out after possible acceptance | Resolve the operation status first. Replay only under the same identity and an explicit retained replay contract. | Separate a repeated intent from a new edit. One effect for the former. Pending remains visible while status is unknown. |
 
 For a changed watcher check selection and submit within one turn. Propose evidence for both payload owner and shown error. An aborted transport alone cannot establish that a server did no work.
+
+## Trace a wrapper through its compiled bindings
+
+A patch moves `v-bind="attrs"` from before `type="button"` to after it. Trace whether the caller actually supplies `type="submit"` and whether automatic fallthrough also writes to the button. With inheritance disabled and only that spread, the final ordinary binding now wins. Propose a parent form with a submit counter, one secondary click and a separate real submit. If no caller supplies a conflicting attribute, do not claim a changed value. Class, style and event listeners have merge behavior of their own. [Binding order](https://v3-migration.vuejs.org/breaking-changes/v-bind)
+
+`useAttrs()` reflects the latest forwarded attributes but is not a reactive watch source. If an effect needs to follow a changing value, look for a declared prop or an update hook and compare two parent updates without remounting. For a wrapper with multiple roots trace the selected destination, disabled state, keyboard activation and listener count. [Fallthrough](https://vuejs.org/guide/components/attrs.html)
+
+For dynamic slots trace the runtime name and slot-prop shape. Compare the supplied, missing and conditionally empty branches, including the fallback's accessible name. For a transition compare rapid open, close and reopen. A late leave callback must not remove focus or content from the reopened panel. Propose a real browser check if the claim depends on CSS timing.
+
+## Classify a router result before announcing success
+
+A fulfilled push can return a navigation failure. Distinguish a guard returning false (aborted), an intervening navigation (cancelled), and a repeated target (duplicated) with `isNavigationFailure`. A redirect can succeed at another destination. Inspect the final route and `redirectedFrom`. A thrown guard error takes the rejection path. For a saved editor specify separately whether the save committed, whether the page actually changed, and whether a second click should retry the save or just navigation. [Router outcomes](https://router.vuejs.org/guide/advanced/navigation-failures.html)

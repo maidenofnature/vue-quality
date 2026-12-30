@@ -11,3 +11,13 @@ The profiler exposes installedName, lockedName and alias. An npm alias such as v
 | Multiple locks or missing installation | Report unknown | Ask for the authoritative build and installed versions, or run the approved clean build |
 
 For a published package, try a clean consumer without workspace aliases or local hoisting. Compare both ESM and server entry points where supported. Record the last confirmed working version, first unsupported API, fallback and migration cost. Use [Vue releases](https://github.com/vuejs/core/releases), [TypeScript integration](https://vuejs.org/guide/typescript/overview.html) and the [Nuxt upgrade guide](https://nuxt.com/docs/4.x/getting-started/upgrade) for the actual target versions. A new release does not itself deprecate the old approach.
+
+## Check a behavior the compiler can silently change
+
+For a wrapper on 3.3+, `defineOptions({ inheritAttrs: false })` plus an explicit `v-bind="$attrs"` can move a label from a wrapper to its input. On a 3.2 source baseline keep the option in a normal script block. Compile and mount both consumers. Change the label twice, then check only the input has it and each activation reaches the parent once. Macro arguments are hoisted and cannot depend on arbitrary setup locals. [SFC options](https://vuejs.org/api/sfc-script-setup.html#defineoptions)
+
+Vue 3.4+ can avoid notifying consumers when a computed value stays equal. A fresh object defeats that shortcut. For a derived object reused on a hot path, compute all fields first, then return the previous object only when every observable field is unchanged. Check a change inside one category and another crossing categories. Count downstream runs alongside the rendered value. Keep simple primitives when possible. [Computed stability](https://vuejs.org/guide/best-practices/performance.html#computed-stability)
+
+For a getter reading an array, distinguish replacement, push and a nested edit. On Vue 3.5+ `deep: 1` observes the first two. Earlier versions can watch a shallow copy for structural changes or use a broader deep watcher when nested changes matter. If nested edits must trigger work, track the specific fields. Avoid passing a reactive array directly when the owner can replace it.
+
+Check refs inside a loop after reordering and disposal. Use a function ref keyed by record when order matters. For multiple hydrated Vue apps, assign distinct `app.config.idPrefix` values per app on 3.5+ and keep each prefix identical on server and client. [Application configuration](https://vuejs.org/api/application.html#app-config-idprefix)

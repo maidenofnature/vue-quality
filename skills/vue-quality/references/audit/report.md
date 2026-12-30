@@ -24,3 +24,11 @@ Trace backwards from the store to subscribers and plugins. Include a dependency 
 ## Proposed performance experiment
 
 Hold build, viewport, account, fixture and cache state constant. Compare 1, 20 and 200 rows with both distinct and repeated IDs. For each size record request count, bytes, updated rows, interaction-to-render duration and exact output order. Separate cold and warm runs. With a target budget agreed beforehand, compare medians and tail observations over repeated samples and retain the original trace. Fewer renders without a user-visible gain are insufficient reason for a complex cache. A proposed experiment supplies no measured speedup.
+
+## Separate transfer cost from rendering work
+
+For an initial-load complaint, compare the entry manifest, route chunk edges and eagerly imported plugins. A lazy route can still import the same editor eagerly from a global registration. Propose a production trace with a cold list visit, first editor visit and return. Record compressed transfer bytes by unique URL, parse and execution time, largest contentful paint and the first usable control. A smaller entry chunk with the same initial requests is weak evidence. Verify that a direct editor URL still works.
+
+For a slow selection record the input event, state commit and next painted result. A synthetic trace is a local latency sample, not field INP. Use Vue DevTools or a separate development build with `app.config.performance` to explain component updates. Confirm gains on equivalent production builds. If 200 rows each receive activeId, compare passing a per-row selected boolean. Expect only the old and new selected rows to change when other inputs stay stable. Check row identity, keyboard position and selection after reorder. [Vue performance](https://vuejs.org/guide/best-practices/performance.html)
+
+For Nuxt map each sampled URL to its effective route rules, including overrides in layers. List client-only, server-rendered, prerendered and cached variants separately. Compare the document, payload, hydrated UI and delivery-cache owner on cold and warm visits. An app-local cache key alone cannot determine who receives a cached document. A local fixture cannot establish a provider's deployed cache settings. [Hybrid rendering](https://nuxt.com/docs/4.x/guide/concepts/rendering#hybrid-rendering)

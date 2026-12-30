@@ -29,13 +29,14 @@ function run(command, args, expected) {
 }
 try {
   example('everyday/contracts', 'vue', ['AmountField.vue', 'Parent.vue'])
-  example('everyday/patterns', 'ts', ['lookup.ts', 'directive.ts'])
+  example('everyday/patterns', 'ts', ['lookup.ts', 'directive.ts', 'currency.ts'])
   example('everyday/patterns', 'vue', ['Boundary.vue'])
   example('readable/sfc', 'vue', ['Before.vue', 'After.vue'])
   example('refactor/extract', 'ts', ['quote.ts', 'useQuote.ts', 'legacy.ts'])
   example('migrate/bridge', 'vue', ['OldField.vue', 'NewField.vue', 'Adapter.vue'])
   example('test/mounted', 'ts', ['field.spec.ts'])
   copyFileSync(join(root, 'guide-cases.ts'), join(work, 'contracts.spec.ts'))
+  copyFileSync(join(root, 'advanced-cases.ts'), join(work, 'advanced.spec.ts'))
   writeFileSync(join(work, 'tsconfig.json'), JSON.stringify({
     compilerOptions: { strict: true, noEmit: true, module: 'ESNext', moduleResolution: 'Bundler',
       target: 'ES2022', skipLibCheck: true },

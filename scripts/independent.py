@@ -45,7 +45,7 @@ def source_packet(folder):
 
 def replay(work):
     installed = work / 'installed/vue-quality'
-    if manifest(installed) != read(DATA / 'skill-files.json'):
+    if manifest(installed) not in (read(ROOT / 'scripts/current-files.json'), read(DATA / 'skill-files.json')):
         raise ValueError('Extract the exact released skill under installed/')
     tasks = read(DATA / 'tasks.json')
     cases = sorted(f'{i:02}-{p}' for p, rows in tasks.items() for i in range(1, len(rows) + 1))
@@ -73,7 +73,10 @@ def challenge_order(plan):
     assignments = {}
     conditions = plan['protocol']['conditions']
     cycles = {key: rng.sample(conditions, 3) for key in plan['cases']}
-    for round_no in range(3):
+    if plan['protocol'].get('balance') == 'rotate':
+        order = rng.sample(sorted(cycles), len(cycles))
+        cycles = {key: conditions[i % 3:] + conditions[:i % 3] for i, key in enumerate(order)}
+    for round_no in range(plan['protocol']['rounds']):
         for slot in range(3):
             for case in rng.sample(sorted(cycles), len(cycles)):
                 key = f'x{len(assignments) + 1:02}'
@@ -98,13 +101,15 @@ def challenge_packet(work, plan, case):
     return '\n'.join(sections)
 
 
-def challenge(work):
+def challenge(work, current=False):
     versions = {'candidate': work / 'installed/vue-quality', 'previous': work / 'skills/vue-quality'}
     for key, path in versions.items():
         pin = DATA / 'skill-files.json' if key == 'candidate' else ROOT / 'scripts/v1.2.0-files.json'
+        if current and key == 'candidate':
+            pin = ROOT / 'scripts/current-files.json'
         if manifest(path) != read(pin):
             raise ValueError(f'Unexpected {key} skill')
-    plan = read(LAB / 'plan.json')
+    plan = read((DATA / 'current' if current else LAB) / 'plan.json')
     ledger = challenge_order(plan)
     for key, row in ledger.items():
         folder = work / key
@@ -132,6 +137,8 @@ def assign_labels(phase, sessions):
     for key in sorted(sessions):
         case = sessions[key]['case']
         group = case if phase == 'challenge' else case.split('-', 1)[1]
+        if phase == 'challenge' and case.startswith('B') and case[1:].isdigit():
+            group = str((int(case[1:]) - 1) // 3)
         groups.setdefault(group, {}).setdefault(case, []).append(key)
     mapping = {}
     for idx, (_, cases) in enumerate(sorted(groups.items()), 1):
@@ -153,10 +160,10 @@ def response(work, key, phase):
     return answer
 
 
-def blind(work, phase):
+def blind(work, phase, current=False):
     """Keep guide selection, condition, session IDs and assignment keys outside grading folders."""
     rubric = read(DATA / 'rubric.json')
-    spec = read(LAB / 'plan.json')['cases']
+    spec = read((DATA / 'current' if current else LAB) / 'plan.json')['cases']
     sessions = read(work / f'{phase}.json')
     mapping = assign_labels(phase, sessions)
     for job, labels in mapping.items():
@@ -298,16 +305,19 @@ if __name__ == '__main__':
                                               'collect-replay', 'collect-challenge',
                                               'finish-replay', 'finish-challenge'])
     parser.add_argument('work', type=Path)
+    parser.add_argument('--current', action='store_true', help='Use the eleven-workflow comparison')
     args = parser.parse_args()
+    if args.current and args.action not in ('challenge', 'blind-challenge'):
+        parser.error('--current applies only to challenge and blind-challenge')
     if args.action in ('vectors', 'collect-vectors'):
         vectors(args.work.resolve(), args.action == 'collect-vectors')
     elif args.action == 'replay':
         replay(args.work.resolve())
     elif args.action == 'challenge':
-        challenge(args.work.resolve())
+        challenge(args.work.resolve(), args.current)
     elif args.action.startswith('finish-'):
         finish(args.work.resolve(), args.action.removeprefix('finish-'))
     elif args.action.startswith('collect-'):
         collect(args.work.resolve(), args.action.removeprefix('collect-'))
     else:
-        blind(args.work.resolve(), args.action.removeprefix('blind-'))
+        blind(args.work.resolve(), args.action.removeprefix('blind-'), args.current)

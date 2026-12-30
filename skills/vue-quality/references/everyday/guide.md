@@ -1,6 +1,6 @@
 # Vue 3 best practices
 
-Use [typed components and DOM lifetimes](patterns.md) for a composable, directive, template type or async boundary.
+Use [typed components, injection, DOM lifetimes and Nuxt routing](patterns.md) for a composable, directive, template type or async boundary.
 
 For named models, slots and existing Options API parents, use [the typed field contract](contracts.md).
 

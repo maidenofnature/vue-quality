@@ -10,6 +10,24 @@ permissions:
   contents: read
 
 jobs:
+  installation:
+    name: Installation (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ['3.10', '3.14']
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python scripts/test_install.py
+      - run: python scripts/test_manual.py
+
   verify:
     name: Skill and Vue tests (Node ${{ matrix.node }})
     runs-on: ubuntu-latest
@@ -38,6 +56,9 @@ jobs:
       - run: python scripts/verify_results.py
       - run: python scripts/test_validation.py
       - run: python scripts/verify_validation.py
+      - run: python scripts/verify_current.py
+      - run: python scripts/test_manual.py
+      - run: python scripts/handbook.py
       - name: Verify the regenerated workbook without replacing the evaluated asset
         run: |
           temp="$(mktemp -d)"
@@ -51,6 +72,7 @@ jobs:
       - name: Install browsers for local fixtures
         working-directory: examples/workflows
         run: ./node_modules/.bin/playwright install --with-deps chromium firefox webkit
+      - run: node examples/workflows/handbook-check.mjs
       - name: Build Nuxt applications
         env:
           NUXT_TELEMETRY_DISABLED: '1'

@@ -1,7 +1,7 @@
 # Assess the explanation
 
 1. Position preserves the first instance. The draft stays at position zero even as its record changes, then matches its record again. A stable key preserves identity through reordering. Filtering can unmount that instance. Ask who should own a draft that must outlive a page.
-2. A clears B's spinner early. Guard each write including errors and pending. A correct answer about results alone is partial. Ask the learner to draw the opposite completion order with B failing and confirm the current error survives.
+2. If A settles while B is pending, A's unconditional finally hides B's spinner. If A rejects after B settles, there is no early hide. B's result or error must survive, so check the rejection handler separately. The prompt does not establish whether that handler is guarded. Reverse the order with B failing and expect B's error to remain.
 3. Default 3.3 destructuring captures the first value. The 3.5 compiler can rewrite direct same-block reads. Passing an evaluated string loses the connection in both. Try a getter reading the props object and predict another parent reset.
 
 A correct prediction based on “Vue rerenders everything” still needs a mechanism. Give one hint, record the revised reason and choose a different example for unaided transfer. Keep individual notes private.
@@ -21,3 +21,12 @@ A correct prediction based on “Vue rerenders everything” still needs a mecha
 ## Give feedback
 
 Record prediction, cause and transfer separately as demonstrated, partial or not observed. A correct guess earns the observation only. Give a hint about the missing owner or ordering step, let the learner revise, then change the scenario. Credit transfer only after independent reasoning. In a one-shot lesson include a labeled answer key after the question. In a live quiz wait for the attempt.
+
+## Nuxt and advanced answer key
+
+13. Same-key callers share state. Different transforms can leave either reader with the wrong projection. Use one full result with a computed title or independent keys. Change locale and verify the heading and sidebar agree after both completions, including a late previous response.
+14. Inspect `to.params` for 8 and `from.params` for 7. A redirect starts another navigation. Assert the final destination and that no request for a denied page started. There is no reliable current page in middleware.
+15. Ref array order is not guaranteed. Store a per-instance map by ID using function refs, remove null entries and wait for the render tick. After reversal inspect the focused record ID. A removed row must not redirect focus to the row that took its place without an explicit fallback policy.
+16. Replacement and push trigger the watcher in separate ticks. A nested label edit does not. A total that depends on price needs tracked price reads, usually in a computed reduction. Change one price without replacing the item and expect the new total.
+
+For a beginner, ask for a concrete prediction first. For an experienced learner, change the scope or timing and require a counterexample. For a maintainer, ask for a failing assertion, a healthy control and the evidence boundary. Record the reasoning before and after the hint separately.

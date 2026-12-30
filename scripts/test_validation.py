@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 from independent import LAB, read, response, save
 from verify_validation import check_vectors, recorded_sources, resolved, summarize
+from verify_current import CURRENT, check_design, check_runtime
 
 
 def judgment(label, points):
@@ -105,6 +106,30 @@ class ValidationTest(unittest.TestCase):
             save(work / 'x01/answer.json', dict(answer='text', condition='candidate'))
             with self.assertRaisesRegex(ValueError, 'Invalid response fields'):
                 response(work, 'x01', 'challenge')
+
+    def test_reject_duplicate_workflow(self):
+        plan = read(CURRENT / 'plan.json')
+        plan['cases']['B05']['workflow'] = plan['cases']['B06']['workflow']
+        with self.assertRaisesRegex(ValueError, 'Missing workflow'):
+            check_design(plan)
+
+    def test_reject_version_drift(self):
+        plan = read(CURRENT / 'plan.json')
+        plan['projects']['repl']['commit'] = '0' * 40
+        with self.assertRaisesRegex(ValueError, 'revision'):
+            check_design(plan)
+
+    def test_reject_partial_matrix(self):
+        data = read(CURRENT / 'runtime.json')
+        data['runs']['22.24.0']['firefox']['skipped'] = 1
+        with self.assertRaisesRegex(ValueError, 'Incomplete firefox'):
+            check_runtime(data)
+
+    def test_control_failure_rejects_high_score(self):
+        rows = read(LAB / 'replay.json')
+        for grade in rows['s01']['judgments']:
+            grade['false_positive'] = True
+        self.rejected('replay', rows, 'failed a control')
 
     def test_reject_stale_runtime(self):
         with patch('verify_validation.digest', return_value='0' * 64):

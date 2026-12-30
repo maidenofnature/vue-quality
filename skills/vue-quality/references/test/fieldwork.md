@@ -84,3 +84,22 @@ Include revision, runner, selection, runtime, isolation outcome and any changed 
 2. Open two pages in one isolated browser context with a shared origin. Keep a pending operation across an actual reload. Hold the service reply while another tab requests cutover. Assert the writer does not change until every known operation is reconciled. Retry rollback with fresh unresolved work. A separate context checks viewer isolation.
 3. Exercise the installed legacy and replacement stores through the same mounted parent. Compare returned promises, error shape, effect counts, computed display and reset behavior. Test restored callers against existing data. Label a synthetic server and shared storage explicitly. A local guard cannot prove distributed exclusion.
 4. For SSR compare independent concurrent requests, serialized payloads and initial DOM reuse. For a model verify input type, exactly one named update and a silent parent-driven reset on the same instance. Separate the render tick, request settlement and browser navigation.
+
+## Give each sibling its own event trace
+
+For two instances of a toggle, listen to each instance at its actual component boundary. Keep a separate array of argument lists per instance, even when only one update is forwarded to the outer parent. A class, storage write or final boolean cannot distinguish duplicate identical events.
+
+| Action | First control's accumulated calls | Second control's accumulated calls |
+| --- | --- | --- |
+| Mount false and true | [] | [] |
+| Activate first once | [[true]] | [] |
+| Activate second once | [[true]] | [[false]] |
+| Reset both from the parent and await Vue | [[true]] | [[false]] |
+
+Assert the displayed values and unchanged sibling after each interaction. Introduce a duplicate emission in the second control in a disposable copy. The event check must fail even if the visible result is identical. Restore and repeat. If the harness can observe only the outer parent, say which child's event count remains unknown.
+
+## Choose a Nuxt test environment
+
+Keep pure transformations in a fast unit suite. For a component that needs an auto-import, an injected plugin or async setup, use the project's Nuxt runtime test project and `mountSuspended` from `@nuxt/test-utils/runtime` when available. Start with a concrete route and a controlled service. Resolve once with data, reject on a fresh instance, retry and confirm the current item and absence of an old error. Reset mock state and unmount between cases. A mock returning immediate data cannot check the pending branch. To observe pending UI, mount the surrounding boundary before resolving the dependency.
+
+For a real SSR claim, use a separate end-to-end file with the built app. Compare the raw first response, payload, hydrated DOM and requests on a second navigation. Keep runtime and end-to-end helpers in separate environments. [Nuxt testing](https://nuxt.com/docs/4.x/getting-started/testing)

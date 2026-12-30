@@ -1,0 +1,252 @@
+{
+  "platform": "macOS arm64",
+  "runs": {
+    "22.24.0": {
+      "search": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "workflows": {
+        "tests": 44,
+        "pass": 44,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "chromium": {
+        "tests": 27,
+        "pass": 27,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "firefox": {
+        "tests": 27,
+        "pass": 27,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "webkit": {
+        "tests": 27,
+        "pass": 27,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "extra-chromium": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "extra-firefox": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "extra-webkit": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "guides": {
+        "vitest": 14,
+        "typecheck": "pass",
+        "negative_controls_detected": 2,
+        "restored": 1
+      }
+    },
+    "24.24.0": {
+      "search": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "workflows": {
+        "tests": 44,
+        "pass": 44,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "chromium": {
+        "tests": 27,
+        "pass": 27,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "firefox": {
+        "tests": 27,
+        "pass": 27,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "webkit": {
+        "tests": 27,
+        "pass": 27,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "extra-chromium": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "extra-firefox": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "extra-webkit": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "guides": {
+        "vitest": 14,
+        "typecheck": "pass",
+        "negative_controls_detected": 2,
+        "restored": 1
+      }
+    }
+  },
+  "cases": {
+    "search": [
+      "one search hides the defect",
+      "the older response wins only in the naive implementation",
+      "older first, stale resolve leaves the active request alone",
+      "older first, stale reject leaves the active request alone",
+      "older last, stale resolve leaves the active request alone",
+      "older last, stale reject leaves the active request alone",
+      "clearing a query invalidates its outstanding work",
+      "a current failure is visible and a subsequent query recovers",
+      "disposing the owner aborts the request and stops the watcher",
+      "B owns pending even if A finishes first"
+    ],
+    "workflows": [
+      "V07 direct props destructure changes semantics between default compiler versions",
+      "M07 access through the props object works under all three defaults",
+      "M04 the named-model migration example compiles on 3.3, 3.4 and 3.5",
+      "M04 omission, clear and zero have different wire meanings",
+      "R01 same-record refresh preserves a dirty draft until Cancel",
+      "R12 a checkout policy change preserves invoice policy and a common revision guard",
+      "workspace resolution | package-lock.json",
+      "workspace resolution | pnpm-lock.yaml",
+      "workspace resolution | yarn.lock",
+      "workspace resolution | yarn.lock modern",
+      "conflicting locks, absent installs and ambiguous Yarn entries are unknown",
+      "a lock match is independent of the declared range and compiler resolution",
+      "identity | an npm alias is unresolved even when both versions agree",
+      "identity | hoisted package with unexpected manifest cannot be a match",
+      "legacy to pinia | before commit",
+      "legacy to pinia | after commit",
+      "legacy to pinia | before acceptance",
+      "legacy to pinia | after acceptance",
+      "legacy to pinia | after response",
+      "pinia to legacy | before commit",
+      "pinia to legacy | after commit",
+      "pinia to legacy | before acceptance",
+      "pinia to legacy | after acceptance",
+      "pinia to legacy | after response",
+      "negative control | a different actor defeats command identity even with the same ID",
+      "unresolved write | hold until recovery scope and retention are confirmed",
+      "M17 one observer sees new IDs and ignores unrelated query updates",
+      "M18 an aborted navigation keeps the previous route",
+      "M18 redirect succeeds but the final path differs from the request",
+      "M18 repeated navigation is a duplicate, distinct from an aborted guard",
+      "M19 server markup keeps comment text literal",
+      "M23 concurrent SSR apps render only their own viewer",
+      "V10 identical initial renders link the same label and input",
+      "M03 cancel discards the edited city and leaves the parent intact",
+      "M07 replacing the selected ID starts a fresh draft",
+      "M15 two submissions during one write send one detached payload",
+      "M14 rejected save releases the lock and keeps a retryable draft",
+      "M09 a plain destructured array stays stale after store replacement",
+      "R23 logout resets the setup store without changing another app",
+      "M14 A to B to A cannot attach the first session failure to a fresh draft",
+      "M03 same-turn selection and submit can only send a matching draft",
+      "M14 cancelling a draft invalidates its eventual failure even on the same ID",
+      "Classic honors a second quoted descriptor",
+      "Berry honors a second quoted descriptor"
+    ],
+    "fixtures": [
+      "M10 reversing local drafts using positions",
+      "M10 reversing local drafts using record IDs",
+      "M05 a declared click event fires exactly once with the keyboard",
+      "M16 cached view stops and restarts its subscription exactly once",
+      "M24 + V10 hydration preserves label identity and a usable input",
+      "M04 migrated model updates once, then accepts a parent reset without echo",
+      "M04 text preserves numeric spelling and the number control coerces zero",
+      "M04 composition does not submit an interim candidate",
+      "M23 old viewer completions cannot refill visible or persisted state",
+      "M15 two tabs, reload, reconciliation, Vuex to Pinia switch and rollback",
+      "R15 removing a forwarding layer preserves isolated drafts and shared confirmation",
+      "typed field guide | Options parent accepts zero once and resets silently",
+      "Vue 2 legacy model | edit, clear, parent reset and edit after rollback",
+      "M23 simultaneous SSR requests use independent state and payloads",
+      "M24 + V10 hydration keeps the server node and avoids a duplicate browser read",
+      "M17 client navigation changes the book and keeps reader state",
+      "M23 projections share one book and follow the route together",
+      "M14 a failed read gives an explicit retry and recovers",
+      "M25 + M26 semantic disclosure works with Enter and Space",
+      "M23 request state, hydration and a late completion after changing viewer",
+      "M23 simultaneous SSR requests use independent state and payloads",
+      "M24 + V10 hydration keeps the server node and avoids a duplicate browser read",
+      "M17 client navigation changes the book and keeps reader state",
+      "M23 projections share one book and follow the route together",
+      "M14 a failed read gives an explicit retry and recovers",
+      "M25 + M26 semantic disclosure works with Enter and Space",
+      "M23 request state, hydration and a late completion after changing viewer"
+    ],
+    "followups": [
+      "B06 controlled parent resets to empty without sibling or notification effects",
+      "B07 select an inserted row after patch, verify the target and scroll options"
+    ]
+  },
+  "http_only_per_engine": 2,
+  "installation": {
+    "python": [
+      "3.10.20",
+      "3.12.10",
+      "3.14.0"
+    ],
+    "installer": 23,
+    "manual": 4
+  }
+}

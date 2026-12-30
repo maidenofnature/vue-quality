@@ -74,3 +74,37 @@ onErrorCaptured(() => { failed.value = true })
 ```
 
 Supply one root async child. Resolve once, reject on a fresh instance, retry successfully and check that siblings retain their drafts. A watcher that stores its own error must expose an explicit error state. Test initial SSR failures separately from client updates.
+
+## Provide a typed service without sharing the whole store
+
+Export one key from a neutral module. A second Symbol with the same description has a different identity. Keep the actual service and any viewer state inside the app or request. In a component tree, the nearest matching ancestor provides the value.
+
+```ts
+import { inject, type InjectionKey, type Ref } from 'vue'
+
+export type Currency = {
+  code: Readonly<Ref<string>>
+  choose: (next: string) => void
+}
+export const currencyKey: InjectionKey<Currency> = Symbol('currency')
+
+export function useCurrency() {
+  const service = inject(currencyKey)
+  if (!service) throw new Error('Provide currency at the editor boundary')
+  return service
+}
+```
+
+Provide the service during setup. Have the provider validate changes and expose a readonly ref. Render one nested EUR provider under a USD root and an outside sibling. Choose GBP inside. Expect GBP inside and USD outside. Also mount without the required provider and check the explicit configuration error. Optional services can accept a documented fallback instead. [Typed injection](https://vuejs.org/guide/typescript/composition-api.html#typing-provide-inject)
+
+## Dispose of effects even without a component
+
+For a reusable subscription created in setup or a caller-owned effect scope, register `onScopeDispose(unsubscribe)` synchronously in that active scope. Stop the scope when its owner ends. A callback added later by a timer needs its own stop handle. If an asynchronous connection finishes after disposal, immediately close the returned handle. Exercise two subscribers, stop one, publish again, then stop the other and expect zero subscribers. A KeepAlive deactivation may need an earlier pause. [Scope disposal](https://vuejs.org/api/reactivity-advanced.html#onscopedispose)
+
+## Find a rendered row by identity
+
+A template ref array inside a loop has no guaranteed alignment with the source array. For focus by ID use a per-instance map, update it from a function ref and remove entries when the callback receives null. Wait for the DOM update before focusing. Reverse records 7 and 9, focus 7, remove it and repeat. Neither action may focus 9 by position. For virtual lists, scroll the requested record into the rendered window before looking it up. [Template refs](https://vuejs.org/guide/essentials/template-refs.html#refs-inside-v-for)
+
+## Keep the right route in Nuxt
+
+Use Nuxt's `useRoute()` in page setup. A direct import from vue-router can expose the next location before the page finishes changing. In route middleware use the supplied `to` and `from`, including inside helpers. Test a slow A to B transition, a redirect and Back. The rendered heading and active link must describe the same destination. A URL fragment never reaches the server. Derive initial HTML from a server-visible value, then handle client-only fragment state after hydration. [Nuxt route timing](https://nuxt.com/docs/4.x/api/composables/use-route)

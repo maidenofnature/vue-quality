@@ -195,6 +195,45 @@ class InstallerTest(unittest.TestCase):
         self.cli(self.project, '--agent', 'cursor', '--check')
         self.cli(self.project, '--agent', 'cursor', '--uninstall', '--backup', self.root / 'other', status=2)
 
+    def test_cursor_first_does_not_create_shared_copy(self):
+        self.cli(self.project, '--agent', 'cursor')
+        self.cli(self.project, '--dry-run', status=2)
+        self.cli(self.project, status=2)
+        self.assertFalse(self.target.exists())
+        self.cli(self.project, '--agent', 'cursor', '--doctor')
+
+    def test_personal_conflict_between_hosts(self):
+        self.cli('--personal', '--agent', 'cursor')
+        self.cli('--personal', status=2)
+        self.cli(self.project, status=2)
+        self.assertFalse((self.home / '.agents').exists())
+        self.cli('--personal', '--agent', 'cursor', '--check')
+
+    def test_project_cursor_conflicts_with_personal_shared(self):
+        self.cli(self.project, '--agent', 'cursor')
+        self.cli('--personal', '--for-project', self.project, status=2)
+        self.cli(self.project, '--agent', 'cursor', '--check')
+
+    def test_restore_keeps_backup_and_refuses_existing_install(self):
+        saved = self.root / 'removed'
+        self.cli(self.project)
+        self.cli(self.project, '--uninstall', '--backup', saved)
+        self.cli(self.project, '--restore', saved, '--dry-run')
+        self.assertFalse(self.target.exists())
+        self.cli(self.project, '--restore', saved)
+        self.cli(self.project, '--check')
+        self.assertEqual(hashes(saved), hashes(SOURCE))
+        self.cli(self.project, '--restore', saved, status=2)
+        self.cli(self.project, '--restore', saved, '--backup', self.root / 'unused', status=2)
+
+    def test_restore_rejects_modified_backup(self):
+        saved = self.root / 'removed'
+        self.cli('--personal')
+        self.cli('--personal', '--uninstall', '--backup', saved)
+        (saved / 'extra').write_text('custom')
+        self.cli('--personal', '--restore', saved, status=2)
+        self.assertFalse((self.home / '.agents/skills/vue-quality').exists())
+
     def test_unknown_inventory_and_bad_flags(self):
         self.cli(self.project, '--for-project', self.project, status=2)
         self.cli('--personal', '--for-project', self.root / 'missing', status=2)

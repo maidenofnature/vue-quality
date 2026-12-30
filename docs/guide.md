@@ -33,4 +33,4 @@ Use one prompt per conversation. Add a path, interaction and expected result, th
 - `$vue-quality Extract the shared calculation only. Preserve both editors and run the existing isolated tests.`
 - `$vue-quality Teach me why this key matters. Include a transfer example and answer key.`
 
-The [decision exercises](decisions.md) cover ownership, write retries, draft identity and Nuxt data reuse. The [78 checks](../skills/vue-quality/references/handbook.md) and [workbook](../skills/vue-quality/assets/Vue-3-Code-Review-Checklist.pdf) are the detailed review references.
+The [decision exercises](decisions.md) cover ownership, write retries, draft identity and Nuxt data reuse. The [84 checks](../skills/vue-quality/references/handbook.md) and [workbook](../skills/vue-quality/assets/Vue-3-Code-Review-Checklist.pdf) are the detailed review references.

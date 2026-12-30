@@ -82,3 +82,10 @@ Select an ID only when it describes the actual issue.
 - V10 · Vue 3.5+  /  Stable form IDs with useId
 - V11 · Vue 3.5+  /  Bounded deep watchers
 - V12 · Vue 3.5+  /  Lazy hydration for SSR
+
+- V13 · Vue 3.3+  /  Explicit attribute routing
+- V14 · Vue 3.4+  /  Stable computed results
+- V15 · Vue 3.4+  /  One-shot watchers
+- V16 · Vue 3.5+  /  Structural array changes
+- V17 · Vue 3.5+  /  Deferred Teleport targets
+- V18 · Vue 3.5+  /  IDs across multiple apps

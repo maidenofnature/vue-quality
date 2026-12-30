@@ -17,8 +17,12 @@ def recorded_sources():
     paths = record['files']
     require(len(paths) >= 40 and 'examples/workflows/evaluation/apps.spec.js' in paths,
             'Incomplete execution-source manifest')
+    snapshots = {
+        'examples/workflows/guide-check.mjs': LAB / 'baseline-guide-check.mjs.txt',
+        'examples/workflows/evaluation/packets.py': LAB / 'baseline-packets.py.txt',
+    }
     for name, value in paths.items():
-        path = (ROOT / name).resolve()
+        path = snapshots.get(name, ROOT / name).resolve()
         require(path.is_relative_to(ROOT / 'examples') and digest(path) == value,
                 f'Runtime evidence predates {name}. Recheck the affected suite.')
     types = record['non_browser']
@@ -70,7 +74,7 @@ def summarize(phase, rows, plan, frozen):
                 and {r['case'] for r in rows.values()} == set(roles), 'Incomplete replay')
     else:
         schedule = challenge_order(plan)
-        require(set(rows) == set(schedule) and len(rows) == 36, 'Missing comparison condition')
+        require(set(rows) == set(schedule) and len(rows) == len(plan['cases']) * 3 * plan['protocol']['rounds'], 'Missing comparison condition')
     labels = defaultdict(list)
     for job, group in assign_labels(phase, expected).items():
         for label, key in group.items():
@@ -110,6 +114,7 @@ def summarize(phase, rows, plan, frozen):
         print(arm, dict(scores))
     current = totals['candidate']
     require(current['flags'] == 0, 'Unresolved material flag')
+    require(current['false_positives'] == 0, 'Candidate failed a control')
     if repeat:
         print(f'{routes}/44 intended guides', dict(units['candidate']))
         check_thresholds(routes, current['points'], current['flags'])
@@ -143,6 +148,7 @@ def check_vectors():
 
 
 def verify():
+    print('Earlier ZIP evaluation (f75ef6f2). Use verify_current.py for the updated package.')
     pack = read(LAB / 'evidence.json')
     frozen = read(LAB / 'assignments.json')
     plan = read(LAB / 'plan.json')

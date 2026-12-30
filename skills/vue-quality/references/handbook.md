@@ -475,3 +475,39 @@ A numeric deep option limits traversal depth. Verify that updates below the cuto
 For an async component below the fold, consider hydrateOnVisible. Confirm first interaction, accessibility and performance on a slow device.
 
 **Check** Scroll an async section into view and interact immediately. **Expected** Verify the requested hydration strategy and first usable interaction in a real browser.
+
+### V13 · Vue 3.3+  /  Explicit attribute routing
+
+Use defineOptions to disable automatic inheritance when the inner control owns the attributes. Forward them once. For older SFCs use a normal script option.
+
+**Check** Change an outer label twice and click once. **Expected** The inner control has the latest label. No duplicate listener fires.
+
+### V14 · Vue 3.4+  /  Stable computed results
+
+Prefer a primitive. For a costly object result read every dependency before comparing fields and reusing a previous result. Measure downstream work.
+
+**Check** Change 2 to 4, then 5 in an even-number indicator. **Expected** The boolean stays true on the first update and changes once on the second.
+
+### V15 · Vue 3.4+  /  One-shot watchers
+
+Use once only for a first notification. An immediate callback also consumes the one run. For ongoing updates keep a normal watcher.
+
+**Check** Watch without immediate. Change a value twice in separate ticks. **Expected** Only the first change runs the callback. A new component gets its own watcher.
+
+### V16 · Vue 3.5+  /  Structural array changes
+
+With a getter for an array prop, use deep 1 to detect replacement and array edits. Watch item fields explicitly when their changes matter too.
+
+**Check** Replace the array, push one item, then edit its label in three ticks. **Expected** The structural callback runs twice. A computed label still updates on the third change.
+
+### V17 · Vue 3.5+  /  Deferred Teleport targets
+
+Use defer when a target mounts later in the same render tick. For an async destination, wait for the real target or provide a permanent host.
+
+**Check** Mount the target after Teleport in the same render and compare a delayed target. **Expected** The first target receives the panel. The delayed case uses an explicit readiness gate.
+
+### V18 · Vue 3.5+  /  IDs across multiple apps
+
+Use a distinct app.config.idPrefix for each Vue root sharing a document. Match the prefix on server and client. Keep useId calls deterministic.
+
+**Check** Hydrate two roots with identical forms and activate each label. **Expected** IDs are unique across the document and each label focuses only its own input.

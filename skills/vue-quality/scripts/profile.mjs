@@ -57,7 +57,10 @@ for (const line of source('pnpm-lock.yaml').split(/\r?\n/)) {
 let descriptors = []
 for (const line of source('yarn.lock').split(/\r?\n/)) {
   if (/^\S/.test(line)) {
-    descriptors = line.endsWith(':') ? line.slice(0, -1).split(/, +/).map(unquote) : []
+    // Berry quotes the entire descriptor list. Classic can quote each entry separately.
+    const raw = line.slice(0, -1)
+    const group = /^(?:"[^"]*"|'[^']*')$/.test(raw) ? unquote(raw) : raw
+    descriptors = line.endsWith(':') ? group.split(/, +/).map(unquote) : []
   }
   const version = /^  version:? +(.+)$/.exec(line)
   if (version) for (const key of descriptors) add(yarn, key, exact(unquote(version[1])))

@@ -12,3 +12,9 @@ A legacy icon has no import. A card constructs `/badges/${theme}.svg`. The curre
 4. Make a negative fixture retain a stale import to show the check actually fails. Then verify an intentional compatibility re-export. If a consumer fails, restore the binding, manifest and lock together and rerun the same observation. Record remaining transitive installations separately.
 
 An incomplete scan leaves ownership undecided. A successful scan still needs consumer evidence. Report named roots, ignored generated files, inaccessible paths, removals and retained exceptions separately.
+
+## Preserve consumers created by Vue and its plugins
+
+A stylesheet can contain `.fade-enter-from`, `.fade-leave-active` or `.rows-move` without a literal class binding. Resolve Transition and TransitionGroup names, including computed names, custom class props, CSS modules and theme selectors. Compare entering, leaving, reversing an unfinished transition, and reordering keyed rows. Check reduced-motion behavior separately. A list stub that completes transitions immediately cannot establish the visual result. [Transition classes](https://vuejs.org/guide/built-ins/transition.html#transition-classes)
+
+Before deleting a plugin with no direct imports, find Nuxt plugin discovery, client/server suffixes, plugin dependencies, `app.use`, global directives, component registrations, provided services and type augmentation. Compare a cold server render and a lazy client navigation using a real consumer. In a disposable variant remove the registration and expect a specific missing provider or directive, then restore it. Retain the plugin if a generated registration or external consumer is unresolved.

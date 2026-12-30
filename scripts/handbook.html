@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vue Quality · Review handbook</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#19344a;background:#fcfcf9;font:17px/1.53 system-ui,sans-serif;--accent:#086751;--line:#cbd9d5}
+body,dd,p,h1,h2{margin:0}
+main,header>div,footer{width:min(980px,90%);margin:auto}
+header{background:#102e41;color:white;border-top:6px solid #65dfa9}
+header>div{padding:2rem 0 2.4rem}
+nav,form,footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+a{color:var(--accent);text-underline-offset:.2em}
+header a,nav b{color:#90efc6}
+nav b,dt,.tag{font:700 .83rem/1.6 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em}
+h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.13;letter-spacing:-.05em;margin:1.5rem 0 .65rem}
+header p{max-width:65ch;color:#d4e5e9}
+form{padding:1.65rem 0 .6rem;align-items:end}
+label{font-weight:600;display:grid;gap:5px;font-size:.92rem}
+label:first-child{flex:1 1 270px;min-width:0}
+input,select,button{padding:.64em .8em;border:1px solid #769391;border-radius:6px;font:inherit;color:inherit;background:white;min-width:0;height:46px}
+button{color:white;background:var(--accent);border:0;cursor:pointer}
+output{display:block;color:#426070;margin:.3rem 0 1.15rem;font-size:.94rem}
+article{border-top:1px solid var(--line);display:grid;grid-template-columns:160px 1fr;gap:22px;padding:1.8rem 0;scroll-margin-top:12px}
+[hidden]{display:none}
+article:target{border-top:3px solid var(--accent)}
+.tag{color:#854121}
+.tag a{display:block;font-size:1.45rem;color:inherit;margin-top:-.23rem}
+[data-level=R] .tag{color:#185f81}
+[data-level=V] .tag{color:var(--accent)}
+h2{font-size:1.4rem;line-height:1.25;letter-spacing:-.025em;margin-bottom:.6rem}
+dl{display:grid;grid-template-columns:6rem 1fr;gap:.45em;margin:1.15rem 0 0;background:#eff5f2;padding:1rem;border-radius:6px}
+dt{color:#205847;line-height:1.84}
+dd{font-size:.96rem}
+code{font-size:.93em}
+article *{overflow-wrap:anywhere;min-width:0}
+footer{padding:1.5rem 0;border-top:1px solid var(--line)}
+:focus-visible{outline:3px solid #aa5a04;outline-offset:3px}
+@media(max-width:740px){article,dl{grid-template-columns:1fr;gap:.6rem}.tag a{display:inline;margin-right:.65rem}label:nth-child(2){flex:1 1 175px}dt+dd{margin-top:-.55em}header>div{padding:1.6rem 0}}
+@media print{form,output,footer,nav a{display:none}header,header p,nav b{background:white;color:black}article{break-inside:avoid}body{font-size:11pt}}
+</style>
+</head>
+<body id="top">
+<header><div>
+<nav aria-label="Handbook"><b>Vue Quality &nbsp; / &nbsp; @version@</b><a href="@pdf@" download>Download fillable PDF</a></nav>
+<h1>Review handbook</h1>
+<p>Find a Vue 3 or Nuxt check, trace the behavior in your code and verify the outcome. Use the rule ID in your review.</p>
+</div></header>
+<main>
+<form role="search" hidden>
+<label>Search checks<input type="search" placeholder="Try M04, hydration or SOLID" id="query"></label>
+<label>Level<select id="level">
+<option value="">All levels</option><option value="M">Mandatory · 30</option>
+<option value="R">Recommended · 36</option><option value="V">Modern · 18</option>
+</select></label><button type="reset">Reset</button>
+</form>
+<output aria-live="polite" for="query level">84 checks</output>
+@rules@
+</main>
+<footer><span>Vue Quality · @version@</span><a href="#top">Back to search ↑</a></footer>
+<script>
+const form = document.querySelector('form')
+const query = document.getElementById('query')
+const level = document.getElementById('level')
+const rules = [...document.querySelectorAll('article')]
+const terms = rules.map(rule => rule.textContent.toLowerCase())
+function filter() {
+  const tokens = query.value.toLowerCase().trim().split(/\s+/)
+  let count = 0
+  rules.forEach((rule, index) => {
+    rule.hidden = (level.value !== '' && rule.dataset.level !== level.value)
+      || !tokens.every(token => terms[index].includes(token))
+    if (!rule.hidden) count++
+  })
+  document.querySelector('output').textContent = count
+    ? count + ' of ' + rules.length + ' checks'
+    : 'No matches. Try another word or reset the filters.'
+}
+function reveal() {
+  const target = document.getElementById(location.hash.slice(1))
+  if (!target || target.tagName !== 'ARTICLE') return
+  if (target.hidden) {
+    query.value = level.value = ''
+    filter()
+  }
+  target.scrollIntoView()
+}
+form.hidden = false
+form.addEventListener('submit', event => event.preventDefault())
+form.addEventListener('reset', () => requestAnimationFrame(filter))
+form.addEventListener('input', filter)
+window.addEventListener('hashchange', reveal)
+filter()
+reveal()
+</script>
+</body></html>

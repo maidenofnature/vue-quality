@@ -1,7 +1,7 @@
 ![Vue Quality — a Codex skill for Vue 3 and Nuxt](assets/vue-quality.svg)
 
 [![Skill checks](https://github.com/maidenofnature/vue-quality/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/maidenofnature/vue-quality/actions/workflows/checks.yml)
-[**Install**](#install) · [Local test results](docs/evaluation.md) · [78 checks](skills/vue-quality/references/handbook.md) · [Fillable PDF](skills/vue-quality/assets/Vue-3-Code-Review-Checklist.pdf) · [فارسی](README.fa.md)
+[**Install**](#install) · [Local test results](docs/evaluation.md) · [84 checks](skills/vue-quality/references/handbook.md) · [Fillable PDF](skills/vue-quality/assets/Vue-3-Code-Review-Checklist.pdf) · [فارسی](README.fa.md)
 
 # Vue Quality
 
@@ -11,7 +11,7 @@ One Codex skill for building, reviewing and testing **Vue 3, Nuxt 3 and Nuxt 4**
 
 ## Quick start
 
-**Local v1.3.0 candidate.** From the extracted **source** folder with Python 3.10+ and a fresh Codex project, replace the example path with your project directory.
+**Local v1.3.0 candidate.** GitHub’s default branch and latest release do not contain this build. The local skill ZIP has SHA-256 prefix `ca81ac2b`. From the extracted **source** folder with Python 3.10+ and a fresh Codex project, replace the example path with your project directory.
 
 ```sh
 python3 scripts/install.py "/path/to/your-project"
@@ -59,13 +59,15 @@ python3 scripts/install.py --personal --for-project "/path/to/your-project" --ch
 
 Replace the path with an existing project. Without `--for-project`, the installer checks for conflicts from the working directory. Fresh personal installs use `~/.agents/skills/vue-quality` by default. With a custom absolute `CODEX_HOME`, new installs use `$CODEX_HOME/skills/vue-quality`. The shared directory remains visible. An inactive copy under the default `~/.codex` is left alone.
 
-### From GitHub
+### Install a published version from GitHub
 
 Run from your target project. The command follows the public default branch. The local v1.3.0 candidate has not been published. For a fixed version, use a tagged source checkout or its release archive and verify the checksum.
 
 ```sh
 npx skills@1.7.4 add maidenofnature/vue-quality --skill vue-quality --agent codex --copy
 ```
+
+The command above can select a different version over time. For a reproducible installation after v1.3.0 is tagged, use `git clone --branch v1.3.0 --depth 1 https://github.com/maidenofnature/vue-quality.git` and follow Quick start from that checkout. Until then, use the local source ZIP.
 
 <details>
 <summary>Pin a published version or use a local checkout</summary>
@@ -82,13 +84,29 @@ npx skills@1.7.4 add ../vue-quality-v1.2.0 --skill vue-quality --agent codex --c
 <details>
 <summary>Manual ZIP and Cursor</summary>
 
-For the local candidate use the supplied skill ZIP and checksum or run `python3 scripts/package.py` in the extracted source. The command writes both bundles to `dist/`. The [release page](https://github.com/maidenofnature/vue-quality/releases/latest) contains published versions only. For a new project with no visible copy, run from its root on macOS or Linux.
+For the local candidate use the supplied skill ZIP and checksum or run `python3 scripts/package.py` in the extracted source. The command writes both bundles to `dist/`. The [release page](https://github.com/maidenofnature/vue-quality/releases/latest) contains published versions only. On macOS or Linux, replace the absolute path below and run the entire block from a new project root. Use a trusted ZIP and its matching checksum. The manual path checks only this directory. Check parent directories and your personal installation first. The Python installer checks those locations automatically.
 
 ```sh
-(cd /path/to/dist && shasum -a 256 -c vue-quality-skill-1.3.0.zip.sha256)
-mkdir -p .agents/skills
-test ! -e .agents/skills/vue-quality && unzip -n /path/to/dist/vue-quality-skill-1.3.0.zip -d .agents/skills
-test -f .agents/skills/vue-quality/SKILL.md
+(
+  set -eu
+  dist="/absolute/path/to/dist"
+  zip=vue-quality-skill-1.3.0.zip
+  (cd "$dist" && shasum -a 256 -c "$zip.sha256") || exit 1
+  unzip -tq "$dist/$zip"
+  dest=.agents/skills/vue-quality
+  for path in .agents .agents/skills "$dest" .cursor/skills/vue-quality .codex/skills/vue-quality
+  do
+    if [ -L "$path" ] || { [ -e "$path" ] && [ "$path" != .agents ] && [ "$path" != .agents/skills ]; }
+    then echo "Inspect $path before installing" >&2; exit 1; fi
+  done
+  mkdir -p .agents/skills
+  stage=$(mktemp -d .agents/skills/.vq.XXXXXXXX)
+  trap 'rm -rf "$stage"' EXIT
+  unzip -q "$dist/$zip" -d "$stage"
+  grep -qx '  version: "1.3.0"' "$stage/vue-quality/SKILL.md"
+  test -s "$stage/vue-quality/references/handbook.md"
+  mv "$stage/vue-quality" "$dest"
+)
 ```
 
 Keep the entire folder including references, scripts, assets and license together. For manual personal use choose `~/.agents/skills/`. For Cursor use `python3 scripts/install.py "/path/to/your-project" --agent cursor` from the checkout. The dedicated entry is `.cursor/skills/vue-quality/SKILL.md`. Alternatively, the packaged `vue-quality-cursor-1.3.0.zip` contains the [plugin manifest](.cursor-plugin/plugin.json) at its root. Use a single installation method. Skills CLI 1.7.4 selected the shared directory even for Cursor.
@@ -107,6 +125,8 @@ python3 scripts/install.py --personal --upgrade --backup "$HOME/vue-quality-befo
 python3 scripts/install.py --personal --check
 ```
 
+When operating from another directory, add `--for-project "/path/to/your-project"` to each personal command. A previous local build can have the same version. `--check` compares every packaged file. Use a new backup and `--upgrade` to replace that build.
+
 For backup alone, use `--backup` without `--upgrade`. To reverse an upgrade from a verified v1.2.0 backup, use the same candidate installer. It retains the outgoing version as well.
 
 ```sh
@@ -120,7 +140,15 @@ python3 scripts/install.py --personal --uninstall --backup "$HOME/vue-quality-re
 python3 scripts/install.py --personal --uninstall --backup "$HOME/vue-quality-retired"
 ```
 
-If there are duplicates, select a scope containing exactly one copy. Manage the shared `.agents` directory with the default Codex installer. A locally modified backup requires manual inspection and restoration. Restart Codex after any replacement. The installer leaves project policy and CLI lockfiles untouched.
+To reinstall a verified backup into an empty scope, keep the backup intact and run the following. Use `--rollback` with a fresh backup name if the destination is occupied.
+
+```sh
+python3 scripts/install.py --personal --restore "$HOME/vue-quality-retired" --dry-run
+python3 scripts/install.py --personal --restore "$HOME/vue-quality-retired"
+python3 scripts/install.py --personal --check
+```
+
+A restored older build will report a version or content mismatch against this source. If there are duplicates, select a scope containing exactly one copy. Manage the shared `.agents` directory with the default Codex installer. A locally modified backup requires manual inspection and restoration. Restart Codex after any replacement. The installer leaves project policy and CLI lockfiles untouched.
 
 </details>
 
@@ -194,23 +222,27 @@ Use one prompt from the table after `$vue-quality`. All 11 guides share [one ent
 
 ## Local test results
 
-The **final skill ZIP** was supplied to 44 fresh sessions, one per workflow and project across IT-Tools, Vue REPL, Nuxt Hacker News and Nuxt UI Dashboard. It selected **44/44** intended guides and earned **87/88** points. Both graders identified the same missing event assertion.
+This [skill package](examples/workflows/evaluation/current/record.json) selected **44/44** intended workflows and earned **88/88** on the fixed regression cases. Each workflow ran once on pinned source from each of IT-Tools, Vue REPL, Nuxt Hacker News and Nuxt UI Dashboard. Two independent model sessions graded each response without seeing its selected route.
 
-A separate comparison on Nuxt Movies and Vue Router used 36 fresh sessions. Source alone, v1.2.0 and v1.3.0 each earned **48/48**. All nine additional test suites detected all 14 injected Router faults. These trials showed no measurable advantage for the new version.
+In eleven new paired cases, v1.3.0 and v1.2.0 each earned **42/44**. Source alone earned **41/44**. This small comparison gives no reliable basis for claiming an advantage. The two current misses led to [executable checks](examples/workflows/evaluation/followups.spec.js) for an empty parent reset and exact scrolling behavior.
 
-The earlier local runtime record covers **140 cases** per Node version on Node 22 and 24. Each engine job included 62 browser tests, five Node-only tests and two HTTP-only tests.
+**97 distinct tests passed on each of Node 22 and 24.** These include 54 Node tests, 14 guide tests, 27 fixture tests and two follow-up component tests. Chromium, Firefox and WebKit each ran 27 browser cases plus two HTTP checks. The new runs are separate from the historical 140-case application matrix.
 
-[Results and limitations](docs/evaluation.md) · [Reproduce the trials](examples/workflows/evaluation/validation/) · [Final ZIP responses and both grades](examples/workflows/evaluation/validation/replay.json)
+[Results and limitations](docs/evaluation.md) · [Reproduce the trials](examples/workflows/evaluation/current/) · [All replay grades](examples/workflows/evaluation/current/replay.json) · [All comparison grades](examples/workflows/evaluation/current/challenge.json)
 
 ## Review criteria
 
-The [handbook](skills/vue-quality/references/handbook.md) pairs every check with a verification case and expected result. The [19-page English workbook](skills/vue-quality/assets/Vue-3-Code-Review-Checklist.pdf) includes examples, decision exercises and a fillable review log.
+The [handbook](skills/vue-quality/references/handbook.md) pairs every check with a verification case and expected result. The [20-page English workbook](skills/vue-quality/assets/Vue-3-Code-Review-Checklist.pdf) includes examples, decision exercises and a fillable review log.
 
 | Level | Count | Decision |
 | --- | ---: | --- |
 | [Mandatory](skills/vue-quality/references/handbook.md#mandatory-checks) | 30 | Flag a concrete failure when applicable. |
 | [Recommended](skills/vue-quality/references/handbook.md#recommended-practices) | 36 | Explain the trade-off, including KISS, DRY, YAGNI and all five SOLID principles. |
-| [Modern](skills/vue-quality/references/handbook.md#modern-patterns) | 12 | Confirm compiler, runtime and consumer support and a practical benefit. |
+| [Modern](skills/vue-quality/references/handbook.md#modern-patterns) | 18 | Confirm compiler, runtime and consumer support and a practical benefit. |
+
+### Search the handbook offline
+
+Run `python3 scripts/handbook.py` from the extracted source and open `dist/handbook/index.html`. Search by ID, keyword or level, or link directly to a rule such as `index.html#V18`. Keep the PDF beside the HTML. The folder is ready for static hosting. Building it locally does not publish a site.
 
 ## Compatibility and limits
 
@@ -221,7 +253,7 @@ The [handbook](skills/vue-quality/references/handbook.md) pairs every check with
 
 | Host | Verified locally | Still unverified |
 | --- | --- | --- |
-| Codex | Project, personal and custom-home discovery, duplicate detection, removal, v1.2.0 upgrade and rollback, ZIP extraction | Implicit selection for every request |
+| Codex | Project, personal and custom-home discovery, duplicate detection, removal and restore, v1.2.0 upgrade and rollback, ZIP extraction | Implicit selection for every request |
 | Cursor | Dedicated skill folder, shared CLI copy and plugin contents | Signed-in skill picker and live plugin loading |
 | GitHub | Local source checks and release packaging | Hosted workflow and publication of this candidate |
 

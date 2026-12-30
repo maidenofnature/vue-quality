@@ -9,7 +9,8 @@ from pathlib import Path
 from zipfile import ZipFile
 
 import yaml
-from pypdf import PdfReader
+from pypdf import PdfReader, PdfWriter
+from io import BytesIO
 
 from package import ROOT, SKILL, build, plugin, version
 
@@ -39,6 +40,8 @@ def check_docs():
     for guide in guides:
         relative = guide.relative_to(SKILL).as_posix()
         require(f"({relative})" in entry.read_text(encoding="utf-8"), f"Missing route for {guide}")
+    require(set(SKILL.rglob("*.md")) - {entry} <= set(local_links(entry)),
+            "Link each Markdown reference directly from SKILL.md")
     pending, visited = [entry], set()
     while pending:
         path = pending.pop()
@@ -71,7 +74,7 @@ def local_links(path):
 def check_workbook():
     text = (SKILL / "references/handbook.md").read_text(encoding="utf-8")
     ids = re.findall(r"^### ([MRV]\d+)", text, re.MULTILINE)
-    expected = [f"{letter}{i:02}" for letter, count in (("M", 30), ("R", 36), ("V", 12))
+    expected = [f"{letter}{i:02}" for letter, count in (("M", 30), ("R", 36), ("V", 18))
                 for i in range(1, count + 1)]
     require(ids == expected, "Missing, duplicate or out-of-order checklist IDs")
     def rule_blocks(source):
@@ -111,9 +114,26 @@ def check_workbook():
         require(all(compact(part) in page for part in (key, title, rule)),
                 f"Workbook differs for {key}")
     fields = pdf.get_fields() or {}
-    require(len(pdf.pages) == 19 and set(ids) <= fields.keys(), "Workbook pages or checks differ")
+    require(len(pdf.pages) == 20 and set(ids) <= fields.keys(), "Workbook pages or checks differ")
     require(all(str(field.get("/V", "")) in ("", "None", "/Off") for field in fields.values()),
             "Use the blank workbook, without completed review fields")
+    # Exercise every group and a text field without touching the distribution file.
+    options = {"M": ("/Pass", "/Fix", "/NA"), "R": ("/Met", "/Plan", "/Skip"),
+               "V": ("/Use", "/Plan", "/Skip")}
+    chosen = {key: options[key[0]][i % 3] for i, key in enumerate(ids)}
+    writer = PdfWriter(clone_from=pdf)
+    writer.update_page_form_field_values(None, {**chosen, "Reviewer": "Example"}, auto_regenerate=False)
+    buffer = BytesIO()
+    writer.write(buffer)
+    saved = PdfReader(buffer).get_fields()
+    require(saved["Reviewer"]["/V"] == "Example", "Lost reviewer after save")
+    for key, value in chosen.items():
+        widgets = [child.get_object() for child in saved[key]["/Kids"]]
+        states = [child["/AS"] for child in widgets]
+        require(saved[key]["/V"] == value and states.count(value) == 1 and states.count("/Off") == 2,
+                f"Invalid saved selection for {key}")
+        require(all(child["/AS"] in child["/AP"]["/N"] for child in widgets),
+                f"Missing radio appearance for {key}")
 
 
 def check_install(tmp):
@@ -188,4 +208,4 @@ if __name__ == "__main__":
     check_workbook()
     with tempfile.TemporaryDirectory() as folder:
         check_install(Path(folder))
-    print("Verified the skill, 11 workflows, 78 checks, workbook, installer, ZIP and profiler.")
+    print("Verified the skill, 11 workflows, 84 checks, workbook, installer, ZIP and profiler.")

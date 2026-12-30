@@ -25,25 +25,30 @@ python3 -m venv .venv
 python -m pip install -r scripts/requirements.txt
 python scripts/check.py
 python scripts/test_install.py
+python scripts/test_manual.py
 python scripts/test_inventory.py
 python scripts/test_results.py
 python scripts/verify_results.py
 python scripts/test_validation.py
 python scripts/verify_validation.py
+python scripts/verify_current.py
+python scripts/handbook.py
 npm ci --prefix examples/search --ignore-scripts
 npm test --prefix examples/search
 npm run demo --prefix examples/search
 ```
 
-Run the [behavior lab](examples/workflows/README.md) for the other Node, browser and Nuxt checks. The [four-project trial](examples/workflows/evaluation/README.md) uses opt-in disposable upstream clones. To check editor discovery on macOS or Linux with Codex CLI installed, run `python scripts/discovery.py`. It uses temporary homes and projects to check the default and custom Codex locations, removal and duplicate visibility.
+Run the [behavior lab](examples/workflows/README.md) for the other Node, browser and Nuxt checks. The [four-project trial](examples/workflows/evaluation/README.md) uses opt-in disposable upstream clones. To check editor discovery on macOS or Linux with Codex CLI installed, run `python scripts/discovery.py`. It uses temporary homes and projects to check the default and custom Codex locations, removal, recovery and duplicate visibility.
 
 The Python checks inspect the skill metadata, referenced documents, workbook fields and packaged files. They exercise dry-run, first install and repeat install in a temporary project. A synthetic version mismatch checks the profiler. The Vue tests cover request ordering, late errors, clearing the query and disposal.
+
+After installing the behavior lab and Chromium, run `node examples/workflows/handbook-check.mjs` to check the offline handbook at two viewport sizes. This includes a link to the matching PDF and an automated accessibility check.
 
 The handbook supplies the workbook rules. The examples and layout come from `scripts/topics.json` and `docs/decisions.md`. After changing those inputs, run `python scripts/workbook.py`, inspect the form and rerun the checks. Source-only review and audit have separate wording for M29 and M30.
 
 Use the [independent evaluation protocol](examples/workflows/evaluation/validation/) to regenerate the source packets, anonymous assignments, blinded reviews and executable controls. Offline verification checks record consistency. Keep model trials and execution of upstream source opt-in.
 
-The results verifier pairs evidence with the exact tested skill files in `examples/workflows/evaluation/skill-files.json`. When changing a skill, record the changed cases and the new artifact digests alongside a new evaluation. Keep earlier results available with their scope and limitations. Avoid updating a hash alone to claim an old result for a new build.
+The results verifier pairs evidence with the current files in `scripts/current-files.json` and the [new trial](examples/workflows/evaluation/current/). The earlier manifest in `examples/workflows/evaluation/skill-files.json` stays frozen for the prior build. When changing a skill, record the changed cases and the new artifact digests alongside a new evaluation. Keep earlier results available with their scope and limitations. Avoid updating a hash alone to claim an old result for a new build.
 
 Build both ZIPs with `python scripts/package.py`. The plain one contains only the installed skill. The Cursor plugin adds its manifest and license. The walkthrough is separate. To reproduce it after installing both example dependencies, use `node examples/workflows/walkthrough.mjs` with local Chromium and an FFmpeg build supporting libx264. Override the encoder path with FFMPEG. Inspect all four scenes before replacing the video in assets.
 

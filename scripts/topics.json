@@ -369,5 +369,35 @@
         "https://vuejs.org/guide/components/async.html"
       ]
     ]
+  },
+  {
+    "title": "Version-sensitive behavior",
+    "lead": "Check the minimum compiler and runtime. Exercise a second update, disposal or hydration, then compare the behavior of the supported fallback.",
+    "example": "Vue 3.5+  /  distinguish list edits from row edits",
+    "code": [
+      "const props = defineProps<{ rows: { label: string }[] }>()",
+      "watch(() => props.rows, syncOrder, { deep: 1 })",
+      "const labels = computed(() => props.rows.map(row => row.label))",
+      "// Push one row, then edit its label on a later tick.",
+      "// Order sync runs once. The labels reflect both changes."
+    ],
+    "links": [
+      [
+        "Fallthrough",
+        "components/attrs"
+      ],
+      [
+        "Computed stability",
+        "best-practices/performance"
+      ],
+      [
+        "Teleport",
+        "built-ins/teleport"
+      ],
+      [
+        "Watchers",
+        "essentials/watchers"
+      ]
+    ]
   }
 ]

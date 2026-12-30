@@ -1,5 +1,7 @@
 # Reproduce the four-project evaluation
 
+For the revised v1.3.0 ZIP, start with the [current evaluation](current/). The project pins below are shared. The earlier trials and reconstruction patches refer to the prior candidate at commit `ce903ac`.
+
 Start with the [final ZIP evaluation](validation/). It covers all 44 sessions again, a separate 36-session comparison and machine-checked test design. The earlier trials below have different build identities and scoring protocols.
 
 The [results](../../../docs/evaluation.md) separate source decisions and executable behavior. Agent responses are evidence to assess, never executable input.
@@ -54,13 +56,13 @@ Use a separate empty VQ_APPS directory with disposable subfolders. The [applicat
 3. In both historical disposable exports only, set server/utils/constants.ts to `export const BASE_URL = process.env.HN_API_BASE || 'http://127.0.0.1:1'`. Remove the @nuxthub/core entry from the modules array in nuxt.config.ts for local Node serving. Leave middleware, UI and application handlers intact. Build each with `NUXT_TELEMETRY_DISABLED=1 NITRO_PRESET=node-server npm run build`. The unmodified module targets Cloudflare. This rehearsal excludes provider behavior and production traffic.
 4. From Vue Quality run `npm run test:apps --prefix examples/workflows`. Expect one Dashboard test plus one Nuxt 3 → 4 → 3 test. Observe the invalid-feed redirect, server content, internal destination, detail title and Back in each build. A process restart exercises artifact rollback with mock data, without persistent schema changes.
 
-## Independent release evaluation
+## Earlier independent evaluation
 
 Use steps 1–2 of the historical trial for **both** builds, with a new session per case. Randomize case order separately. The [independent records](independent.json) contain 44 pairs. Each arm uses a different set of 44 session identifiers. Both arms use the same project pins and questions. Route names are recorded by the responding agent. Randomize the anonymous A/B labels independently for each case. Give graders only the source packet, request, two rubric items and anonymous responses. Score each item separately, preserve the reason and flag unsupported claims. Normalize local paths before sharing.
 
-The final ZIP differs from the second full build in the readability guide alone. Repeat each project's case 05 in a new session. Have a separate grader score them with the same rubric and no build label. Save the [four responses](readability.json) separately. Keep the two full passes unchanged.
+The earlier ZIP (SHA-256 prefix `f75ef6f2`) differs from the second full build in the readability guide alone. Repeat each project's case 05 in a new session. Have a separate grader score them with the same rubric and no build label. Save the [four responses](readability.json) separately. Keep the two full passes unchanged.
 
-To reconstruct a tested build, run these commands from the packaged source root. The [first pass](trial.patch) and [second pass](independent.patch) deltas each start from the final source. Apply each separately in an empty scratch copy. These restore earlier wording for evaluation only. The [release record](release.json) includes the old hashes and the changed paths.
+To reconstruct a historical build, run these commands from the original source at `ce903ac`. The [first pass](trial.patch) and [second pass](independent.patch) deltas each start from the final source. Apply each separately in an empty scratch copy. These restore earlier wording for evaluation only. The [release record](release.json) includes the old hashes and the changed paths.
 
 ```sh
 set -e

@@ -23,3 +23,10 @@ Choose one exercise at a time. Ask for the prediction, reasoning and one observa
 10. Two Nuxt readers use the same key with different projections. Which part of the evidence is missing if both are correct on first render? Refresh one and change viewer.
 11. The server renders a native input. Hydration leaves identical HTML, yet the user's selection disappears. What would distinguish replacement from an update? Repeat with a changed key.
 12. The product requests a payment failure exercise and the harness only simulates the transport. Which guarantees are observable? What changes if the first request commits and loses its response?
+
+## Nuxt and advanced Vue
+
+13. A page and sidebar read the same book with one key. The sidebar introduces a title-only transform. What can change when it refreshes? Change locale without reloading.
+14. Middleware reads a next page ID through a helper using useRoute. The outgoing page is 7 and the requested page is 8. Which input belongs to the guard? Try a redirect back to 7.
+15. A grid uses the first template ref to focus the first visible record. Reverse two rows and then filter one out. How would you make the intended focus observable?
+16. A watcher reads an array-valued prop through a getter. Predict which callbacks run for replacement, push and an item label edit on Vue 3.5 with deep 1. Would a price total be safe with this setup?

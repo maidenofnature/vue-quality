@@ -13,8 +13,8 @@ version = skill_version()
 source = (SKILL / 'references/handbook.md').read_text(encoding='utf-8')
 rows = re.findall(r'^### [MRV]\d+ · (.+)\n\n([^\n]+)', source.replace('`', ''), re.M)
 topics = json.loads((ROOT / 'scripts/topics.json').read_text(encoding='utf-8'))
-if len(rows) != 78 or len(topics) != 13:
-    raise ValueError('Expected 13 sections of six checks')
+if len(rows) != 84 or len(topics) != 14:
+    raise ValueError('Expected 14 sections of six checks')
 pages = [(item['title'], item['lead'], rows[i*6:i*6+6], item['example'],
           item['code'], item['links']) for i, item in enumerate(topics)]
 faces = {key: 'Helvetica' for key in ['book', 'med']}
@@ -25,7 +25,7 @@ W, H = A4
 file = SKILL / 'assets/Vue-3-Code-Review-Checklist.pdf'
 file.parent.mkdir(exist_ok=True)
 c = canvas.Canvas(str(file), invariant=1, pagesize=A4, pageCompression=1)
-c.setTitle('Vue 3 Code Review Checklist | 78 checks and a review log')
+c.setTitle('Vue 3 Code Review Checklist | 84 checks and a review log')
 c.setAuthor('Vue Quality contributors')
 c.setSubject('Mandatory checks, recommended practices and modern Vue patterns')
 ink = '#152D3D'
@@ -126,12 +126,12 @@ def foot(p):
     if p > 1:
         txt(244, 812, 'Contents', 'demi', 9, green)
         jump(1, 241, 798, 51, 19)
-        if p < 19:
+        if p < 20:
             txt(311, 812, 'Review log', 'demi', 9, green)
-            jump(19, 309, 798, 55, 19)
+            jump(20, 309, 798, 55, 19)
     else:
         txt(245, 812, 'Interactive PDF   /   A4', 'med', 9, muted)
-    txt(R, 812, f'{p:02} / 19', 'mono', 9, muted, 'r')
+    txt(R, 812, f'{p:02} / 20', 'mono', 9, muted, 'r')
     c.showPage()
 
 
@@ -152,7 +152,7 @@ tri([(468, 43), (512, 43), (490, 80)], ink)
 txt(L, 47, 'VUE QUALITY   /   REVIEW WORKBOOK   /   v' + version, 'bold', 9.7, mint)
 txt(L, 112, 'Vue 3 code review', 'heavy', 32, white)
 txt(L, 156, 'checklist', 'heavy', 32, white)
-txt(L, 202, '78 checks    /    13 examples    /    4 decision exercises', 'med', 12, white)
+txt(L, 202, '84 checks    /    14 examples    /    4 decision exercises', 'med', 12, white)
 txt(L, 268, 'Review details', 'bold', 17)
 for n, x, y, w, lim in [
     ('Project / pull request', L, 293, 319, 56),
@@ -167,7 +167,7 @@ txt(R, 425, 'Click a heading to jump there.', 'med', 10, muted, 'r')
 for i, (start, end, n, desc) in enumerate([
     (2, 6, 30, 'Select Pass, Fix or N/A for each item. Resolve applicable failures before approval.'),
     (7, 12, 36, 'Includes KISS, DRY, YAGNI and SOLID on pages 7 and 8. Mark each practice as met, plan an improvement or record why you skipped it.'),
-    (13, 14, 12, 'Mark patterns already in use, plan an upgrade or skip those that do not fit your Vue version or project needs.')
+    (13, 15, 18, 'Mark patterns already in use, plan an upgrade or skip those that do not fit your Vue version or project needs.')
 ]):
     y = 443 + i * 84
     k = colors[i]
@@ -179,9 +179,9 @@ for i, (start, end, n, desc) in enumerate([
 rect(L, 701, R - L, 72, '#EDF4F5', 6)
 for i, title in enumerate(['Architecture', 'Recovery', 'Drafts', 'Nuxt data', 'Review log']):
     x = L + 13 + i * 101
-    txt(x, 728, f'{15 + i:02}', 'mono', 11, green)
+    txt(x, 728, f'{16 + i:02}', 'mono', 11, green)
     txt(x, 750, title, 'bold', 11.1)
-    jump(15 + i, x - 5, 710, 100, 55)
+    jump(16 + i, x - 5, 710, 100, 55)
 foot(1)
 
 # Each topic has six radio groups and an example.
@@ -237,13 +237,13 @@ for p, (title, lead, rows, example, code, links) in enumerate(pages, 2):
 exercises = (ROOT / 'docs/decisions.md').read_text(encoding='utf-8').split('\n## ')[1:]
 if len(exercises) != 4:
     raise ValueError('Expected four decision exercises')
-for p, block in enumerate(exercises, 15):
+for p, block in enumerate(exercises, 16):
     body, question = block.split('**Review prompt** ')
     intro, *cases = body.strip().split('\n### ')
     title, lead = intro.strip().split('\n\n')
-    color = (p - 14) % len(colors)
+    color = (p - 15) % len(colors)
     k = colors[color]
-    head(p, title, lead, k, 'Decision exercise   /   0' + str(p - 14))
+    head(p, title, lead, k, 'Decision exercise   /   0' + str(p - 15))
     if len(cases) != 5:
         raise ValueError(title)
     for i, case in enumerate(cases):
@@ -258,7 +258,7 @@ for p, block in enumerate(exercises, 15):
     txt(L + 16, 704, 'REVIEW PROMPT', 'bold', 9.4, mint)
     para(L + 16, 725, question, R - L - 34, 11, 15, 'med', white, 3)
     foot(p)
-head(19, 'Review log', 'Record the source, trigger, impact and next action. Leave the ID blank when no check fits. Save a separate copy for each review.', green, 'Decision and evidence')
+head(20, 'Review log', 'Record the source, trigger, impact and next action. Leave the ID blank when no check fits. Save a separate copy for each review.', green, 'Decision and evidence')
 for i in range(4):
     y = 149 + 115 * i
     for lab, x, w, lim in [('Check ID', L, 76, 8), ('File and line', L + 89, 263, 43), ('Owner', L + 365, R - L - 365, 22)]:
@@ -276,5 +276,5 @@ for x, o in zip([L, L + 147, L + 319], ['Approve', 'Request changes', 'Needs ver
         borderWidth=0.9, borderColor=C('#849DA9'),
         fillColor=C(white), textColor=C(green), fieldFlags='radio')
     txt(x + 22, 757, o, 'demi', 11)
-foot(19)
+foot(20)
 c.save()
