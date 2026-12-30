@@ -11,7 +11,7 @@ One Codex skill for building, reviewing and testing **Vue 3, Nuxt 3 and Nuxt 4**
 
 ## Quick start
 
-**Local v1.3.0 candidate.** GitHub’s default branch and latest release do not contain this build. The local skill ZIP has SHA-256 prefix `ca81ac2b`. From the extracted **source** folder with Python 3.10+ and a fresh Codex project, replace the example path with your project directory.
+**Local v1.3.0 candidate.** GitHub’s default branch and latest release do not contain this build. The local skill ZIP has SHA-256 prefix `eb0ca741`. From the extracted **source** folder with Python 3.10+ and a fresh Codex project, replace the example path with your project directory.
 
 ```sh
 python3 scripts/install.py "/path/to/your-project"
@@ -94,10 +94,10 @@ For the local candidate use the supplied skill ZIP and checksum or run `python3 
   (cd "$dist" && shasum -a 256 -c "$zip.sha256") || exit 1
   unzip -tq "$dist/$zip"
   dest=.agents/skills/vue-quality
-  for path in .agents .agents/skills "$dest" .cursor/skills/vue-quality .codex/skills/vue-quality
+  for candidate_dir in .agents .agents/skills "$dest" .cursor/skills/vue-quality .codex/skills/vue-quality
   do
-    if [ -L "$path" ] || { [ -e "$path" ] && [ "$path" != .agents ] && [ "$path" != .agents/skills ]; }
-    then echo "Inspect $path before installing" >&2; exit 1; fi
+    if [ -L "$candidate_dir" ] || { [ -e "$candidate_dir" ] && [ "$candidate_dir" != .agents ] && [ "$candidate_dir" != .agents/skills ]; }
+    then echo "Inspect $candidate_dir before installing" >&2; exit 1; fi
   done
   mkdir -p .agents/skills
   stage=$(mktemp -d .agents/skills/.vq.XXXXXXXX)
@@ -127,7 +127,7 @@ python3 scripts/install.py --personal --check
 
 When operating from another directory, add `--for-project "/path/to/your-project"` to each personal command. A previous local build can have the same version. `--check` compares every packaged file. Use a new backup and `--upgrade` to replace that build.
 
-For backup alone, use `--backup` without `--upgrade`. To reverse an upgrade from a verified v1.2.0 backup, use the same candidate installer. It retains the outgoing version as well.
+For backup alone, use `--backup` without `--upgrade`. To reverse an upgrade from v1.2.0 or a verified earlier v1.3.0 build (`f75ef6f2` or `ca81ac2b`), use the same candidate installer. It retains the outgoing version as well.
 
 ```sh
 python3 scripts/install.py --personal --rollback "$HOME/vue-quality-before-upgrade" --backup "$HOME/vue-quality-before-rollback"
@@ -224,9 +224,11 @@ Use one prompt from the table after `$vue-quality`. All 11 guides share [one ent
 
 This [skill package](examples/workflows/evaluation/current/record.json) selected **44/44** intended workflows and earned **88/88** on the fixed regression cases. Each workflow ran once on pinned source from each of IT-Tools, Vue REPL, Nuxt Hacker News and Nuxt UI Dashboard. Two independent model sessions graded each response without seeing its selected route.
 
-In eleven new paired cases, v1.3.0 and v1.2.0 each earned **42/44**. Source alone earned **41/44**. This small comparison gives no reliable basis for claiming an advantage. The two current misses led to [executable checks](examples/workflows/evaluation/followups.spec.js) for an empty parent reset and exact scrolling behavior.
+On eleven additional questions from the [previous run](examples/workflows/evaluation/previous/), v1.3.0 earned **43/44**, v1.2.0 earned **42/44** and source alone earned **40/44**. The revised guidance covered both earlier omissions. The migration answer still missed exact mount and teardown counts. We kept that grade and added a [component test](examples/workflows/evaluation/followups.spec.js) for the missed behavior. This small, familiar set cannot establish a general advantage.
 
-**97 distinct tests passed on each of Node 22 and 24.** These include 54 Node tests, 14 guide tests, 27 fixture tests and two follow-up component tests. Chromium, Firefox and WebKit each ran 27 browser cases plus two HTTP checks. The new runs are separate from the historical 140-case application matrix.
+**98 distinct tests passed on each of Node 22 and 24.** The 54 Node tests and 14 guide tests ran alongside 25 browser fixtures, two HTTP checks and three real component tests. Chromium, Firefox and WebKit each ran all 28 browser cases. The earlier 140-case application matrix is historical.
+
+**31 installation tests passed** on each of Python 3.10, 3.12 and 3.14 on macOS, including the actual manual commands under sh and zsh 5.9. Codex discovery was verified locally. Signed-in Cursor activation and hosted GitHub Actions remain unverified.
 
 [Results and limitations](docs/evaluation.md) · [Reproduce the trials](examples/workflows/evaluation/current/) · [All replay grades](examples/workflows/evaluation/current/replay.json) · [All comparison grades](examples/workflows/evaluation/current/challenge.json)
 

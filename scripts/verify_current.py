@@ -11,6 +11,8 @@ from verify_validation import summarize
 CURRENT = DATA / 'current'
 EVIDENCE = ('plan', 'assignments', 'replay', 'challenge', 'runtime')
 SOURCES = ('scripts/independent.py', 'scripts/current-files.json', 'scripts/v1.2.0-files.json',
+           '.github/workflows/checks.yml', 'scripts/component_sources.py', 'scripts/test_manual.py',
+           'scripts/test_install.py', 'scripts/test_validation.py', 'scripts/check.py',
            'scripts/install.py', 'scripts/package.py', 'scripts/verify_validation.py',
            'scripts/handbook.py', 'scripts/handbook.html', 'examples/workflows/handbook-check.mjs',
            'examples/workflows/evaluation/followups.spec.js',
@@ -23,6 +25,7 @@ SOURCES = ('scripts/independent.py', 'scripts/current-files.json', 'scripts/v1.2
 
 def evidence_hashes():
     paths = [CURRENT / (name + '.json') for name in EVIDENCE]
+    paths.extend(DATA / 'previous' / (name + '.json') for name in (*EVIDENCE, 'skill-files', 'record'))
     paths.extend(ROOT / name for name in SOURCES)
     paths.extend(ROOT / name for name in read(LAB / 'runtime-sources.json')['files'])
     return {path.relative_to(ROOT).as_posix(): digest(path) for path in sorted(set(paths))}
@@ -54,8 +57,14 @@ def check_design(plan):
 
 
 def check_runtime(runtime):
+    install = runtime['installation']
+    require(install['installer'] == 23 and install['manual'] == 8
+            and install['shells'] == ['sh', 'zsh 5.9']
+            and install['system'].startswith('macOS ')
+            and install['python'] == ['3.10.20', '3.12.10', '3.14.0'],
+            'Incomplete installation evidence')
     expected = {'search': 10, 'workflows': 44, 'chromium': 27, 'firefox': 27, 'webkit': 27}
-    expected.update({'extra-' + engine: 2 for engine in ('chromium', 'firefox', 'webkit')})
+    expected.update({'extra-' + engine: 3 for engine in ('chromium', 'firefox', 'webkit')})
     require(set(runtime['runs']) == {'22.24.0', '24.24.0'}, 'Incorrect Node matrix')
     for node, groups in runtime['runs'].items():
         require(set(groups) == set(expected) | {'guides'}, f'Missing runtime group on {node}')
@@ -78,6 +87,15 @@ def verify():
     require(record['files'] == evidence_hashes(), 'Changed current evaluation inputs or results')
     require(re.fullmatch('[a-f0-9]{64}', record['archive']), 'Missing evaluated ZIP hash')
     require(manifest(SKILL) == read(ROOT / 'scripts/current-files.json'), 'Skill differs from trial')
+    archived = DATA / 'previous'
+    prior = read(archived / 'record.json')
+    require(prior['files']['scripts/current-files.json'] == digest(archived / 'skill-files.json'),
+            'Previous installation manifest differs from the original')
+    for name in EVIDENCE:
+        key = (CURRENT / (name + '.json')).relative_to(ROOT).as_posix()
+        require(prior['files'][key] == digest(archived / (name + '.json')), f'Changed archived {name}')
+        if name in ('replay', 'challenge'):
+            require(record['files'][key] != prior['files'][key], f'Reused previous {name} results')
     plan = read(CURRENT / 'plan.json')
     check_design(plan)
     check_runtime(read(CURRENT / 'runtime.json'))

@@ -1,46 +1,62 @@
 # Vue Quality 1.3.0 · Local evaluation
 
-30 December 2026 · [Current package record](../examples/workflows/evaluation/current/record.json) · [Reproduction steps](../examples/workflows/evaluation/current/) · [Earlier builds](#previous-130-candidate--f75ef6f2)
+30 December 2026 · [Current package record](../examples/workflows/evaluation/current/record.json) · [Reproduction steps](../examples/workflows/evaluation/current/) · [Previous run](../examples/workflows/evaluation/previous/) · [Earlier builds](#previous-130-candidate--f75ef6f2)
 
-**The updated skill selected 44/44 intended workflows and earned 88/88 points on the repeated source cases.** The previous build earned 87/88. The updated Vue REPL test answer checks the complete event history of each sibling and a silent parent reset. This is a fixed regression set. The one-point change cannot establish a general effect.
+**All 11 workflows scored 8/8 on four real projects.** The unpacked skill selected the intended guide in 44/44 fresh sessions and earned 88/88 points, matching the [previous local build](../examples/workflows/evaluation/previous/). These are repeated source questions. Runtime tests and editor checks are reported separately.
 
-## Current package · ca81ac2b
+## Current package · eb0ca741
 
-Each workflow ran in four separate sessions on pinned files from [IT-Tools, Vue REPL, Nuxt Hacker News and Nuxt UI Dashboard](../examples/workflows/projects.json). The entry point was available in every session, including the 22 prompts that omitted the skill name. The route is self-reported. Two blinded graders agreed on all 88 criteria and reported no control failures or material flags. [All 44 answers and grades](../examples/workflows/evaluation/current/replay.json)
+Each workflow ran in four separate sessions on pinned files from [IT-Tools, Vue REPL, Nuxt Hacker News and Nuxt UI Dashboard](../examples/workflows/projects.json). Each session received the unpacked skill and selected a workflow from its entry point. Half the prompts omitted the skill name. The route is self-reported. Each response had two blind assessments. Graders agreed on all 88 criteria and reported no control failures or material flags. [All 44 answers and grades](../examples/workflows/evaluation/current/replay.json)
 
-### New comparison across eleven workflows
+### Repeated comparison across eleven workflows
 
-Each row adds one different task using an actual project excerpt. Each condition received the same bytes in a fresh session. The last three columns score answers against four binary criteria per task. The first score column shows the separate four-project replay, with eight criteria per workflow. [Prompts and rubric](../examples/workflows/evaluation/current/plan.json) · [Comparison answers and grades](../examples/workflows/evaluation/current/challenge.json)
+Each row adds one task using an actual project excerpt. The prior run informed the new guidance, so these questions measure regression coverage on familiar material. Each condition received the same bytes in a fresh session. The last three columns score answers against four binary criteria per task. The first score column shows the separate four-project replay, with eight criteria per workflow. [Prompts and rubric](../examples/workflows/evaluation/current/plan.json) · [Comparison answers and grades](../examples/workflows/evaluation/current/challenge.json)
 
-| Workflow | New comparison task | Replay | Source alone | v1.2.0 | v1.3.0 |
+| Workflow | Comparison task | Replay | Source alone | v1.2.0 | v1.3.0 |
 | --- | --- | ---: | ---: | ---: | ---: |
 | Development | IT-Tools debouncer disposal | 8 | 4 | 4 | 4 |
 | Review | Hacker News middleware arguments | 8 | 4 | 4 | 4 |
 | Audit | Dashboard sidebar persistence | 8 | 4 | 4 | 4 |
 | Cleanup | REPL transition class ownership | 8 | 4 | 4 | 4 |
 | Readability | REPL lazy getter access | 8 | 4 | 4 | 4 |
-| Refactoring | IT-Tools copy control | 8 | 4 | 4 | 3 |
-| Modern Vue | Dashboard scrolling by ID | 8 | 3 | 3 | 3 |
-| Testing | REPL sibling model events | 8 | 4 | 4 | 4 |
+| Refactoring | IT-Tools copy control | 8 | 4 | 3 | 4 |
+| Modern Vue | Dashboard scrolling by ID | 8 | 3 | 3 | 4 |
+| Testing | REPL sibling model events | 8 | 3 | 4 | 4 |
 | Defensive controls | Hacker News link and text policy | 8 | 4 | 4 | 4 |
-| Migration | Hacker News slot lifetime | 8 | 3 | 4 | 4 |
-| Teaching | IT-Tools debounce timing | 8 | 3 | 3 | 4 |
-| **Total** | | **88/88** | **41/44** | **42/44** | **42/44** |
+| Migration | Hacker News slot lifetime | 8 | 3 | 4 | 3 |
+| Teaching | IT-Tools debounce timing | 8 | 3 | 4 | 4 |
+| **Total** | | **88/88** | **40/44** | **42/44** | **43/44** |
 
-The two primary graders agreed on **131/132** criterion decisions. A third blind session resolved the remaining disagreement about the unaided toggle event trace. No condition received a confirmed control failure or a material flag. v1.3.0 tied v1.2.0. The one-point difference from source alone provides too little evidence for a claim of superiority.
+The graders agreed on **132/132** criterion decisions across the 33 responses. No condition received a confirmed control failure or a material flag. v1.3.0 scored 43/44, v1.2.0 scored 42/44 and source alone scored 40/44. The small differences on reused questions cannot establish general superiority.
 
-#### Two misses in the current package
+#### One missing assertion in this run
 
-- **B06** tested a user clearing the input and a parent resetting it to a nonempty string. It missed a parent reset to an empty string. In a separate mount of the pinned IT-Tools input and copy helper, the parent reset produced an empty clipboard argument with no model echo. The sibling still copied its own value. A setup-time snapshot incorrectly copied the initial text.
-- **B07** preserved `block: 'nearest'` in the proposed code but omitted that assertion in the test. The original Dashboard inbox missed a same-tick insertion. When the selected ID was removed, cleared and selected again, its stale entry scrolled row 9. Stable keys and a post-render watcher scrolled row 12 with the exact option and produced no call for an absent selection. A variant using `block: 'start'` produced the same target with a different option.
+**B10 · Migration.** The [Hacker News answer](../examples/workflows/evaluation/current/challenge.json) (x24) recommended keeping the conditional wrapper. It specified visible branches and active subscription counts, but omitted cumulative mount and teardown counts. Both graders awarded 3/4. The following control was added after scoring. It exercises the pinned `LoadingWrapper.vue` and a deliberate `v-show` variant. The grade and evaluated skill files are unchanged.
 
-The [two follow-up tests](../examples/workflows/evaluation/followups.spec.js) use real component sources with controlled doubles, including the clipboard and scroll method. They check arguments, ordering and state. Native clipboard permissions and physical scroll distances are outside their scope. No answers or scores were replaced.
+| Loading sequence | Visible in both | Conditional child mounts / unmounts | Always-mounted child mounts / unmounts |
+| --- | --- | --- | --- |
+| Initially true | Spinner | 0 / 0 | 1 / 0 |
+| False | Slot | 1 / 0 | 1 / 0 |
+| True again | Spinner | 1 / 1 | 1 / 0 |
+| False again | Slot | 2 / 1 | 1 / 0 |
+| Wrapper removed | Neither | 2 / 2 | 1 / 1 |
+
+The browser check also counts spinner hooks. The hidden slot starts work during initial loading and retains the same child on reload. Preserve conditional rendering unless the team explicitly accepts that change. To roll back, restore the original template and check the same sequence.
+
+#### Two regressions from the previous build
+
+The [archived comparison](../examples/workflows/evaluation/previous/challenge.json) scored 42/44 for `ca81ac2b`. Both omissions informed the current guidance. The [automated component tests](../examples/workflows/evaluation/followups.spec.js) run separately from the answer grading.
+
+- **B06 · Refactoring.** The earlier answer cleared the field from the child. The new answer (x13) edits it and then resets it to an empty string from the parent. It checks all four clipboard writes, event history, feedback and sibling independence. In the mounted IT-Tools control the parent reset produced an empty clipboard argument without an extra model event. A deliberate setup-time snapshot copied the initial text.
+- **B07 · Modern Vue.** The earlier answer preserved the scroll alignment in code but left it out of the assertion. The new answer (x01) checks exactly one call on the selected row with only `{ block: 'nearest' }` after rendering. In the Dashboard mount, stable keys and a post-render watcher handled same-tick insertion and missing selections. A deliberate `block: 'start'` variant reached the right row with the wrong option.
+
+The mounts use real component sources with test doubles for dependencies such as clipboard access and the scroll method. They check arguments, ordering and state. Native clipboard permissions and physical scroll distances are outside their scope.
 
 The comparison is small and the prompts target changes made in this version. Responders and graders were separate sessions from the same model environment. A perfect result on a short checklist can hide omissions outside the rubric. These runs used the unpacked skill files explicitly. They do not measure automatic activation. The [method](../examples/workflows/evaluation/current/) documents the limits of session isolation and the use of historical package metadata in the replay.
 
 ### Executable checks on this build
 
-The [current runtime record](../examples/workflows/evaluation/current/runtime.json) covers **97 distinct tests per Node version** on macOS with Node 22.24.0 and 24.24.0. All passed with zero skips.
+The [current runtime record](../examples/workflows/evaluation/current/runtime.json) covers **98 distinct tests per Node version** on macOS with Node 22.24.0 and 24.24.0. All passed with zero skips.
 
 | Suite | Count | What ran |
 | --- | ---: | --- |
@@ -48,16 +64,18 @@ The [current runtime record](../examples/workflows/evaluation/current/runtime.js
 | Workflow tests | 44 | Compiler differences, state, profile resolution, Yarn Classic and Berry |
 | Guide examples | 14 | Tests of extracted snippets plus typed injection, scope disposal, computed stability, array depth and deferred Teleport |
 | Vue and Nuxt fixtures | 27 | 25 browser cases and two HTTP checks repeated on Chromium, Firefox and WebKit |
-| Follow-up mounts | 2 | Pinned IT-Tools and Dashboard component checks in all three engines |
-| **Distinct total** | **97** | Each test counted once per Node version |
+| Follow-up mounts | 3 | Pinned IT-Tools, Hacker News and Dashboard component checks in all three engines |
+| **Distinct total** | **98** | Each test counted once per Node version |
 
 The type check passed, the wrong prop type and duplicate event both failed as expected, and the restored test passed. Both Nuxt 3 and Nuxt 4 fixtures built on each Node version. On Node 24 the two pinned Vue Router exercises reproduced the earlier query and vector output byte for byte. The full historical 140-case application matrix below was not rerun.
 
 ### Installation, discovery and documentation
 
-- All 23 installer and four README-based manual tests passed on Python 3.10.20, 3.12.10 and 3.14.0 on macOS. Isolated upgrades from v1.2.0 and the earlier v1.3.0 build restored the original trees exactly. Missing or modified packages require attention even when a version number matches.
+- All 23 installer tests and eight manual installation tests passed on Python 3.10.20, 3.12.10 and 3.14.0 on macOS 27.2.1. The manual tests run the README block in both sh and zsh 5.9, with spaces in the paths. The original loop used zsh’s special `path` array and broke command lookup. Both shells now verify successful extraction, checksum rejection, collision handling and existing-copy protection.
+- Isolated upgrade, rollback and restore exercises with v1.2.0 and both previous v1.3.0 builds restored the original trees exactly. Missing or modified packages require attention even when a version number matches.
 - Codex CLI 0.166.0 discovered the isolated project and personal copies. The custom-home probe checked removal, empty-scope restore, nested projects and conflicts. The local Skills CLI 1.7.4 installed identical files under `.agents/skills` for both Codex and Cursor.
 - The 20-page PDF was visually inspected. The automated test fills all 84 radio groups, saves a copy, then reads each value and appearance state. The offline handbook passed search, filters, hash navigation, small-screen layout and automated accessibility checks on Chromium.
+- The [CI definition](../.github/workflows/checks.yml) now runs the manual block on macOS and the three component regressions across both Node versions and all three browser engines. The [archive](../examples/workflows/evaluation/previous/) retains the earlier v1.3.0 results and the [historical build instructions](../examples/workflows/evaluation/README.md) identify the exact base for the older patches. Both reconstruction paths ran locally under sh and zsh.
 - GitHub Actions, live publication, automatic selection across arbitrary requests and signed-in Cursor activation remain unverified.
 
 ---
@@ -122,7 +140,7 @@ These are independent sessions of the same model family. Graders can share blind
 
 - The first pass routed a literal label policy to review. Its content earned both points. One teaching answer omitted a transfer exercise's expected result. The revised entry point covers both decisions.
 - Both earlier full passes preserved the Dashboard filter but omitted a check that distinguishes trimming from the original behavior. The [updated readability guide](../skills/vue-quality/references/readable/guide.md) asks for a distinguishing input. The [rerun](../examples/workflows/evaluation/readability.json) compared `ADA` and ` ADA `. The built Dashboard check also distinguishes `LARBISH` and ` LARBISH `, then clears the query.
-- Only that guide changed after the second full pass. The other 60 files matched by digest, including the entry point. The targeted result stays separate. The subsequent full replay above includes all 44 tasks. Both [earlier builds can be reconstructed](../examples/workflows/evaluation/README.md#independent-release-evaluation) from the packaged source.
+- Only that guide changed after the second full pass. The other 60 files matched by digest, including the entry point. The targeted result stays separate. The subsequent full replay above includes all 44 tasks. Both [earlier builds can be reconstructed](../examples/workflows/evaluation/README.md#earlier-independent-evaluation) from the original base at commit `ce903ac`. The current ZIP contains different skill files.
 
 ### How the two earlier passes were assessed
 
@@ -177,4 +195,4 @@ The Dashboard build used Nuxt 4.7.1. The historical Hacker News rehearsal starte
 - Skills CLI 1.7.4 copied the local skill into the shared project folder for both Codex and Cursor. Manual ZIP extraction matched the source and Codex discovered it. The Cursor plugin contents and dedicated folder were checked locally. A signed-in Cursor session remains untested.
 - The earlier checks validated the workbook, 78 rules, packaged references, file inventory, installer behavior and recorded results. The [independent verifier](../scripts/verify_validation.py) checks paired packets, assignment order, grader labels, score integrity, controls and runtime sources. The [release verifier](../scripts/verify_results.py) checks file identity, coverage, grade fields and totals offline. It cannot authenticate judgment or rerun model sessions.
 - Local maintenance thresholds require at least 42 intended routes, 84 criteria overall, six per workflow, 55 transfer points and no material flags for the candidate. These are engineering choices for this fixed set, made after seeing initial routing and before the independent scores. They have no statistical calibration.
-- The [CI definition](../.github/workflows/checks.yml) covers self-contained suites. Upstream project tests and model trials are opt-in. The hosted jobs, draft workflow and GitHub release have not run for this candidate.
+- At the time of this earlier run, CI covered self-contained suites. The [updated definition](../.github/workflows/checks.yml) also covers three upstream component tests. Full upstream builds and model trials remain opt-in. The hosted jobs, draft workflow and GitHub release have not run for this candidate.

@@ -46,7 +46,7 @@ After installing the behavior lab and Chromium, run `node examples/workflows/han
 
 The handbook supplies the workbook rules. The examples and layout come from `scripts/topics.json` and `docs/decisions.md`. After changing those inputs, run `python scripts/workbook.py`, inspect the form and rerun the checks. Source-only review and audit have separate wording for M29 and M30.
 
-Use the [independent evaluation protocol](examples/workflows/evaluation/validation/) to regenerate the source packets, anonymous assignments, blinded reviews and executable controls. Offline verification checks record consistency. Keep model trials and execution of upstream source opt-in.
+Use the [independent evaluation protocol](examples/workflows/evaluation/current/) to regenerate the source packets, anonymous assignments, blinded reviews and executable controls. Offline verification checks record consistency. Keep model trials and full upstream application builds opt-in. The [CI component tests](examples/workflows/evaluation/current/#run-the-component-tests) use pinned IT-Tools, Hacker News and Dashboard sources with local test doubles. Review changes to these source pins before running them.
 
 The results verifier pairs evidence with the current files in `scripts/current-files.json` and the [new trial](examples/workflows/evaluation/current/). The earlier manifest in `examples/workflows/evaluation/skill-files.json` stays frozen for the prior build. When changing a skill, record the changed cases and the new artifact digests alongside a new evaluation. Keep earlier results available with their scope and limitations. Avoid updating a hash alone to claim an old result for a new build.
 

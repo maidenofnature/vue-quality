@@ -43,24 +43,24 @@
         "todo": 0
       },
       "extra-chromium": {
-        "tests": 2,
-        "pass": 2,
+        "tests": 3,
+        "pass": 3,
         "fail": 0,
         "cancelled": 0,
         "skipped": 0,
         "todo": 0
       },
       "extra-firefox": {
-        "tests": 2,
-        "pass": 2,
+        "tests": 3,
+        "pass": 3,
         "fail": 0,
         "cancelled": 0,
         "skipped": 0,
         "todo": 0
       },
       "extra-webkit": {
-        "tests": 2,
-        "pass": 2,
+        "tests": 3,
+        "pass": 3,
         "fail": 0,
         "cancelled": 0,
         "skipped": 0,
@@ -115,24 +115,24 @@
         "todo": 0
       },
       "extra-chromium": {
-        "tests": 2,
-        "pass": 2,
+        "tests": 3,
+        "pass": 3,
         "fail": 0,
         "cancelled": 0,
         "skipped": 0,
         "todo": 0
       },
       "extra-firefox": {
-        "tests": 2,
-        "pass": 2,
+        "tests": 3,
+        "pass": 3,
         "fail": 0,
         "cancelled": 0,
         "skipped": 0,
         "todo": 0
       },
       "extra-webkit": {
-        "tests": 2,
-        "pass": 2,
+        "tests": 3,
+        "pass": 3,
         "fail": 0,
         "cancelled": 0,
         "skipped": 0,
@@ -236,7 +236,8 @@
     ],
     "followups": [
       "B06 controlled parent resets to empty without sibling or notification effects",
-      "B07 select an inserted row after patch, verify the target and scroll options"
+      "B07 select an inserted row after patch, verify the target and scroll options",
+      "B10 hidden slots keep working despite identical visible branches"
     ]
   },
   "http_only_per_engine": 2,
@@ -247,6 +248,11 @@
       "3.14.0"
     ],
     "installer": 23,
-    "manual": 4
+    "manual": 8,
+    "shells": [
+      "sh",
+      "zsh 5.9"
+    ],
+    "system": "macOS 27.2.1"
   }
 }

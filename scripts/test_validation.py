@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from independent import LAB, read, response, save
+from independent import DATA, LAB, blind, collect, finish, read, replay, response, save
 from verify_validation import check_vectors, recorded_sources, resolved, summarize
 from verify_current import CURRENT, check_design, check_runtime
 
@@ -40,6 +40,18 @@ class ValidationTest(unittest.TestCase):
                    if p.name == 'vector-results.json' else read(p)):
             with self.assertRaisesRegex(ValueError, 'Fault evidence'):
                 check_vectors()
+
+    def test_replay_rejects_an_earlier_package_before_creating_sessions(self):
+        for old in (DATA / 'skill-files.json', DATA / 'previous/skill-files.json'):
+            with self.subTest(package=old.parent.name), tempfile.TemporaryDirectory() as tmp:
+                work = Path(tmp)
+                with patch('independent.manifest', return_value=read(old)):
+                    with self.assertRaisesRegex(ValueError, 'current skill'):
+                        replay(work)
+                    for stage in (blind, collect, finish):
+                        with self.subTest(stage=stage.__name__), self.assertRaisesRegex(ValueError, 'current skill'):
+                            stage(work, 'replay')
+                self.assertEqual(list(work.iterdir()), [])
 
     def test_bad_session_set(self):
         rows = read(LAB / 'replay.json')
@@ -124,6 +136,14 @@ class ValidationTest(unittest.TestCase):
         data['runs']['22.24.0']['firefox']['skipped'] = 1
         with self.assertRaisesRegex(ValueError, 'Incomplete firefox'):
             check_runtime(data)
+
+    def test_reject_incomplete_manual_installation_record(self):
+        for key, value in (('shells', ['sh']), ('manual', 4)):
+            with self.subTest(key=key):
+                data = read(CURRENT / 'runtime.json')
+                data['installation'][key] = value
+                with self.assertRaisesRegex(ValueError, 'Incomplete installation'):
+                    check_runtime(data)
 
     def test_control_failure_rejects_high_score(self):
         rows = read(LAB / 'replay.json')

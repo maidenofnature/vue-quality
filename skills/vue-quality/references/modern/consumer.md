@@ -21,3 +21,7 @@ Vue 3.4+ can avoid notifying consumers when a computed value stays equal. A fres
 For a getter reading an array, distinguish replacement, push and a nested edit. On Vue 3.5+ `deep: 1` observes the first two. Earlier versions can watch a shallow copy for structural changes or use a broader deep watcher when nested changes matter. If nested edits must trigger work, track the specific fields. Avoid passing a reactive array directly when the owner can replace it.
 
 Check refs inside a loop after reordering and disposal. Use a function ref keyed by record when order matters. For multiple hydrated Vue apps, assign distinct `app.config.idPrefix` values per app on 3.5+ and keep each prefix identical on server and client. [Application configuration](https://vuejs.org/api/application.html#app-config-idprefix)
+
+## Keep the full effect contract when modernizing DOM access
+
+Start with items a and b. Insert c ahead of b and select c in the same tick. After rendering, assert on the actual node for c and compare the complete scroll argument list, including any alignment or behavior options. Clear selection, remove c, then select its missing ID. No node should receive another call. Replace c and verify a new selection targets its new element. As a sensitivity check, change one option while keeping the receiver correct. This check must fail. A spy proves call arguments. Use a real viewport for layout and visibility.

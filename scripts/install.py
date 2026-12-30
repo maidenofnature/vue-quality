@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'skills/vue-quality'
 MANIFEST = ROOT / 'scripts/current-files.json'
 BASELINE = ROOT / 'examples/workflows/evaluation/skill-files.json'
+PRIOR = ROOT / 'examples/workflows/evaluation/previous/skill-files.json'
 OLD = ROOT / 'scripts/v1.2.0-files.json'
 NAMES = ('.agents', '.codex', '.cursor')
 
@@ -38,7 +39,8 @@ def inspect(root):
     version = match[1] if match else 'unknown'
     if not re.search(r'^name: vue-quality$', entry, re.M):
         return 'damaged', version
-    for status, path in [('current', MANIFEST), ('previous', OLD), ('previous', BASELINE)]:
+    for status, path in [('current', MANIFEST), ('previous', OLD), ('previous', BASELINE),
+                         ('previous', PRIOR)]:
         expected = json.loads(path.read_text(encoding='utf-8'))
         if observed == expected:
             return status, version

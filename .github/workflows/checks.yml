@@ -25,8 +25,11 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: ${{ matrix.python }}
+      - name: Require macOS zsh coverage
+        if: runner.os == 'macOS'
+        run: zsh --version
       - run: python scripts/test_install.py
-      - run: python scripts/test_manual.py
+      - run: python scripts/test_manual.py -v
 
   verify:
     name: Skill and Vue tests (Node ${{ matrix.node }})
@@ -82,9 +85,15 @@ jobs:
             npm ci --prefix "$app" --ignore-scripts --no-audit --no-fund
             npm run build --prefix "$app"
           done
-      - name: Check component behavior and both Nuxt versions
+      - name: Fetch pinned public component sources without checking them out
+        run: |
+          python scripts/component_sources.py "$RUNNER_TEMP/vue-quality-projects"
+      - name: Check component behavior, both Nuxt versions and upstream regressions
+        env:
+          VQ_PROJECTS: ${{ runner.temp }}/vue-quality-projects
         run: |
           for browser in chromium firefox webkit
           do
             BROWSER="$browser" node --test --test-concurrency=1 examples/workflows/browser.spec.js examples/workflows/nuxt.spec.js examples/workflows/nuxt3.spec.js
+            BROWSER="$browser" node --test examples/workflows/evaluation/followups.spec.js
           done

@@ -2,7 +2,7 @@
 
 For the revised v1.3.0 ZIP, start with the [current evaluation](current/). The project pins below are shared. The earlier trials and reconstruction patches refer to the prior candidate at commit `ce903ac`.
 
-Start with the [final ZIP evaluation](validation/). It covers all 44 sessions again, a separate 36-session comparison and machine-checked test design. The earlier trials below have different build identities and scoring protocols.
+The [archived ca81ac2b run](previous/) has its own source revision. The [f75ef6f2 evaluation](validation/) covers 44 sessions, a separate 36-session comparison and machine-checked test design. The earlier trials below have different build identities and scoring protocols.
 
 The [results](../../../docs/evaluation.md) separate source decisions and executable behavior. Agent responses are evidence to assess, never executable input.
 
@@ -17,7 +17,7 @@ Use disposable clones on a machine with Git, Python 3.12 and Node 22 or 24. Acqu
 | hackernews | [Nuxt Hacker News](https://github.com/nuxt/hackernews/tree/c2454270057f71fe93c6a12b8a7139d5d29f676d) | Git source. Trial metadata recorded Vue 3.5.46. |
 | dashboard | [Nuxt UI Dashboard](https://github.com/nuxt-ui-templates/dashboard/tree/94021e427dacfcc0e7650e0f56a93962c996dd59) | Git source for selected components. The optional application test also requires a production build. |
 
-Check out each pin with `git checkout --detach <commit>` in its disposable clone. The optional `VQ_DASHBOARD` can point at a separate local dashboard checkout. Inspect the upstream configuration and use trusted, isolated dependency installs for IT-Tools and REPL with their pinned package managers and frozen locks. The project tests execute selected upstream source. Keep them outside default CI. The normal [behavior lab](../README.md) runs without these checkouts.
+Check out each pin with `git checkout --detach <commit>` in its disposable clone. The optional `VQ_DASHBOARD` can point at a separate local dashboard checkout. Inspect the upstream configuration and use trusted, isolated dependency installs for IT-Tools and REPL with their pinned package managers and frozen locks. The full project builds below remain opt-in. The [behavior lab](../README.md) uses local fixtures. CI also fetches the three pinned repositories needed for the [component checks](current/#run-the-component-tests) and mounts the selected components in isolated browser contexts.
 
 ## Run the application checks
 
@@ -62,7 +62,21 @@ Use steps 1–2 of the historical trial for **both** builds, with a new session 
 
 The earlier ZIP (SHA-256 prefix `f75ef6f2`) differs from the second full build in the readability guide alone. Repeat each project's case 05 in a new session. Have a separate grader score them with the same rubric and no build label. Save the [four responses](readability.json) separately. Keep the two full passes unchanged.
 
-To reconstruct a historical build, run these commands from the original source at `ce903ac`. The [first pass](trial.patch) and [second pass](independent.patch) deltas each start from the final source. Apply each separately in an empty scratch copy. These restore earlier wording for evaluation only. The [release record](release.json) includes the old hashes and the changed paths.
+### Select the historical source
+
+Both patches require **commit `ce903aca52708e32cd47f8781e5f48ce06dae292`** (skill ZIP prefix `f75ef6f2`). In a Git clone containing that commit, extract its exact files into a fresh directory. This leaves your current checkout untouched.
+
+```sh
+base=ce903aca52708e32cd47f8781e5f48ce06dae292
+history_dir="$(mktemp -d)" || exit 1
+git archive --format=tar --output="$history_dir/base.tar" "$base" || exit 1
+mkdir "$history_dir/source" && tar -xf "$history_dir/base.tar" -C "$history_dir/source" || exit 1
+cd "$history_dir/source" || exit 1
+```
+
+If Git cannot find that commit, use the retained source archive from that commit or obtain a checkout with the full history. A source ZIP alone has no Git history. For the latest package follow the [current procedure](current/) instead.
+
+Run the next block from that historical source root only. The [first pass](trial.patch) and [second pass](independent.patch) deltas both start from this same historical base. Apply each separately in an empty scratch copy. These restore earlier wording for evaluation only. The [release record](release.json) includes the old hashes and the changed paths.
 
 ```sh
 set -e

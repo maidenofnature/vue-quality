@@ -1,5 +1,7 @@
 # Vue 3 · Refactoring
 
+For controlled inputs, build parity cases by writer and value. Exercise a child edit and a parent-driven reset to the empty string on the same mounted instance. Include a nonempty replacement and an untouched sibling. Clearing the child by typing does not exercise the parent path. After each render assert the exact argument sent to the next consumer, the emitted argument lists and which instance shows feedback. A parent reset must not echo an edit unless the public contract explicitly requires it.
+
 For a file move, cycle or public package extraction, use [Extract a calculation without sharing a draft](extract.md).
 
 When a responsibility changes location, compare [both trees and the old public entry](../inventory.md) before and after. Keep a bridge for supported consumers and state the exit criterion.

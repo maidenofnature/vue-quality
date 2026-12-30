@@ -1,5 +1,7 @@
 # Vue 3 · Modern Vue
 
+For an imperative effect, verify both the target and the exact options of the original call. A visible result alone can hide a changed alignment or extra call. For example, when a list uses scrollIntoView with nearest alignment, assert one call on the selected element with exactly `{ block: 'nearest' }` after the DOM patch. A check of the row ID alone misses a change to the default alignment. For a changing list, replace and select in one tick, clear selection, remove the row and verify an absent ID cannot scroll another element. Use stable keys and per-instance identity lookup. Never rely on loop ref order.
+
 For aliases, hoisting or a library distribution use [Consumer compatibility decisions](consumer.md).
 
 For a workspace record compiler, client, server and consumer versions per target. A matching lock and installed copy can still fall outside the declared range. Check all three before approving a feature.

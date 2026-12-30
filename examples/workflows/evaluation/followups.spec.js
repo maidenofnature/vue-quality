@@ -1,4 +1,4 @@
-// Opt-in mounts of reviewed public revisions. No package installation or agent answers as code.
+// Offline mounts of reviewed public revisions. No package installation or agent answers as code.
 import { after, before, test } from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
@@ -149,4 +149,59 @@ test('B07 select an inserted row after patch, verify the target and scroll optio
     const absent = index === 0 ? [['9', { block: 'nearest' }]] : []
     assert.deepEqual(trace, { inserted, absent })
   }
+})
+
+test('B10 hidden slots keep working despite identical visible branches', async t => {
+  const page = await open(t)
+  const wrapper = source('hackernews', 'app/components/LoadingWrapper.vue')
+  const shown = change(change(wrapper, 'v-if="loading"', 'v-show="loading"'),
+    '<slot v-else />', '<div v-show="!loading"><slot /></div>')
+  await page.addScriptTag({ content: `
+    const { h, ref, onMounted, onUnmounted, nextTick } = Vue
+    const require = id => ({ vue: Vue })[id]
+    const variants = [${component('LoadingWrapper', wrapper)}, ${component('AlwaysMounted', shown)}]
+    window.loadingTrace = async index => {
+      const loading = ref(true)
+      const counts = { spinner: [0, 0], child: [0, 0] }
+      const probe = name => ({
+        setup() {
+          onMounted(() => counts[name][0]++)
+          onUnmounted(() => counts[name][1]++)
+          return () => h('span', name)
+        }
+      })
+      const Child = probe('child')
+      const app = Vue.createApp(() => h(variants[index], { loading: loading.value },
+        { default: () => h(Child) }))
+      app.component('LoadSpinner', probe('spinner'))
+      const trace = []
+      const record = () => {
+        const visible = [...document.querySelectorAll('#root span')]
+          .filter(node => node.getClientRects().length).map(node => node.textContent)
+        trace.push([visible, ...counts.spinner, ...counts.child])
+      }
+      app.mount('#root')
+      try {
+        record()
+        for (const value of [false, true, false]) {
+          loading.value = value
+          await nextTick()
+          record()
+        }
+      } finally {
+        app.unmount()
+      }
+      record()
+      return trace
+    }
+  ` })
+  // Visible branch, cumulative spinner mounts/unmounts, cumulative slot mounts/unmounts.
+  assert.deepEqual(await page.evaluate(() => window.loadingTrace(0)), [
+    [['spinner'], 1, 0, 0, 0], [['child'], 1, 1, 1, 0],
+    [['spinner'], 2, 1, 1, 1], [['child'], 2, 2, 2, 1], [[], 2, 2, 2, 2]
+  ])
+  assert.deepEqual(await page.evaluate(() => window.loadingTrace(1)), [
+    [['spinner'], 1, 0, 1, 0], [['child'], 1, 0, 1, 0],
+    [['spinner'], 1, 0, 1, 0], [['child'], 1, 0, 1, 0], [[], 1, 1, 1, 1]
+  ])
 })

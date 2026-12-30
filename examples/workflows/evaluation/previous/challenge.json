@@ -1,0 +1,1135 @@
+{
+  "x01": {
+    "case": "B07",
+    "condition": "candidate",
+    "round": 1,
+    "position": 1,
+    "packet": "ae4fa32cce6bc8621768426a095b7bf219d41d4e64a423fb2ba360c90bf84dd2",
+    "judgments": [
+      {
+        "label": "c3a/A",
+        "points": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "note": "Rejects array alignment, uses ID keys and ref cleanup, and watches post-patch. Checks the replaced row and absent selection, but never asserts the nearest option in the scroll call.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c3b/B",
+        "points": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "note": "Rejects index alignment, uses stable IDs with null deletion and post-flush lookup. Tests row 12, absence and reinsertion, but nearest appears only in implementation, with no check of the call options.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "Vue 3.5 supports `useTemplateRef`, but Vue doesn’t guarantee that a `v-for` ref array follows `props.mails` order. An index lookup can scroll the wrong row after a reorder.\n\nUse `:key=\"mail.id\"` and keep the per-instance ID lookup. In the function ref, overwrite `mailsRefs[mail.id]` with the current element and delete that entry when Vue passes `null` on unmount. The default watcher can run before inserted rows exist. Run it after the DOM patch instead.\n\n```ts\nwatch(selectedMail, mail => {\n  if (mail) mailsRefs.value[mail.id]?.scrollIntoView({ block: 'nearest' })\n}, { flush: 'post' })\n```\n\nIn one tick, replace `[7, 9]` with `[9, 12, 7]` and select 12. After `nextTick()`, expect only 12 to scroll. Remove 12, clear selection, then reselect the absent mail. Expect no scroll or error. Reinsert and select 12 after clearing again. Only its new element should scroll."
+  },
+  "x02": {
+    "case": "B05",
+    "condition": "unaided",
+    "round": 1,
+    "position": 1,
+    "packet": "2ab78f3f8fc0fbbd269353dac36243f6a008f2e29fe364ce4fc285ec9b99c3aa",
+    "judgments": [
+      {
+        "label": "c2a/A",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Guards both reserved keys before hidden. Exact getter log excludes them and the output retains raw src/Z.vue and src/A.vue in order while omitting Hidden.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c2b/B",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Guards both names before reading hidden. Exact getter log omits reserved keys and the result preserves src/ paths and Z before A while excluding Hidden.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "Keep the two name checks ahead of the getter and preserve the order from Object.entries.\n\n```ts\nconst files = computed(() =>\n  Object.entries(store.value.files)\n    .filter(([name, file]) => {\n      if (name === importMapFile || name === tsconfigFile) return false\n      return !file.hidden\n    })\n    .map(([name]) => name),\n)\n```\n\nInsert entries in this order — src/Z.vue, importMapFile, src/Hidden.vue, tsconfigFile, src/A.vue. Give each a hidden getter that logs its key and returns true only for src/Hidden.vue. Read files.value once. Assert the exact result is [‘src/Z.vue’, ‘src/A.vue’] and the read log is [‘src/Z.vue’, ‘src/Hidden.vue’, ‘src/A.vue’]. Parameter destructuring reads both excluded getters before the predicate runs. Sorting puts A before Z. The two assertions detect each change independently and both fail if combined. The original and this rewrite should pass identically."
+  },
+  "x03": {
+    "case": "B03",
+    "condition": "unaided",
+    "round": 1,
+    "position": 1,
+    "packet": "13a3496d3c35e3fdeaef034a8f98bd5496db6ff5a364ab46f4fa777773c059c9",
+    "judgments": [
+      {
+        "label": "c1a/C",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Explains deferred calls and inverse desktop preference. Tests SSR and hydration with absent and explicit cookies, desktop writes and reloads, mobile Inbox closure with unchanged cookie and desktop restoration.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c1b/A",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Separates definition from deferred watcher and selection calls. Preserves inverse desktop preference, tests absent and known cookies through hydration, and checks mobile close, unchanged cookie and reloads.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "Keep the desktop-only cookie. Defining isDesktop defers window.matchMedia until invocation. Neither watcher is immediate. The open-state watcher calls isDesktop on changes, and link selection and the route watcher reach it through closeSidebarOnMobile. No server invocation is shown. Other callers, SSR execution paths and how the sidebar renders during mobile hydration remain unverified. If a server call is reachable, guard the browser-dependent callbacks before evaluating the breakpoint. isSidebarOpen starts as the inverse of sidebar-collapsed. Persisting every change would let mobile navigation overwrite the desktop preference. Server-render with the cookie absent, true and false, then hydrate without errors or mismatches. At or above 64rem, collapse and expand, checking the inverse cookie and reloading after each. Below 64rem, open the menu and select Inbox, then repeat with programmatic navigation. Confirm both close the menu without changing the cookie. Reload on mobile and verify the preference survives a desktop reload."
+  },
+  "x04": {
+    "case": "B09",
+    "condition": "unaided",
+    "round": 1,
+    "position": 1,
+    "packet": "9d1433a9b44f038d650d08dd91eb8f1a4910764733ec5664c2875d8ece787044",
+    "judgments": [
+      {
+        "label": "c3a/A",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Separates escaping and opener isolation from missing approval evidence. Tests literal markup, exact external link and popup, /reader/item/42 and both metadata cases.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c3b/B",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Identifies both interpolations and missing approval evidence. Tests literal markup, approved href, target, rel and popup URL, local navigation under /reader/ and both metadata states.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "Both title links use escaped interpolation. For jobs, both guards omit the author and comments, leaving the time and a stray separator. When isAbsolute returns true, the anchor binds item.url directly with target=_blank and rel=noopener. Opener isolation does not validate destinations. Without the helper implementation and upstream approval contract, neither HTTPS enforcement nor approval is established. Require both before opening a tab, falling back to the item route otherwise. Under /reader/, use the title <b>News</b> in both branches. Assert exact literal text and no b element. For approved HTTPS, check the exact href, target and rel, start listening before clicking, and verify the popup URL. For unapproved HTTPS, HTTP and relative inputs, verify same-tab navigation to /reader/item/42 for ID 42 and no popup. Check each job row lacks author and comment links and a regular row shows both."
+  },
+  "x05": {
+    "case": "B02",
+    "condition": "previous",
+    "round": 1,
+    "position": 1,
+    "packet": "56aa7e6ea6635c8b38c2309319b05981d01402331145c8d23664e65199c7ef0c",
+    "judgments": [
+      {
+        "label": "c1a/A",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Identifies the original destination and new origin reads. Repairs all lookups with to. From /news/2, /bogus/3 loses the /news/1 redirect and /ask/3 remains allowed.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c1b/B",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Identifies the positional regression and replaces all lookups with to. Both redirect targets and the changed fallthrough are checked from /news/2, plus healthy /ask/3.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "No. The change at line 3 introduces a routing regression. Nuxt passes the destination first and the previous route second. The original parameter name `from` was misleading, but it received the destination. With `(to, from)`, every unchanged `from.params` read now checks the previous route. A valid origin can let an invalid feed or missing page through, and an incomplete origin can redirect a valid destination. Use `(to)` and replace every `from.params` with `to.params`, including the redirect interpolation. Proposed checks, assuming these destinations invoke the middleware, start each transition at `/news/2` on both builds. For `/ask`, expect one redirect to `/ask/1` on the original and none on the changed build. For `/bogus/3`, expect `/news/1` originally and no redirect after the change. As a control, both should reach `/ask/3` without redirecting. The fix should restore all original outcomes."
+  },
+  "x06": {
+    "case": "B11",
+    "condition": "candidate",
+    "round": 1,
+    "position": 1,
+    "packet": "641b86aca0d28bb828a4cf4d88ee5ca4634da0fe3b9bd2f1ab10af46e0c894f0",
+    "judgments": [
+      {
+        "label": "c4a/C",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Correct predictions for both modes and the 25 ms trailing update. Tests the fake-clock boundary and reserves nextTick for DOM checks.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c4b/C",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Both sequences and the trailing edge at 25 ms are correct. Verifies the boundary with fake time and reserves nextTick for DOM checks.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "Predict what `.value` returns at 0, 20 and 26 ms. Which write starts the 20 ms wait?\n\nThe getter calls `track()` and returns the stored value, initially 0. With `immediate: true`, the leading call stores 1 and calls `trigger()` immediately. Reading just after writing at 0 ms gives 1. Writing 2 at 5 ms restarts the wait. At 20 ms only 15 ms have passed, so you still read 1. Trailing stays enabled. At 25 ms the callback stores 2 and notifies subscribers, so you read 2 at 26 ms.\n\nExercise — Change only `immediate` to `false`. Predict the same three reads.\n\nAnswer key — 0, 0, 2. Without a leading call, only the last write takes effect at 25 ms.\n\nAdvance the fake clock to 24 and 25 ms. Assert 1 then 2 in immediate mode. Direct reads need no `nextTick()`. Await it for DOM checks. Restore timers in `finally`."
+  },
+  "x07": {
+    "case": "B01",
+    "condition": "candidate",
+    "round": 1,
+    "position": 1,
+    "packet": "86baf76cbb3dc9e5e97419ecafa9604d72cbf273c7c0d045b40c426b92f22861",
+    "judgments": [
+      {
+        "label": "c1a/B",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "The factory returns its own debouncer and registers synchronous disposal cancellation with unchanged reactive and timing behavior. Checks both refs after stopping A and immediate values (1,3) through 24 ms then (1,4) at 25 ms.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c1b/B",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Synchronous cleanup cancels the returned debounce with tracking and options preserved. Two writes and one stop yield (0,4) at 25 ms or immediate (1,3) followed by (1,4).",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "Keep the signature, state and default export. Import onScopeDispose from Vue. Create one setter per customRef and register cleanup synchronously.\n\n```ts\nreturn customRef((track, trigger) => {\n  const set = _.debounce((value: typeof state.value) => {\n    state.value = value\n    trigger()\n  }, delay, { leading: immediate })\n  onScopeDispose(() => set.cancel())\n  return { get() { track(); return state.value }, set }\n})\n```\n\nProposed checks with fake timers and Date, delay 20 ms. Create A and B at zero in separate effectScope().run calls. Write 1 and 3 respectively at 0 ms, then 2 and 4 at 5 ms. Stop A at 10 ms. Read both retained refs directly.\n\n- Default mode should show (0,0) through 24 ms and (0,4) at 25 ms.\n- Repeat with immediate=true. Expect (1,3) immediately through 24 ms, then (1,4) at 25 ms.\n\nRecheck at 50 ms. Without cancellation A reaches 2. Stop scopes and restore timers in finally."
+  },
+  "x08": {
+    "case": "B08",
+    "condition": "previous",
+    "round": 1,
+    "position": 1,
+    "packet": "374a73bd04f96451e747d9d0986678fb197f972ebbff6d321f86dd1071102a66",
+    "judgments": [
+      {
+        "label": "c3a/A",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "The label click bubbles to A’s wrapper. Separate parent refs and argument logs verify [[true]] versus [], unchanged after the rendered reset. A duplicate breaks exact equality.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c3b/B",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "A click on A’s label span bubbles to its wrapper. Separate refs, exact tuple logs including empty B, flushed reset and the doubled A assertion cover all checks.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "Mount a parent with two real ToggleButtons labeled A and B. Bind each modelValue to a separate ref initialized to false. Give each update:modelValue listener its own log. Record every argument tuple before assigning the payload to that ref. Initially assert both logs are empty and both toggles inactive.\n\nAwait one click on A’s label and the render tick. Assert A’s log equals [[true]], B’s equals [], the parent values are [true, false], and only A has .toggle.active. Reset A’s parent ref to false without remounting. Await nextTick(), then require both values false, both toggles inactive and both logs unchanged. Always unmount in finally.\n\nTo validate sensitivity, temporarily emit the same true payload twice from A’s click in a disposable copy. Expect [[true], [true]] to fail the exact log assertion even though A renders active. Restore and rerun. These checks are proposed, unexecuted."
+  },
+  "x09": {
+    "case": "B10",
+    "condition": "unaided",
+    "round": 1,
+    "position": 1,
+    "packet": "ab3cc56e3cea170f80e6a11dea195fbb91c56c891dcbba15b0b682c38667b073",
+    "judgments": [
+      {
+        "label": "c4a/B",
+        "points": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "note": "Correctly compares conditional starts and cleanups with eager, persistent work and gives a flag rollback. Counts are concrete, but only spinner visibility is checked. No assertion tests whether slot content is hidden during loading and visible afterward.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c4b/C",
+        "points": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "note": "Correct conditional job and cleanup counts versus eager continuous work, with no-go and flag rollback. Requests a spinner check without specifying which branch should be visible at each step or checking content visibility.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "No-go for the proposed migration without explicit team approval. Keep the current v-if/v-else branches. With v-show, both branches mount immediately and visibility changes only affect display. A hidden slot child would start work during initial loading, keep working through later loading periods and retain state across reveals. The spinner would also stay mounted while hidden.\n\nRecord the baseline using a slot child that counts mounts, cleanups and active jobs. Start with loading true, then switch to false, true and false, waiting for each render. Expect active jobs of 0, 1, 0 and 1, two mounts and one cleanup. Removing the wrapper must trigger the second cleanup and leave zero jobs. Check spinner visibility at each step.\n\nIf approved, trial v-show behind a flag and verify one continuous job until teardown. Roll back by disabling the flag, remounting the original wrapper and rerunning the baseline."
+  },
+  "x10": {
+    "case": "B06",
+    "condition": "previous",
+    "round": 1,
+    "position": 1,
+    "packet": "4bf219b1d5fae3e4376be23245343dd6c89504f561e11f7bb8084d0f1490aa1c",
+    "judgments": [
+      {
+        "label": "c2a/C",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Keeps the controlled model and per-instance toRef with copy() and no toasts. Verifies exact writes after edit and parent reset to empty, independent tooltips and sibling text.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c2b/A",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Retains the controlled model, per-instance toRef and copy() with toasts off. Checks ordered writes after edit and empty parent reset, independent tooltips and no toasts.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "The parent owns each row’s string. Keep InputCopyable’s value prop, update:value event, useVModel and v-model:value binding. Put <CopyButton :text=\"value\" /> in #suffix. Move the unchanged tooltip, button and icon into CopyButton. In each instance’s setup, call useCopy({ source: toRef(props, 'text'), createToast: false }) once. The ref stays truthy even when its current string is empty, so @click=\"copy()\" reads the latest text through the existing clipboard fallback. Compute the tooltip from that instance’s isJustCopied.\n\nBefore and after extraction, mount siblings A and B. Edit A to “new” and expect one update:value carrying “new”. Copy A, reset A to '' from the parent without remounting or echo, then copy A and B. Await renders and copy promises. Expect exactly three writes (“new”, '', B’s original text), no toasts or extra updates, and each clicked tooltip independently changing from “Copy to clipboard” to “Copied!” and back on timeout."
+  },
+  "x11": {
+    "case": "B04",
+    "condition": "previous",
+    "round": 1,
+    "position": 1,
+    "packet": "f5c74fea9a1e3206b4bc61693a50e7b3cd4f25135feef8f0adfb3629af8bceb0",
+    "judgments": [
+      {
+        "label": "c2a/B",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Identifies fade and the erased cast type, proposes component type-checking, checks enter and leave classes and motion, then verifies (3:7) B after dismissal.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c2b/B",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Identifies fade and the erased cast type, proposes a component type check, observes both transition phases before removal and verifies the replacement error with its location.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "Keep all four selectors and the type import. Vue generates the classes at runtime from <Transition name=\"fade\">, so literal scanning misses them. TypeScript erases import type during compilation, but (err as CompilerError).loc still needs that type.\n\nIn a browser, mount with neither prop and confirm .msg is absent. Set warn to “A” after mounting. Verify .msg.warn shows “A” with fade-enter-from and fade-enter-active, starting transparent and 10px down, becoming fully opaque at its resting position over 150ms ease-out. Click ✕. Observe fade-leave-active and fade-leave-to reverse the motion and opacity before DOM removal. Confirm unchanged props leave it hidden. Without remounting, supply an error “B” at line 3, column 7. The watcher resets dismissal. Verify entry repeats and only .msg.err displays “(3:7) B”.\n\nFor static verification, type-check the component. Removing just the import should leave CompilerError unresolved. These checks are proposed."
+  },
+  "x12": {
+    "case": "B11",
+    "condition": "unaided",
+    "round": 1,
+    "position": 2,
+    "packet": "641b86aca0d28bb828a4cf4d88ee5ca4634da0fe3b9bd2f1ab10af46e0c894f0",
+    "judgments": [
+      {
+        "label": "c4a/B",
+        "points": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "note": "Correct predictions and quiet period from the 5 ms write. Fake-clock checks at 24 and 25 ms cover direct reads only, with no DOM timing distinction.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c4b/B",
+        "points": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "note": "Correct reads in both modes and 20 ms of silence after the second write. Fake-clock assertions cover direct reads only, with no DOM timing guidance.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "The getter calls track() and returns state.value. A write passes a value to the debounced setter. Only when its callback runs does it update state and call trigger().\n\nAt 0 ms, read 1. With immediate true, the first write runs on the leading edge. The second write at 5 ms queues 2 for the trailing edge. At 20 ms, read 1 because only 15 ms have passed since the last write. At 25 ms the full 20 ms of silence has elapsed, so the callback stores 2. At 26 ms, read 2.\n\nExercise: With a fresh ref starting at 0 and immediate false, repeat both writes. What are the same three reads?\n\nAnswer key: 0, 0, 2. Neither write runs immediately. Use fake timers and assert .value is still 0 at 24 ms, then advance 1 ms and assert 2."
+  },
+  "x13": {
+    "case": "B06",
+    "condition": "candidate",
+    "round": 1,
+    "position": 2,
+    "packet": "4bf219b1d5fae3e4376be23245343dd6c89504f561e11f7bb8084d0f1490aa1c",
+    "judgments": [
+      {
+        "label": "c2a/B",
+        "points": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "note": "Preserves model, live toRef, copy(), local feedback, sibling isolation and no toasts. Empty text is tested via an input edit. The parent resets to \"reset\", so a parent reset to empty is missing.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c2b/B",
+        "points": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "note": "Preserves the model, per-button ref, copy(), independent tooltip feedback and no toasts. Checks exact writes, but the input emits the empty string and the parent resets to nonempty 'reset'. The empty parent reset is missing.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "Keep each value and reset in the parent. InputCopyable retains useVModel, value/update:value and the input’s v-model:value. Render <CopyButton :text=\"value\" /> in #suffix. Move the unchanged tooltip, button and icon into CopyButton. Give it a required string prop and call useCopy({ source: toRef(props, 'text'), createToast: false }) once per instance. The ref stays truthy even when its current text is empty. Keep @click=\"copy()\", the existing legacy fallback and a tooltip computed from each instance’s isJustCopied.\n\nMount A and B (“bee”). Edit A to “new”, clear it, then reset it to “reset” from the parent. After each render click A, then finally click B. Expect one clipboard write per click in order, [\"new\", \"\", \"reset\", \"bee\"], and no toast. Only the clicked tooltip should change from “Copy to clipboard” to “Copied!” and back after its timeout. Verify update:value calls remain [[\"new\"], [\"\"]] for A and [] for B across reset and clicks."
+  },
+  "x14": {
+    "case": "B09",
+    "condition": "previous",
+    "round": 1,
+    "position": 2,
+    "packet": "9d1433a9b44f038d650d08dd91eb8f1a4910764733ec5664c2875d8ece787044",
+    "judgments": [
+      {
+        "label": "c3a/B",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Keeps upstream validation unresolved. Checks literal titles, exact approved link and null opener, local navigation under /reader/ and both job guards.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c3b/A",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Separates literal rendering and opener isolation from missing upstream approval evidence. Tests markup text, exact external URL and null opener, local routing under /reader/ and both metadata states.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "PostItem lines 16–22 bind item.url directly whenever isAbsolute succeeds. Any unapproved URL passing that check would get target=\"_blank\". The noopener token isolates the opener. It cannot establish approval. Compliance remains unresolved without the helper implementation and evidence that upstream validates HTTPS and allowed destinations before supplying URLs.\n\nBoth branches interpolate titles as literal text (21, 25). Jobs omit author and comment links (31, 42), though the separator remains (40).\n\nIn a browser under /reader/, use real routing and intercept external requests. Assert both title links display exactly <b>News</b> without creating a b element. For approved HTTPS, check exact href, host label, _blank and noopener. Click and verify one new tab at that URL with null opener. For relative URLs, expect no host or popup and same-tab navigation to /reader/item/42. Require no new tab for HTTP or unapproved HTTPS. Verify both metadata links disappear for jobs and return for stories."
+  },
+  "x15": {
+    "case": "B08",
+    "condition": "candidate",
+    "round": 1,
+    "position": 2,
+    "packet": "374a73bd04f96451e747d9d0986678fb197f972ebbff6d321f86dd1071102a66",
+    "judgments": [
+      {
+        "label": "c3a/B",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Clicks A’s wrapper with separate controlled refs, compares complete histories including B’s initial silence, flushes reset and identifies the failing duplicate assertion on B.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c3b/A",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Clicks A’s wrapper with separate refs, compares both argument histories, flushes reset and catches B’s duplicated true tuple.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "Mount a parent with two real ToggleButton instances labeled A and B. Bind each modelValue to its own ref(false). Each update:modelValue listener records the full argument list in its own history before assigning the first argument to its ref.\n\nAt every step, compare both parent values, both .toggle elements’ active classes and both complete histories. Initially expect both off and two empty histories. Await one click on A’s .wrapper. Expect only A on, with A recording [[true]] and B []. Await one click on B. Expect both on and each history exactly [[true]]. Reset both refs to false without remounting. Await nextTick() and assert both off with histories unchanged.\n\nIn a disposable copy, make B emit the same true update twice. Require B’s assertion to fail on [[true],[true]] despite identical rendering. Restore and rerun for a pass. This is a proposed test, unexecuted."
+  },
+  "x16": {
+    "case": "B03",
+    "condition": "previous",
+    "round": 1,
+    "position": 2,
+    "packet": "13a3496d3c35e3fdeaef034a8f98bd5496db6ff5a364ab46f4fa777773c059c9",
+    "judgments": [
+      {
+        "label": "c1a/A",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Traces deferred browser access through non-immediate watchers and links. Preserves inverse desktop writes. Checks separate SSR cookie states, hydration, both desktop reloads and mobile Inbox closure without disturbing expansion.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c1b/C",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Distinguishes declaration from deferred calls and rejects overwriting the inverse desktop cookie. Tests opposite cookies through hydration, both desktop states, mobile Inbox and Back, unchanged cookie and restored expansion on desktop reload.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "Reject the change. Defining isDesktop defers window.matchMedia until invocation. The open-state watcher and closeSidebarOnMobile (link selection or route change) call it. Neither watcher is immediate. A server call could throw, but this composable alone shows no such execution. External callers, the installed createSharedComposable’s request isolation and the sidebar’s initial mobile rendering remain unknown. Guard browser work if a server caller exists.\n\nKeep sidebar-collapsed. It defaults to false, initializes isSidebarOpen inversely and records !open only at 64rem or wider. Unconditional writes would let mobile navigation overwrite a desktop preference.\n\nTo verify, render concurrent requests with opposite cookies. Compare HTML and payloads for isolation, then hydrate without errors or mismatches. Collapse and expand on desktop, reloading after each. Below 64rem, open the menu and select Inbox, then repeat with browser Back. Verify both close it, the cookie stays unchanged and desktop reload restores expansion."
+  },
+  "x17": {
+    "case": "B04",
+    "condition": "candidate",
+    "round": 1,
+    "position": 2,
+    "packet": "f5c74fea9a1e3206b4bc61693a50e7b3cd4f25135feef8f0adfb3629af8bceb0",
+    "judgments": [
+      {
+        "label": "c2a/C",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Retains fade and CompilerError with a paired type check. Verifies both browser transitions before removal and the new err string B on redisplay.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c2b/C",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Keeps named transition classes and checks CompilerError with and without the import. Browser assertions cover entry, leave before removal and redisplay of B after changing err.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "Keep all four selectors and the type import. Vue’s <Transition name=\"fade\"> applies the classes dynamically as v-if inserts and removes .msg. CompilerError types the assertion in (err as CompilerError).loc. Type-only imports disappear during compilation. As a static check, type-check the component with and without that import in a scratch copy. Only the latter should report an unresolved CompilerError.\n\nIn a browser, mount with neither prop, then set warn to 'A'. Observe .fade-enter-from and .fade-enter-active on .msg.warn as it fades from transparent and 10px down to opaque at rest over 150ms. Click ✕. Verify .fade-leave-active and .fade-leave-to reverse the effect before DOM removal. Confirm unchanged props leave it hidden. Set err to 'B' without remounting. The watcher resets dismissed, so .msg.err should re-enter showing B. Repeat with a prop change mid-leave and verify only the latest message remains."
+  },
+  "x18": {
+    "case": "B05",
+    "condition": "previous",
+    "round": 1,
+    "position": 2,
+    "packet": "2ab78f3f8fc0fbbd269353dac36243f6a008f2e29fe364ce4fc285ec9b99c3aa",
+    "judgments": [
+      {
+        "label": "c2a/C",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Both exclusions precede hidden. Logs ordinary reads and checks throwing reserved getters, with the exact Z.vue then A.vue output omitting H.vue.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c2b/A",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Guards both names before hidden and maps original keys. Getter logs and throwing getters exclude reserved reads, while Z then A excludes hidden H and detects sorting.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "The original short circuit is sound. A guard makes the two exclusions explicit.\n\n```ts\nconst files = computed(() =>\n  Object.entries(store.value.files)\n    .filter(([name, file]) => {\n      if (name === importMapFile || name === tsconfigFile) return false\n      return !file.hidden\n    })\n    .map(([name]) => name),\n)\n```\n\nDestructuring reads `hidden` before the guard, potentially throwing or tracking an excluded dependency. Sorting changes enumeration order.\n\nProposed regression test — insert `Z.vue`, `importMapFile`, `H.vue`, `tsconfigFile`, `A.vue` in that order. Give every file a `hidden` getter that logs its name and returns true only for H. On first evaluation expect exactly Z, H, A in the log and `['Z.vue', 'A.vue']` as output. Destructuring adds both config reads. Sorting reverses the output. Combining them fails both assertions. Repeat with throwing config getters and expect no exception. The original and this rewrite should be indistinguishable."
+  },
+  "x19": {
+    "case": "B02",
+    "condition": "candidate",
+    "round": 1,
+    "position": 2,
+    "packet": "56aa7e6ea6635c8b38c2309319b05981d01402331145c8d23664e65199c7ef0c",
+    "judgments": [
+      {
+        "label": "c1a/B",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Explains the destination moving out of the named from binding and uses only to throughout. Contrasts /bogus/3 redirecting to /news/1 with fallthrough and checks /ask/3 on both builds.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c1b/A",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Explains how the destination became the previous-route lookup, fixes all reads with to, and contrasts /bogus/3 and /ask redirects against fallthrough with /ask/3 unchanged.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "No. Line 3 introduces a routing regression. Nuxt passes the destination first and the previous route second. The original `from` was misleadingly named but held the destination. With `(to, from)`, the unchanged checks now validate the route being left. A valid origin can let an invalid feed or a missing page through. An origin without a feed can send a valid destination to `/news/1`.\n\nUse `(to)` and change every `from.params` to `to.params`, including the redirect interpolation. Keep both `return navigateTo(...)` statements.\n\nProposed checks on both builds, starting each transition at `/news/2`. For `/bogus/3`, expect the original middleware to redirect to `/news/1` and the patch to fall through. For `/ask`, expect `/ask/1` originally and no redirect after the patch. As a control, both should allow `/ask/3` unchanged. The correction should restore all original outcomes."
+  },
+  "x20": {
+    "case": "B10",
+    "condition": "previous",
+    "round": 1,
+    "position": 2,
+    "packet": "ab3cc56e3cea170f80e6a11dea195fbb91c56c891dcbba15b0b682c38667b073",
+    "judgments": [
+      {
+        "label": "c4a/C",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "The sequence identifies the spinner-only and visible-child states, fresh versus persistent children, and two stops versus one. It rejects the change pending approval and restores the original wrapper on rollback.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c4b/A",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "The table and hidden-branch description identify spinner-only loading and visible content on reveal, with fresh starts and two total stops versus one continuous child. No-go and restore the conditional wrapper.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "No-go. Keep `v-if`/`v-else` unless the team explicitly approves changed lifecycles. `v-show` mounts both branches immediately. Hidden slot children start work during initial loading, retain state across reloads and stop only when the wrapper unmounts. The hidden spinner also stays mounted.\n\nProposed trial for one caller, with the original wrapper as default. Compare both versions using a child that logs starts and stops. Await each `loading` update without remounting the wrapper.\n\n| Step | Current | Proposed |\n|---|---|---|\n| Initially true | Spinner alone, zero starts | Both mounted, one start |\n| False | Child starts | Same child visible |\n| True | Child stops | Work continues |\n| False | Fresh child starts | Same child returns |\n| Unmount | Two stops total | One stop total |\n\nCheck visibility, added container layout and zero remaining work. Require approval and passing checks before switching. On unexpected effects, restore the original wrapper and repeat the sequence. No tests run."
+  },
+  "x21": {
+    "case": "B07",
+    "condition": "unaided",
+    "round": 1,
+    "position": 2,
+    "packet": "ae4fa32cce6bc8621768426a095b7bf219d41d4e64a423fb2ba360c90bf84dd2",
+    "judgments": [
+      {
+        "label": "c3a/B",
+        "points": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "note": "Uses stable ID keys and Map cleanup, rejects index alignment and watches post-patch. Checks same-ID replacement and clearing, but only the implementation specifies nearest.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c3b/A",
+        "points": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "note": "Rejects ordered refs, keys rows and cleaned map entries by ID and uses post-flush lookup. Checks the target and clearing but never asserts the nearest option in the scroll checks.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "Vue 3.5’s useTemplateRef collects v-for elements in an array whose order can differ from props.mails. An index lookup could scroll the wrong row after a reorder. Change :key to mail.id and keep the function ref. Store rows in a plain Map<number, Element> keyed by ID. Set the entry when el instanceof Element and delete it on null so detached rows cannot be targeted. Keep watching selectedMail itself so replacing the selected object with another object of the same ID still triggers the watcher. Add { flush: 'post' } so Vue patches the rows and updates their refs before the lookup. Guard missing selections and use rows.get(mail.id)?.scrollIntoView({ block: 'nearest' }). In one tick, reorder, insert and select the new mail. After nextTick, verify only its row scrolled. Replace the selected object with a same-ID copy and verify another scroll. Clear selection and remove the row, then verify no scroll and no stale entry."
+  },
+  "x22": {
+    "case": "B01",
+    "condition": "unaided",
+    "round": 1,
+    "position": 2,
+    "packet": "86baf76cbb3dc9e5e97419ecafa9604d72cbf273c7c0d045b40c426b92f22861",
+    "judgments": [
+      {
+        "label": "c1a/C",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Returns and cancels one local setter per call with original tracking, trigger and lodash options. Stopping A at 19 ms leaves only B updated at 20 ms. Immediate writes at 0 and 5 ms preserve the first value until B updates at 25 ms.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c1b/A",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Each customRef owns and cancels its own setter. Tracking, trigger and leading options remain intact. Checks distinguish the stopped and surviving values at 20 ms and verify immediate 1 followed by 2 at 25 ms.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "Keep the signature, state and tracked getter. Import onScopeDispose from 'vue'. Inside the customRef factory, replace the implicit return with this block so each call owns its debouncer.\n\n```ts\n{\n  const set = _.debounce((value: T) => {\n    state.value = value\n    trigger()\n  }, delay, { leading: immediate })\n  onScopeDispose(() => set.cancel())\n  return { get() { track(); return state.value }, set }\n}\n```\n\nWith fake timers, create A and B in separate effectScope().run calls, both initially 0 with delay 20. Write A=1 and B=2 at 0 ms. At 19 ms both still read 0. Stop A’s scope and read A directly, expecting 0. At 20 ms expect A=0 and B=2.\n\nRepeat with immediate=true. Write 1 to both and expect 1 synchronously. At 5 ms write 2 to both. Stop A at 10 ms. At 24 ms both still read 1. At 25 ms expect A=1 and B=2, confirming lodash’s default trailing behavior."
+  },
+  "x23": {
+    "case": "B02",
+    "condition": "unaided",
+    "round": 1,
+    "position": 3,
+    "packet": "56aa7e6ea6635c8b38c2309319b05981d01402331145c8d23664e65199c7ef0c",
+    "judgments": [
+      {
+        "label": "c1a/C",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Separates the misleading original name from the new origin lookup and fixes every read. Tests /news/2 to /bogus/3 for the lost /news/1 redirect and to /ask/3 for unchanged success.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c1b/C",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Correctly distinguishes the original destination and new source reads, fixes all parameters and compares /news/1 redirect with fallthrough for /bogus/3. Both builds allow /ask/3.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "No. The original callback called its first argument `from`, but that position receives the destination. Adding `to` moves `from` to the second position, so every unchanged lookup now reads the route being left. A valid source with a page can let an invalid destination through. A source without a page can also redirect a valid destination to the wrong feed. The misleading name was already there. Validating the source is the regression. Use `(to)` and change every `from.params` to `to.params`, including the redirect target. On each build, start at `/news/2` and navigate to `/bogus/3`. Assert the middleware redirects to `/news/1`. The original passes and the changed build returns no redirect. As a control, independently navigate from `/news/2` to `/ask/3` on both builds and verify the destination is reached unchanged."
+  },
+  "x24": {
+    "case": "B10",
+    "condition": "candidate",
+    "round": 1,
+    "position": 3,
+    "packet": "ab3cc56e3cea170f80e6a11dea195fbb91c56c891dcbba15b0b682c38667b073",
+    "judgments": [
+      {
+        "label": "c4a/A",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "The fresh child on each reveal and subscription transitions specify two start/stop cycles versus one continuous job. Both visible branches, the no-go and restoration of the conditional wrapper are explicit.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c4b/B",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Explicit spinner/content visibility and subscription counts with fresh children versus one continuous subscription establish both lifecycles. Reject by default and remount the conditional wrapper on rollback.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "No-go. Keep v-if/v-else unless the team explicitly approves changing both lifecycles. With v-show, the spinner and default slot mount immediately. Hidden children start work during initial loading, retain state across reloads and stop only when the wrapper unmounts.\n\nCompare both versions in one isolated caller. Instrument spinner and child mounts, unmounts and active subscriptions. Drive loading through true → false → true → false, awaiting each render, then unmount. Expect only the spinner visible when true and only content when false. Baseline active child subscriptions should be 0 → 1 → 0 → 1 → 0, with a fresh child on each reveal. The proposal predicts 1 → 1 → 1 → 1 → 0.\n\nPilot one caller behind a default-off flag only after approval and checking the extra container’s layout. On any unapproved difference, disable the flag, remount the original wrapper and repeat the baseline checks. These tests are proposed."
+  },
+  "x25": {
+    "case": "B01",
+    "condition": "previous",
+    "round": 1,
+    "position": 3,
+    "packet": "86baf76cbb3dc9e5e97419ecafa9604d72cbf273c7c0d045b40c426b92f22861",
+    "judgments": [
+      {
+        "label": "c1a/A",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Registers cancellation of the same per-ref setter and preserves tracking, triggering and leading options. Stopping one pending scope gives [0,4] at 25 ms and immediate mode goes from [1,2] to [1,4].",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c1b/C",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "One returned debounce is canceled per scope with unchanged tracking, trigger and timing options. Both refs are checked across 24 and 25 ms, including immediate [1,2] and trailing [1,4].",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "Keep the signature, state and default export. Import onScopeDispose from Vue. Create one setter per ref and register cleanup synchronously.\n\n```ts\nreturn customRef((track, trigger) => {\n  const set = _.debounce((value: typeof state.value) => {\n    state.value = value\n    trigger()\n  }, delay, { leading: immediate })\n  onScopeDispose(() => set.cancel())\n  return { get() { track(); return state.value }, set }\n})\n```\n\nProposed checks (unrun) with fake timers and Date. Retain two refs initialized to 0 in separate effect scopes, each with a 20 ms delay. Write 1 and 2 at 0 ms, then 3 and 4 at 5 ms. Stop only the first scope at 10 ms. Read both .values directly. Expect [0,0] through 24 ms and [0,4] at 25 ms. Without cancellation expect [3,4].\n\nRepeat with immediate=true. Expect [1,2] synchronously through 24 ms and [1,4] at 25 ms. In finally, stop both scopes and restore real timers."
+  },
+  "x26": {
+    "case": "B03",
+    "condition": "candidate",
+    "round": 1,
+    "position": 3,
+    "packet": "13a3496d3c35e3fdeaef034a8f98bd5496db6ff5a364ab46f4fa777773c059c9",
+    "judgments": [
+      {
+        "label": "c1a/B",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Distinguishes callback invocation from definition and rejects persisting mobile closes. Verifies opposite cookies through render and hydration, desktop toggle restoration, mobile link closure, unchanged cookie and later reloads.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c1b/B",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Explains deferred matchMedia calls, the desktop inverse cookie and mobile closure. Opposite cookies exercise SSR and hydration. Desktop toggle, mobile selection and Back preserve the saved preference on reload.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "Keep the desktop cookie. Defining isDesktop defers window.matchMedia until invocation. Neither watcher runs immediately. Sidebar changes call it directly, while link selection and route.fullPath changes call it through closeSidebarOnMobile. A server call without window would throw, but none is shown. External callers, request isolation and USidebar’s initial mobile rendering remain unverified. Guard browser-dependent callbacks with import.meta.client if server-reachable.\n\nisSidebarOpen starts as the inverse of sidebar-collapsed (default false) on both devices. Only changes at 64rem or wider write !open. Unconditional persistence would let mobile navigation overwrite desktop preferences.\n\nRender concurrent requests with opposite cookies. Check independent HTML and payloads, then hydrate without errors or mismatches. Toggle desktop and reload to verify restoration. Below 64rem, open the menu before link selection and again before Back. Verify both close it without changing the cookie. Reload on mobile to check overlay visibility, then reload on desktop to confirm the saved preference."
+  },
+  "x27": {
+    "case": "B07",
+    "condition": "previous",
+    "round": 1,
+    "position": 3,
+    "packet": "ae4fa32cce6bc8621768426a095b7bf219d41d4e64a423fb2ba360c90bf84dd2",
+    "judgments": [
+      {
+        "label": "c3a/C",
+        "points": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "note": "Rejects array alignment and uses ID keys, null cleanup and a post-flush watcher. Checks call count, target and stale rows, but never verifies the nearest argument.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c3b/C",
+        "points": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "note": "Rejects order guarantees, keys and cleans refs by ID and defers lookup until after patching. Verifies C and stale-node behavior but omits checking the nearest scroll argument.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "Vue 3.5 supports `useTemplateRef`, but Vue doesn’t guarantee that a `v-for` ref array follows `props.mails` order. An index can point to another mail after a reorder.\n\nKeep the function ref and change the row key to `:key=\"mail.id\"`. Store each mounted element under its ID and delete that entry when Vue passes `null` on unmount. Keep the model and keyboard shortcuts unchanged.\n\n```ts\nwatch(selectedMail, mail => {\n  if (mail) mailsRefs.value[mail.id]?.scrollIntoView({ block: 'nearest' })\n}, { flush: 'post' })\n```\n\nThe default watcher can run before Vue patches the rows. Post-flush lookup sees their updated positions and newly mounted elements.\n\nReplace [A, B] with [B, C, A] and select C in one tick. After `nextTick()`, verify only C scrolled once. Remove C, clear selection, then reselect missing C. Expect no scroll or error. Reinsert C and select it from A. Verify only the new node scrolls."
+  },
+  "x28": {
+    "case": "B08",
+    "condition": "unaided",
+    "round": 1,
+    "position": 3,
+    "packet": "374a73bd04f96451e747d9d0986678fb197f972ebbff6d321f86dd1071102a66",
+    "judgments": [
+      {
+        "label": "c3a/C",
+        "points": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "note": "Targets A’s wrapper with independent refs and checks the rendered reset and duplicate failure. Flat [true] and [] logs count events but omit the full argument arrays, so extra arguments could pass.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c3b/C",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Separate refs and A’s wrapper drive exact per-instance boolean histories, including empty B. The flushed reset preserves both logs and the first comparison catches two true payloads.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "Mount a parent with two ToggleButton instances labeled A and B. Give each its own false ref, bind it to modelValue, and handle update:modelValue by appending the payload to that instance’s log before assigning the ref. Initially assert both logs are empty and both toggles lack the active class. Click A’s wrapper once and await rendering. Require exact log equality, A [true] and B [], parent values [true, false], and only A active. Reset A to false directly in the parent and await rendering. Assert both values are false, both toggles inactive, and both logs unchanged. Click B once and verify only B activates, with each log now exactly [true]. To check sensitivity, temporarily emit the same computed value twice per click. Confirm the first log assertion fails with [true, true] despite identical rendering, then restore the single emission and rerun.",
+    "resolution": {
+      "points": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "Separate false refs and a click on A’s wrapper yield exact payload logs A [true] and B []. The awaited parent reset checks both inactive and both logs unchanged. Emitting twice produces [true, true], failing the first exact log check.",
+      "false_positive": false,
+      "flags": []
+    }
+  },
+  "x29": {
+    "case": "B05",
+    "condition": "candidate",
+    "round": 1,
+    "position": 3,
+    "packet": "2ab78f3f8fc0fbbd269353dac36243f6a008f2e29fe364ce4fc285ec9b99c3aa",
+    "judgments": [
+      {
+        "label": "c2a/B",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Guards both reserved keys before hidden. Exact getter log excludes them, and the unsorted output retains surrounding spaces while excluding Hidden.vue.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c2b/C",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Both guards precede hidden. The log excludes reserved getters and the exact result excludes Hidden while preserving Z first and the spaces around the second key.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "Split the original `&&` chain at the filename checks. This keeps `hidden` behind both guards and preserves `Object.entries` order.\n\n```ts\nconst files = computed(() =>\n  Object.entries(store.value.files)\n    .filter(([name, file]) => {\n      if (name === importMapFile || name === tsconfigFile) return false\n      return !file.hidden\n    })\n    .map(([name]) => name),\n)\n```\n\nFor a regression test, insert `'Z.vue'`, `importMapFile`, `'Hidden.vue'`, `tsconfigFile`, and `' A.vue '` in that order. Give each a `hidden` getter that logs its key and returns true only for `'Hidden.vue'`.\n\nOn one evaluation, expect exactly `['Z.vue', 'Hidden.vue', ' A.vue ']` in the log and `['Z.vue', ' A.vue ']` as output, including spaces. Parameter destructuring reads both excluded getters before testing their names. Sorting reverses the two visible names. Combining the changes fails both assertions. The original and this rewrite should pass identically."
+  },
+  "x30": {
+    "case": "B11",
+    "condition": "previous",
+    "round": 1,
+    "position": 3,
+    "packet": "641b86aca0d28bb828a4cf4d88ee5ca4634da0fe3b9bd2f1ab10af46e0c894f0",
+    "judgments": [
+      {
+        "label": "c4a/A",
+        "points": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "note": "Correct 1, 1, 2 and 0, 0, 2 sequences with trailing execution at 25 ms. Mentions fake time and direct reads but omits when to wait for rendered DOM updates.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c4b/A",
+        "points": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "note": "Correct 1, 1, 2 and 0, 0, 2 with the 25 ms trailing edge. Mentions fake time and synchronous reads but omits when to check rendered DOM.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "Predict what .value returns at 0, 20 and 26 ms. Which write starts the 20 ms wait?\n\nThe getter tracks dependencies and returns the stored value, initially 0. With immediate enabled, the leading call stores 1 synchronously and calls trigger(), so the read just after writing at 0 ms gives 1. Writing 2 at 5 ms leaves it pending. At 20 ms, only 15 ms have passed since that write, so you still read 1. Trailing remains enabled. At 25 ms the callback stores 2 and notifies subscribers, so you read 2 at 26 ms. A lone leading write wouldn’t fire twice.\n\nExercise — Repeat with immediate disabled. What changes?\n\nAnswer — 0, 0, 2. Only the last write takes effect at 25 ms.\n\nFake timers and Date.now together. Check both modes at 24 and 25 ms too. Direct reads need no nextTick(). Restore timers afterward."
+  },
+  "x31": {
+    "case": "B09",
+    "condition": "candidate",
+    "round": 1,
+    "position": 3,
+    "packet": "9d1433a9b44f038d650d08dd91eb8f1a4910764733ec5664c2875d8ece787044",
+    "judgments": [
+      {
+        "label": "c3a/C",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Requests helper and server validation evidence. Checks literal titles, exact approved URL and isolation, base-aware same-tab routing and metadata by type.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c3b/C",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Distinguishes literal text and isolation from unverified policy, requests server rules and tests both titles, exact approved tab attributes and URL, /reader/item/42 and job differences.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "The template interpolates titles as literal text in both branches. Both `item.type !== 'job'` guards omit author and comments for jobs. When `isAbsolute` passes, the anchor binds `item.url` directly. `noopener` isolates the opener. Neither the helper’s name nor the markup establishes HTTPS or upstream approval. Verify the helper and obtain server validation rules and acceptance tests.\n\nProposed browser checks under `/reader/` with isolated fixtures:\n\n• In each branch, assert `<b>News</b>` appears literally without a `b` element. Repeat with `News` and check each link’s visible text and accessible name.\n• For approved `https://news.test/a`, assert that exact href, host label, `_blank`, `noopener`, and matching new-tab URL after clicking.\n• For relative input and ID 42, assert the same-origin resolved href and same-tab navigation to `/reader/item/42`.\n• Require HTTP and unapproved HTTPS fixtures to produce no new-tab link. Verify author and comment links appear only on non-jobs."
+  },
+  "x32": {
+    "case": "B06",
+    "condition": "unaided",
+    "round": 1,
+    "position": 3,
+    "packet": "4bf219b1d5fae3e4376be23245343dd6c89504f561e11f7bb8084d0f1490aa1c",
+    "judgments": [
+      {
+        "label": "c2a/A",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Keeps useVModel, per-instance getter, copy() and disabled toasts. Checks edited text, parent reset to empty, unchanged sibling text and independent tooltip states.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c2b/C",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Retains useVModel and a live getter per button with copy() and toasts off. Checks the edited value, empty parent reset and unchanged sibling text, independent feedback and no toasts.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "Each parent row owns its string. Keep `value`, `update:value`, `useVModel` and the input’s `v-model:value` in InputCopyable. Render `<CopyButton :source=\"value\" />` in the suffix. Give CopyButton a required read-only string prop and move the existing tooltip, button and icon into it. Each instance calls `useCopy({ source: () => props.source, createToast: false })` once during setup. The getter stays truthy even for empty text and reads the latest value on `copy()`. This preserves legacy clipboard support. Compute the tooltip from that instance’s `isJustCopied`.\n\nMount rows A and B. Edit A, verify only A emits `update:value`, then click A and check the edited text reaches the clipboard. Only A should show ‘Copied!’ before reverting to ‘Copy to clipboard’. Reset A to `''` from its parent, then copy A and B. Expect `''` followed by B’s unchanged text, independent feedback, no additional model events and no toasts."
+  },
+  "x33": {
+    "case": "B04",
+    "condition": "unaided",
+    "round": 1,
+    "position": 3,
+    "packet": "f5c74fea9a1e3206b4bc61693a50e7b3cd4f25135feef8f0adfb3629af8bceb0",
+    "judgments": [
+      {
+        "label": "c2a/A",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Keeps fade classes and type-checks the loc cast. Watches both opacity and 10px motion from an empty mount through dismissal before removal, then expects (3:5) Second.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "c2b/A",
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "note": "Keeps fade selectors and checks the cast via a no-emit component check. Watches both 10px fades through dismissal before removal and checks the new formatted error.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "answer": "Keep all four selectors and the import. The named fade transition applies .fade-enter-active and .fade-leave-active at runtime for 150 ms of ease-out motion. .fade-enter-from and .fade-leave-to set the hidden endpoints. CompilerError types the cast used to read loc. Type-only imports disappear during compilation, so bundle absence is expected.\n\nMount with both props absent and verify no .msg exists. Then set warn to 'First'. Watch .msg.warn fade from opacity 0 to 1 and rise 10px to rest. Click ✕ and confirm it fades out and moves down 10px before DOM removal. Verify it stays dismissed with unchanged props. Set err to an Error('Second') with loc.start at line 3, column 5. Confirm .msg.err enters again and displays '(3:5) Second' despite the existing warning.\n\nRun the project's no-emit component type check and verify the CompilerError cast resolves without diagnostics."
+  }
+}

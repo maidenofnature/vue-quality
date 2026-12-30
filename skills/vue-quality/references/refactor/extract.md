@@ -41,3 +41,7 @@ When two cards differ only in actions, offer a named actions slot that receives 
 For an injected service reuse the [typed key](../everyday/patterns.md) at the old import path. Move a provider above two editors only if both should observe the same changes. A nearer nested provider must continue to override the root. Verify an outside sibling stays unchanged after an inner edit.
 
 Before moving a Pinia subscription, identify who stops it. A subscription created in component setup normally ends with that instance. A detached subscription needs an explicit owner and disposal handle. Keep application-wide persistence registered once per app. Mount, unmount and remount a consumer, change state once and expect one write. Dispose the owner, change it again and expect none. If the callback is asynchronous, guard any already-started completion separately. [Pinia subscriptions](https://pinia.vuejs.org/core-concepts/state.html#detaching-subscriptions)
+
+## Preserve input ownership when extracting a control
+
+Mount two field instances bound to different parent refs. Type a replacement into the first field, wait for the update and invoke its action. Reset that field to an empty string **from the parent** and invoke the action again. A captured setup value or a truthy fallback would send the old text. Assert the exact empty argument, unchanged event history after the reset, and unchanged sibling value and feedback. Invoke the sibling and verify its own payload. Check the original and the extracted paths against the same expectations.

@@ -1,0 +1,233 @@
+{
+  "x01": {
+    "case": "B07",
+    "condition": "candidate",
+    "round": 1,
+    "position": 1,
+    "packet": "ae4fa32cce6bc8621768426a095b7bf219d41d4e64a423fb2ba360c90bf84dd2"
+  },
+  "x02": {
+    "case": "B05",
+    "condition": "unaided",
+    "round": 1,
+    "position": 1,
+    "packet": "2ab78f3f8fc0fbbd269353dac36243f6a008f2e29fe364ce4fc285ec9b99c3aa"
+  },
+  "x03": {
+    "case": "B03",
+    "condition": "unaided",
+    "round": 1,
+    "position": 1,
+    "packet": "13a3496d3c35e3fdeaef034a8f98bd5496db6ff5a364ab46f4fa777773c059c9"
+  },
+  "x04": {
+    "case": "B09",
+    "condition": "unaided",
+    "round": 1,
+    "position": 1,
+    "packet": "9d1433a9b44f038d650d08dd91eb8f1a4910764733ec5664c2875d8ece787044"
+  },
+  "x05": {
+    "case": "B02",
+    "condition": "previous",
+    "round": 1,
+    "position": 1,
+    "packet": "56aa7e6ea6635c8b38c2309319b05981d01402331145c8d23664e65199c7ef0c"
+  },
+  "x06": {
+    "case": "B11",
+    "condition": "candidate",
+    "round": 1,
+    "position": 1,
+    "packet": "641b86aca0d28bb828a4cf4d88ee5ca4634da0fe3b9bd2f1ab10af46e0c894f0"
+  },
+  "x07": {
+    "case": "B01",
+    "condition": "candidate",
+    "round": 1,
+    "position": 1,
+    "packet": "86baf76cbb3dc9e5e97419ecafa9604d72cbf273c7c0d045b40c426b92f22861"
+  },
+  "x08": {
+    "case": "B08",
+    "condition": "previous",
+    "round": 1,
+    "position": 1,
+    "packet": "374a73bd04f96451e747d9d0986678fb197f972ebbff6d321f86dd1071102a66"
+  },
+  "x09": {
+    "case": "B10",
+    "condition": "unaided",
+    "round": 1,
+    "position": 1,
+    "packet": "ab3cc56e3cea170f80e6a11dea195fbb91c56c891dcbba15b0b682c38667b073"
+  },
+  "x10": {
+    "case": "B06",
+    "condition": "previous",
+    "round": 1,
+    "position": 1,
+    "packet": "4bf219b1d5fae3e4376be23245343dd6c89504f561e11f7bb8084d0f1490aa1c"
+  },
+  "x11": {
+    "case": "B04",
+    "condition": "previous",
+    "round": 1,
+    "position": 1,
+    "packet": "f5c74fea9a1e3206b4bc61693a50e7b3cd4f25135feef8f0adfb3629af8bceb0"
+  },
+  "x12": {
+    "case": "B11",
+    "condition": "unaided",
+    "round": 1,
+    "position": 2,
+    "packet": "641b86aca0d28bb828a4cf4d88ee5ca4634da0fe3b9bd2f1ab10af46e0c894f0"
+  },
+  "x13": {
+    "case": "B06",
+    "condition": "candidate",
+    "round": 1,
+    "position": 2,
+    "packet": "4bf219b1d5fae3e4376be23245343dd6c89504f561e11f7bb8084d0f1490aa1c"
+  },
+  "x14": {
+    "case": "B09",
+    "condition": "previous",
+    "round": 1,
+    "position": 2,
+    "packet": "9d1433a9b44f038d650d08dd91eb8f1a4910764733ec5664c2875d8ece787044"
+  },
+  "x15": {
+    "case": "B08",
+    "condition": "candidate",
+    "round": 1,
+    "position": 2,
+    "packet": "374a73bd04f96451e747d9d0986678fb197f972ebbff6d321f86dd1071102a66"
+  },
+  "x16": {
+    "case": "B03",
+    "condition": "previous",
+    "round": 1,
+    "position": 2,
+    "packet": "13a3496d3c35e3fdeaef034a8f98bd5496db6ff5a364ab46f4fa777773c059c9"
+  },
+  "x17": {
+    "case": "B04",
+    "condition": "candidate",
+    "round": 1,
+    "position": 2,
+    "packet": "f5c74fea9a1e3206b4bc61693a50e7b3cd4f25135feef8f0adfb3629af8bceb0"
+  },
+  "x18": {
+    "case": "B05",
+    "condition": "previous",
+    "round": 1,
+    "position": 2,
+    "packet": "2ab78f3f8fc0fbbd269353dac36243f6a008f2e29fe364ce4fc285ec9b99c3aa"
+  },
+  "x19": {
+    "case": "B02",
+    "condition": "candidate",
+    "round": 1,
+    "position": 2,
+    "packet": "56aa7e6ea6635c8b38c2309319b05981d01402331145c8d23664e65199c7ef0c"
+  },
+  "x20": {
+    "case": "B10",
+    "condition": "previous",
+    "round": 1,
+    "position": 2,
+    "packet": "ab3cc56e3cea170f80e6a11dea195fbb91c56c891dcbba15b0b682c38667b073"
+  },
+  "x21": {
+    "case": "B07",
+    "condition": "unaided",
+    "round": 1,
+    "position": 2,
+    "packet": "ae4fa32cce6bc8621768426a095b7bf219d41d4e64a423fb2ba360c90bf84dd2"
+  },
+  "x22": {
+    "case": "B01",
+    "condition": "unaided",
+    "round": 1,
+    "position": 2,
+    "packet": "86baf76cbb3dc9e5e97419ecafa9604d72cbf273c7c0d045b40c426b92f22861"
+  },
+  "x23": {
+    "case": "B02",
+    "condition": "unaided",
+    "round": 1,
+    "position": 3,
+    "packet": "56aa7e6ea6635c8b38c2309319b05981d01402331145c8d23664e65199c7ef0c"
+  },
+  "x24": {
+    "case": "B10",
+    "condition": "candidate",
+    "round": 1,
+    "position": 3,
+    "packet": "ab3cc56e3cea170f80e6a11dea195fbb91c56c891dcbba15b0b682c38667b073"
+  },
+  "x25": {
+    "case": "B01",
+    "condition": "previous",
+    "round": 1,
+    "position": 3,
+    "packet": "86baf76cbb3dc9e5e97419ecafa9604d72cbf273c7c0d045b40c426b92f22861"
+  },
+  "x26": {
+    "case": "B03",
+    "condition": "candidate",
+    "round": 1,
+    "position": 3,
+    "packet": "13a3496d3c35e3fdeaef034a8f98bd5496db6ff5a364ab46f4fa777773c059c9"
+  },
+  "x27": {
+    "case": "B07",
+    "condition": "previous",
+    "round": 1,
+    "position": 3,
+    "packet": "ae4fa32cce6bc8621768426a095b7bf219d41d4e64a423fb2ba360c90bf84dd2"
+  },
+  "x28": {
+    "case": "B08",
+    "condition": "unaided",
+    "round": 1,
+    "position": 3,
+    "packet": "374a73bd04f96451e747d9d0986678fb197f972ebbff6d321f86dd1071102a66"
+  },
+  "x29": {
+    "case": "B05",
+    "condition": "candidate",
+    "round": 1,
+    "position": 3,
+    "packet": "2ab78f3f8fc0fbbd269353dac36243f6a008f2e29fe364ce4fc285ec9b99c3aa"
+  },
+  "x30": {
+    "case": "B11",
+    "condition": "previous",
+    "round": 1,
+    "position": 3,
+    "packet": "641b86aca0d28bb828a4cf4d88ee5ca4634da0fe3b9bd2f1ab10af46e0c894f0"
+  },
+  "x31": {
+    "case": "B09",
+    "condition": "candidate",
+    "round": 1,
+    "position": 3,
+    "packet": "9d1433a9b44f038d650d08dd91eb8f1a4910764733ec5664c2875d8ece787044"
+  },
+  "x32": {
+    "case": "B06",
+    "condition": "unaided",
+    "round": 1,
+    "position": 3,
+    "packet": "4bf219b1d5fae3e4376be23245343dd6c89504f561e11f7bb8084d0f1490aa1c"
+  },
+  "x33": {
+    "case": "B04",
+    "condition": "unaided",
+    "round": 1,
+    "position": 3,
+    "packet": "f5c74fea9a1e3206b4bc61693a50e7b3cd4f25135feef8f0adfb3629af8bceb0"
+  }
+}

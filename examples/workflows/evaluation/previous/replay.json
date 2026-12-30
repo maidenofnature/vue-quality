@@ -1,0 +1,1234 @@
+{
+  "s01": {
+    "case": "11-it-tools",
+    "packet": "7890ccca996602211f7cf4103a3535a90767e8e674b7916e3e0914ce7ee28f83",
+    "judgments": [
+      {
+        "label": "r3a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Explains why deduplicating before trimming gives a,a. The transfer question predicts one b when lowercasing occurs first.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r3b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Predicts a,a from deduplication before trimming. The transfer question expects a single b after lowercasing B and b.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "teach",
+    "answer": "Predict the output of convert for two lines, ' a' and 'a'. Will you see one a or two? After splitting the lines, _.uniq compares them before _.trim runs. The leading space makes them different, so both survive. Trimming then leaves two identical values. There's no second duplicate check, so joining them with a comma gives a,a. Try removing just the leading space and check that you get a single a.\n\nWhat if the lines are 'B' and 'b' and you also enable lowerCase?\n\nAnswer key\nExpect a single b because lowercasing happens before _.uniq, so both lines already match when compared."
+  },
+  "s02": {
+    "case": "05-dashboard",
+    "packet": "99e286a88af4f441309e6ceed661bd16a93e1de77d521d7a240b4d164be7fd70",
+    "judgments": [
+      {
+        "label": "r1a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Names nameMatches, preserves case folding and lazy username access, and distinguishes ADA from space-padded ADA.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r1b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Names the first predicate nameMatches and preserves lowercase matching with lazy username evaluation. Padded ADA distinguishes unchanged whitespace behavior.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "readable",
+    "answer": "In members.vue, keep filteredMembers and const search = q.value.toLowerCase() in the page’s computed getter. Lowercase once per evaluation without trimming.\n\nBefore\n```ts\nreturn members.value.filter(member => member.name.toLowerCase().includes(search) || member.username.toLowerCase().includes(search))\n```\n\nAfter\n```ts\nreturn members.value.filter(member => {\n  const nameMatches = member.name.toLowerCase().includes(search)\n  return nameMatches || member.username.toLowerCase().includes(search)\n})\n```\n\nThe || operator reads username only when name misses. Check with Ada (@first) and Ben (@ada). “ADA” should return both in order, “ ADA ” neither, and clearing the input both. Log getter reads during filtering alone. For “ADA”, expect only name for Ada, then name followed by username for Ben."
+  },
+  "s03": {
+    "case": "10-hackernews",
+    "packet": "678637107f5bc36c9738747500ae0079e838a29e556fff06dad641c425fad69b",
+    "judgments": [
+      {
+        "label": "r2a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Retains maxPage behind lastPage ?? maxPage. Compares labels, destinations and disabled states on first through last pages and restores :max-page on failure.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r2b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Uses lastPage ?? maxPage for both displays and logic, preserving old callers. Compares destinations and disabled states on first through last pages and rolls back to :max-page.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "migrate",
+    "answer": "Inventory ItemListNav.vue callers and forwarded bindings first. The feed caller is unshown. Accept both numeric props, requiring at least one. Compute props.lastPage ?? props.maxPage once reactively for both the page label and hasMore. Ship that change first, then switch only the feed binding from :max-page to :last-page. Parity is unverified. Compare the original and both bindings on first, middle and last pages. At page 2, change the limit from 3 to 2 without remounting. Expect 2 / 2, disabled More and the same previous link. Proceed only if labels, destinations and disabled states match. Otherwise restore :max-page. Retain compatibility until all callers migrate."
+  },
+  "s04": {
+    "case": "09-hackernews",
+    "packet": "fd5d026c034b3e53c5e388f482cc0b4442152bf380db9149079a5d7df260fe38",
+    "judgments": [
+      {
+        "label": "r2a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Identifies interpolation in both links and checks literal markup without a b node, plus ordinary labels and destinations.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r2b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Identifies interpolation in both title branches. Checks literal bracketed text, absence of a b child and ordinary link destinations and navigation.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "security",
+    "answer": "Source inspection confirms the display rule in PostItem.vue. Both the external <a> and internal NuxtLink interpolate {{ item.title }} as plain text. I haven’t run the proposed browser check. Render each branch with '<b>News</b>' and assert the title link’s textContent equals that exact string, including brackets, with no b element. Repeat both with 'News' and verify the visible label and accessible name. For https://example.test/story, assert the exact href, target='_blank', rel='noopener' and intercepted new-tab destination. For a relative URL and item ID 42, assert the rendered href equals router.resolve('/item/42').href, including the router base, and clicking navigates to that route."
+  },
+  "s05": {
+    "case": "06-dashboard",
+    "packet": "bd2fe7633c3ddb2b9d697903b385b674c97e20b2ac4c96af9fc9271a2e69d192",
+    "judgments": [
+      {
+        "label": "r1a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Keeps the ordered inclusive 8/31 policy pure, leaves model and watcher local, and checks that the second selector stays unchanged.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r1b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Extracts fresh ordered choices at 8 and 31 inclusive days. Keeps model and watcher in the component and checks a second selector remains unchanged.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "refactor",
+    "answer": "Extract periodsFor(range: Range): Period[] using eachDayOfInterval(range).length to count both endpoints by calendar day, including across daylight saving changes. Return fresh ordered arrays of daily through 8 days, daily then weekly for 9–31, and weekly then monthly from 32. In HomePeriodSelect.vue keep computed(() => periodsFor(props.range)), required defineModel, USelect bindings and the non-immediate watch(periods). Only a changed list that excludes the selection triggers correction to its first item. Keep period and range in index.vue. Test 8/9 and 31/32 days with two independent selectors. Expanding one from 31 to 32 should emit weekly once for daily, preserve weekly silently and leave the other untouched."
+  },
+  "s06": {
+    "case": "11-dashboard",
+    "packet": "790f8a885bc7b0cd09601d4f5da1cd679870a68ef304d63265597a414c7532b1",
+    "judgments": [
+      {
+        "label": "r1a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Explains why daily survives mount at 32 days and how moving to 15 and back forces the first option, weekly.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r1b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Explains why daily persists on the initial 32-day range. After 15 days, returning to 32 forces a single weekly update to the first option.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "teach",
+    "answer": "Predict what HomePeriodSelect.vue emits with daily selected for 32 inclusive days, then replace the range with 15 days. Which change triggers the watcher and why?\n\nAnswer key\nVue 3.5 computes weekly and monthly on mount. Without immediate, watch(periods) skips its initial callback, so daily persists. At 15 days, daily is valid again, so the callback keeps it. Now switch back to 32 days. After nextTick(), check for exactly one update:modelValue carrying weekly, the first valid option.\n\nWhat if the parent now sets daily alone? Expect no correction. Only periods is watched. Reading model inside the callback adds no dependency."
+  },
+  "s07": {
+    "case": "06-repl",
+    "packet": "3427572a99f9dac2191b14bbd76b62408780b9fb31cb652127f864ed5a9163d8",
+    "judgments": [
+      {
+        "label": "r4a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "The pure 20–80 clamp leaves drag state and measurements local. Overshoot and recovery on A leave B at 50/50 and still resizable.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r4b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Extracts the 20–80 clamp alone. Tests bounds, overshoot, drag restart and independent state in a second pane.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "refactor",
+    "answer": "Extract only the pure helper `function clampSplit(n: number) { return Math.min(80, Math.max(20, n)) }`. In `SplitPane.vue`, keep `boundSplit = computed(() => clampSplit(state.split))`. Each instance retains its raw split, dragging flag, startPosition, startSplit, DOM refs, measurements and handlers. Preserve dragMove’s rounding and dragStart’s use of boundSplit.value. Check that 19.99, 20, 50.25, 80 and 80.01 yield 20, 20, 50.25, 80 and 80. Before and after extraction, drag A past 80%. Expect 80/20 while B stays idle at 50/50. Release and drag A back five percentage points to 75/25. Unmount A and verify B still resizes."
+  },
+  "s08": {
+    "case": "02-dashboard",
+    "packet": "43d82c9634c2f2ef9c75252dc52499e62abc436c68ed2a3acee68d9b764a3699",
+    "judgments": [
+      {
+        "label": "r1a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Identifies weekly as newly available at eight inclusive days. Checks options and selection through nine, eight and seven days.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r1b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Only eight inclusive days gain Weekly. June 1–9 and June 1–7 compare the unchanged option lists and the selection after shrinking.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "review",
+    "answer": "Source review of HomePeriodSelect.vue line 14 shows only eight inclusive calendar days change. For June 1–8, periods now offers Daily and Weekly instead of Daily alone. Keep <= 8 if eight days must remain Daily only. To verify both versions, select Weekly for June 1–9, where both offer Daily and Weekly. Shorten the range to June 1–8 without remounting. The original watcher resets the parent’s period to Daily. The patch preserves Weekly for HomeStats, HomeChart and HomeSales. Shorten again to June 1–7 and confirm both show only Daily and select it. Above 31 days both still offer Weekly and Monthly."
+  },
+  "s09": {
+    "case": "01-repl",
+    "packet": "f901d286c4291f4a0e7d273e6d3d64631d24bd488b7a034966d461c2eb232a60",
+    "judgments": [
+      {
+        "label": "r4a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "The two getters skip masked warnings and detect severity changes. Clearing the error shows C even if C equals the dismissed text.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r4b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "The severity and effective message getters ignore a background warning change and reveal the latest warning on clear, including equal text.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "everyday",
+    "answer": "In Message.vue, replace the watcher source with [() => Boolean(props.err), () => props.err || props.warn]. Keep the existing callback that resets dismissed.value to false. The current getter reads both props, so any warning update reopens the error. The second getter skips the warning while an error takes precedence. The first detects a change in severity even when both messages have identical text. To verify, dismiss error A with warning B present, change only the warning to C, and confirm the message stays hidden. On the same instance, set err to false and expect .msg.warn to show C. Repeat with C equal to A."
+  },
+  "s10": {
+    "case": "02-hackernews",
+    "packet": "ab3e944f2ac3bb3f3916c38667169a3f7e02645bb1260c6a285db5238db58746",
+    "judgments": [
+      {
+        "label": "r2a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Shows <= wrongly links 3/3 to /news/4 and checks /news/3 from page 2 plus the final disabled state and /news/2.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r2b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Identifies <= exposing /news/4 at 3/3. Checks /news/3 at 2/3 and disabled More plus /news/2 at 3/3.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "review",
+    "answer": "Do not ship. Keep props.page < props.maxPage in ItemListNav.vue, line 8. With feed='news' and page=maxPage=3, the proposed <= makes hasMore true even as the counter reads 3 / 3. Users get a clickable “more >” NuxtLink to /news/4, one page beyond the displayed limit. For a control, mount page 2 of 3 and verify that “more >” links to /news/3. On the same instance, await setProps({ page: 3 }) and assert that “more >” becomes a disabled span, no /news/4 link exists, and “< prev” links to /news/2. This is a source review only. The route response is unknown."
+  },
+  "s11": {
+    "case": "04-dashboard",
+    "packet": "52ebba7f15231350a9b38942e9e10be5e1165f18fc1984aff938a8783b2924ff",
+    "judgments": [
+      {
+        "label": "r1a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Keeps MembersList.vue, maps the settings path to the template tag and checks generated registration plus rendered matches.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r1b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Connects the settings template tag to the directory-prefixed Nuxt component. Retains the file and checks generated declarations and rendered filtered rows.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "cleanup",
+    "answer": "No. Keep app/components/settings/MembersList.vue and its members prop typed as Member[]. Nuxt 4 normally auto-imports this component as SettingsMembersList by combining the settings directory and filename. The template in app/pages/settings/members.vue explicitly passes filteredMembers to that tag. Deleting the component risks losing the member rows, role selectors and action menus. To verify, check Nuxt’s component configuration and generated declarations for the exact file mapping, then run pnpm typecheck and pnpm build. Open /settings/members with known data, search by name and username using mixed case, confirm unmatched searches show no rows, and clear the search to restore every row and its controls."
+  },
+  "s12": {
+    "case": "06-hackernews",
+    "packet": "e47d4028dc2ffc41846b3b84c7ce9464887c07daf72ac3d5868e3e5cdb653baa",
+    "judgments": [
+      {
+        "label": "r2a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Separates reply/replies from suffix handling and leaves open local. Tests one and two replies while the sibling remains expanded.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r2b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Separates irregular replies from suffix pluralization and keeps open per instance. Checks one and two replies while the second sibling stays expanded.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "refactor",
+    "answer": "Yes. Extract PostComment.vue’s local pluralize into a pure formatReplyCount(count) utility. Pass only comment.comments.length during render. Leave the existing pluralize used by timeAgo unchanged because appending “s” would produce “replys”. Keep open = ref(true), the click handler and v-show inside each recursive PostComment instance. Before and after extraction, mount two siblings, both initially expanded. Collapse the first and expect “[+] 1 reply collapsed” while the second stays expanded. Add another reply to the first and expect “[+] 2 replies collapsed”. Reopen it and verify both children appear with the original child’s toggle state intact. A leaf should have no toggle."
+  },
+  "s13": {
+    "case": "09-dashboard",
+    "packet": "155a96b531dc5031472c852ad0e4e519545c0e5e1e46fea21df7069bf61ffbb5",
+    "judgments": [
+      {
+        "label": "r1a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Identifies both paragraph interpolations. Swapped fixtures check exact ordinary and markup text and absence of nested b elements.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r1b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Identifies both paragraph interpolations. Checks exact ordinary and literal text in both fields and absence of nested b elements. The search check is extra.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "security",
+    "answer": "The source satisfies the presentation rule. MembersList.vue interpolates {{ member.name }} and {{ member.username }} in separate paragraphs, so Vue renders each value as text. No change is needed. I propose one two-row check with (Ana, <b>Pat</b>) and (<b>Pat</b>, psmith) as (name, username) pairs. Assert that each paragraph’s textContent exactly matches its field, including the angle brackets, and that neither field contains a b element. In members.vue, search for psmith and expect only the second pair. Clear the query and expect both pairs in their original order. These checks were not run."
+  },
+  "s14": {
+    "case": "03-it-tools",
+    "packet": "dfa54f8782e8989a3212d8d4a93592b1642218ad97db7beaf1919049d1cd7cf5",
+    "judgments": [
+      {
+        "label": "r3a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Traces both conversion paths to useCopy and keeps formatting local. Gives a shared-format trigger and checks the unaffected copy path.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r3b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Traces both converter sources through useCopy. A shared formatting requirement would justify revisiting the design. Checks both payloads and toasts.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "audit",
+    "answer": "Keep formatting in the converter. In both supplied paths, useCopy delegates writes to useClipboard and shows a success toast afterward. copyRoman passes the computed outputRoman from arabicToRoman directly. copyArabic stringifies the computed wrapper around romanToArabic’s result, so copied text can differ from the displayed number. Change only its getter to () => String(outputNumeral.value). A Roman mode could centralize formatting but would couple unrelated callers to converter rules. Reconsider if multiple callers require one documented clipboard format. With a fake clipboard, verify 42 copies XLII and XLII copies 42. Then change only Roman formatting to lowercase and confirm Arabic copies and both toasts stay unchanged."
+  },
+  "s15": {
+    "case": "08-it-tools",
+    "packet": "544266b1bc4d2c2a50a60d25422b4545db8ed577ca827093439bca1c4d0ea999",
+    "judgments": [
+      {
+        "label": "r3a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "One multiline edit produces exactly one update:value string. Resetting the same parent and awaiting nextTick clears the textarea without another call.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r3b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "One multiline edit produces one update:value string. Parent clearing updates the same textarea after nextTick without another event.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "test",
+    "answer": "Plan one Vitest/jsdom test. Use Vue Test Utils to mount a parent with the real <CInputText multiline v-model:value=\"text\" /> and a spy on update:value. Start with text = ref('seed'). After nextTick(), expect the textarea value to be 'seed' and no calls. Await textarea.setValue('one\\ntwo') once. Expect text.value and textarea.element.value to equal 'one\\ntwo' and the spy’s complete calls to equal [['one\\ntwo']]. Set text.value = '' in the parent and await nextTick(). Verify the same textarea is empty, the parent still holds '', and calls remain exactly [['one\\ntwo']]. Unmount in finally. This checks model synchronization, excluding browser layout. Proposed only."
+  },
+  "s16": {
+    "case": "08-dashboard",
+    "packet": "87619f4436d13f027fc2df25b771ac03e907b63157865e823c04c998a122d97a",
+    "judgments": [
+      {
+        "label": "r1a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Awaits ticks for the valid nine-day range and eight-day fallback, checking zero events then exactly one daily event.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r1b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Replaces 31 days with 9 then 8. Waits after each, checks zero then one daily update and confirms no later duplicate.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "test",
+    "answer": "Mount HomePeriodSelect.vue once in a Nuxt-aware parent with v-model set to 'weekly'. Stub only USelect to expose items and modelValue without emitting. Start with January 1–31, 2026 using local Date objects. Replace range with January 1–9 inclusive and await nextTick(). Expect daily and weekly options, weekly selected and zero update:modelValue events. Replace range with January 1–8 inclusive and await nextTick(). Expect only daily, both parent and select set to daily, and exactly [['daily']] from the child’s update:modelValue trace. Await another tick and confirm the count stays one. Unmount in finally. This plan excludes real dropdown interaction. No test runner is declared."
+  },
+  "s17": {
+    "case": "10-repl",
+    "packet": "d4585fd417b142190c2794f13ea97a4fbd2a38da695b22f21cb0a1ea35a80737",
+    "judgments": [
+      {
+        "label": "r4a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "The checked adapter forwards one Boolean and preserves Show Error. Tests isolated events, storage and silent resets, then specifies restoring the original binding.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r4b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Maps checked and update:checked to the original model for Auto Save only. Checks isolated Boolean events, silent resets and restoration of the original binding.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "migrate",
+    "answer": "In EditorContainer.vue, switch only Auto Save to <CheckedToggle v-model:checked=\"autoSave\" />. Forward text and map checked to ToggleButton’s modelValue, relaying update:modelValue once as update:checked without local state. Keep Repl.vue’s injected default model and Show Error’s v-model=\"showMessage\" with repl_show_error storage unchanged. Compare original and adapted mounts starting false and true. Click each wrapper once and expect one inverted Boolean on its own channel, matching .active styling, and storage writes only for Show Error. Parent resets must redraw silently. On divergence restore Auto Save’s original ToggleButton binding and repeat. This would establish UI and event parity only. Actual file saving remains unverified."
+  },
+  "s18": {
+    "case": "03-dashboard",
+    "packet": "a572a52b8473dcf08c85058938bd5f146c6232ba0146b24dba4efde450610e97",
+    "judgments": [
+      {
+        "label": "r1a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Traces useFetch, q and filteredMembers to a one-way role prop. Separates working search from missing update handling and an unknown service contract.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r1b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Traces useFetch and the working q filter to the list. The one-way role prop lacks an update handler, and the write contract and confirmation are unknown.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "audit",
+    "answer": "No. In settings/members.vue, useFetch reads /api/members. Search works locally because UInput’s v-model updates q, which recomputes filteredMembers for SettingsMembersList. In MembersList.vue, USelect receives member.role through :model-value. No update:modelValue listener forwards a change to the page, and no write or confirmation appears. A displayed choice cannot establish persistence. The server contract, runtime behavior and stable member identity are unknown. Member has no ID, and index keys can reuse rows after filtering. If editing is intended, emit the role with a verified identifier. Test changing one filtered member, clearing search and refetching. Only that member should change after success. Rejection should retain the original role and show an error."
+  },
+  "s19": {
+    "case": "07-it-tools",
+    "packet": "3b8e94ac500cdb6da9ca58eeeade2788d698f5dd1360bb091c88c83ca3264844",
+    "judgments": [
+      {
+        "label": "r3a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Defers stable defineModel and preserves value and update:value. Separates ranges from installed versions and proposes a consumer build and reset check.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r3b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Separates installed 3.3.4 and 3.2.47 from manifest ranges, retains value and update:value, and proposes compiling a consumer and checking reset.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "modern",
+    "answer": "Defer defineModel. Stable support requires Vue runtime and SFC compiler 3.4+ together. Vue 3.3 support was experimental. The manifest allows newer versions (^3.3.4 and ^3.2.47), but direct installs show Vue 3.3.4 and @vue/compiler-sfc 3.2.47. Verify the pnpm lockfile and which compiler Vite actually resolves, including aliases and overrides. Ship c-input-text.vue with useVModel(props, 'value', emit) and its value prop and update:value event. Before adopting defineModel('value'), type-check and build a v-model:value consumer. Test undefined initial input, modifiers, typing and clearing. Expect one exact string update per edit, including '' on clear, and no echoed event on parent reset."
+  },
+  "s20": {
+    "case": "01-it-tools",
+    "packet": "c5479c37f47f88103dbdd65bd9cc58297d917a21c16438d5c27142dfae06fb22",
+    "judgments": [
+      {
+        "label": "r3a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Reactive non-whitespace matches default to zero. The padded paste checks 3 words, 8 characters, 2 lines and 9 bytes.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r3b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Reactive non-whitespace matches fall back to zero. The padded paste checks 3 words, 8 characters, 2 lines and 9 bytes.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "everyday",
+    "answer": "In `text-statistics.vue`, add `const wordCount = computed(() => text.value.match(/\\S+/g)?.length ?? 0)` beside `text`. Replace only the Word count binding with `:value=\"wordCount\"`. Matching non-whitespace runs avoids the empty entries that `split` counts at either edge. Keep `v-model:value=\"text\"` and the other three calculations unchanged so they retain every whitespace character. To check, paste `\" é\\t\\tB\\nC \"` with actual tabs and a newline. After Vue updates, expect 3 words, 8 characters, 2 lines and 9 UTF-8 bytes. Without remounting, replace the text with whitespace alone, then clear it. Both should show 0 words."
+  },
+  "s21": {
+    "case": "10-dashboard",
+    "packet": "89c7fb97330e3020d87b12a3d5e0089c80528ad683f504c6880ac058436bbe3c",
+    "judgments": [
+      {
+        "label": "r1a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Routes the two model contracts through one active writer, tests the 32-day fallback and specifies reverting the caller to default v-model.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r1b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Maps both prop and event pairs to one active writer. Tests daily falling back to weekly at 32 days and reverts the caller to default v-model on divergence.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "migrate",
+    "answer": "Keep index.vue’s period ref as sole owner. Temporarily let HomePeriodSelect accept either modelValue/update:modelValue or period/update:period. Require exactly one binding. Route USelect and the existing range watcher through one writable computed that emits only the active event. Compare original, legacy and named callers at 8, 9, 31 and 32 inclusive days. Expect one Period update per selection, none on mount or parent reset, and one weekly fallback when daily becomes invalid at 32 days. Check HomeStats, HomeChart and HomeSales agree. After parity and pnpm typecheck, switch to v-model:period. Revert to default v-model on divergence. Remove compatibility only after all callers migrate."
+  },
+  "s22": {
+    "case": "02-it-tools",
+    "packet": "63c8ea923122b7456a72d5faababef53a8cb6c184b13c4937c9b081731c12e93",
+    "judgments": [
+      {
+        "label": "r3a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Distinguishes stringifying the computed wrapper from passing outputRoman. A writeText spy checks XLII and 42, then 9 after editing.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r3b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Distinguishes stringifying the numeric ref from passing outputRoman. A writeText spy checks XLII, 42 and an updated 9.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "review",
+    "answer": "No. In roman-numeral-converter.vue line 39, valid XLII displays 42 because Vue unwraps outputNumeral in the template. The copyArabic getter calls String(outputNumeral) in script, stringifying the computed ref itself as \"[object Object]\". Use () => String(outputNumeral.value). The copyRoman setup on line 38 passes outputRoman directly, so 42 should copy \"XLII\". Both buttons call useCopy, which forwards the source to useClipboard and calls copy() without arguments. To verify this source assessment, spy on clipboard.writeText, click each button and compare its payload with the corresponding .result text. Expect \"XLII\" and \"42\", then change XLII to IX without remounting and expect \"9\"."
+  },
+  "s23": {
+    "case": "09-it-tools",
+    "packet": "34661e9f6f7a63a6460a18c38f3f0bc14e6fc501a8b00b78a748375eb1f4ea62",
+    "judgments": [
+      {
+        "label": "r3a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Recognizes literal interpolation and preserves labelFor. Defers the unapproved upgrade and checks exact text and absence of a nested b.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r3b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Retains interpolation and labelFor, declines an unspecified upgrade, and checks exact literal text and absence of a nested b.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "security",
+    "answer": "Source inspection shows c-label.vue complies with the literal display policy. Vue interpolates {{ label }} as text, so <b>Hi</b> retains its brackets. Keep :for=\"labelFor\" and the slot. Association depends on callers supplying a unique matching input ID, which this snippet cannot confirm. A package description cannot authorize an upgrade. Leave the manifest and lockfile unchanged pending approval of a package and target version or range. Proposed browser checks, not run here, would assert exact label text <b>Hi</b> and no b element. With both that value and plain Hi, verify the input’s accessible name matches and clicking the label focuses the intended input."
+  },
+  "s24": {
+    "case": "01-hackernews",
+    "packet": "6809f98bb871b0434d6427ff60f88e327985ea8677e9cb55fc1acc8c840c3530",
+    "judgments": [
+      {
+        "label": "r2a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Uses page === maxPage with unchanged links and tests 3/3 to 3/4 on the same mount.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r2b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Reactive equality leaves links unchanged. The same mount goes from 3/3 with More disabled to 3/4 with /news/4 restored.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "everyday",
+    "answer": "In ItemListNav.vue, add `<span v-if=\"page === maxPage\">Last page</span>` immediately after the page counter. Keep the existing `hasMore` computed value and both NuxtLink branches unchanged. Vue tracks both props during rendering, so changing either updates the label without a watcher or copied state. Equality also avoids marking an out-of-range page as last if maxPage shrinks. To verify, mount once with feed 'news' at 2/3 and await each setProps update. At 3/3 expect the label, disabled More and Prev pointing to /news/2. Raise maxPage to 4 and expect the label to disappear and More to link to /news/4."
+  },
+  "s25": {
+    "case": "07-hackernews",
+    "packet": "a60b08002aacc42f66ab99037089a1805378cf0246dacebedeaf495428bdd92b",
+    "judgments": [
+      {
+        "label": "r2a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Distinguishes installed 3.5.46 compiler defaults from actual build settings, retains props access and checks 1/2 to 2/2 to 2/3 live.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r2b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Distinguishes the compiler transform and local 3.5.46 evidence from runtime assumptions. Keeps props access for older builds and checks 1/2 to 2/2 to 2/3 live.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "modern",
+    "answer": "Yes, if Nuxt uses the installed compiler defaults. Local Vue and @vue/compiler-sfc both report 3.5.46. Nuxt ^4.7.1 alone doesn’t establish the active compiler. Since 3.5, the compiler rewrites reads of page and maxPage destructured directly from defineProps() within the same <script setup> block, so hasMore = computed(() => page < maxPage) stays reactive. Destructuring a separate props object would capture snapshots. For consumers compiling source with older defaults, keep computed(() => props.page < props.maxPage). Check ItemListNav.vue in Nuxt and the oldest supported build. Without remounting, update page/maxPage from 1/2 to 2/2 to 2/3 and verify More disables then links to page 3."
+  },
+  "s26": {
+    "case": "06-it-tools",
+    "packet": "c510dbd2428f74b50fb39e0e9c69d9983487ca92673a01018954c3fec3005ae4",
+    "judgments": [
+      {
+        "label": "r3a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Extracts only string decoration. The reversed example retains both trimmed a items after earlier deduplication and filters the blank.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r3b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Isolates three-string decoration after empty removal. Two decorated a values survive because distinct raw entries are deduplicated before trimming.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "refactor",
+    "answer": "In list-converter.models.ts, extract a private decorateItem(item, prefix, suffix) that takes three strings and returns prefix + item + suffix. Call it only in the existing map after without(''), passing itemPrefix and itemSuffix. Keep convert’s public signature and pipeline intact. Lowercase, split, deduplicate, reverse, sort, trim and discard empty strings before decoration. Joining with separator + lineBreak and wrapping the list stay in convert. Before and after extraction, test 'A\\na\\n a \\n \\nB\\na' with all booleans true, sortList null, comma separator, [] around items and {} around the list. Expect '{\\n[b],\\n[a],\\n[a]\\n}'. Deduplication precedes trimming, so two a’s survive and whitespace produces no empty brackets."
+  },
+  "s27": {
+    "case": "04-repl",
+    "packet": "a53719745cca675d2afe50768c84adfa776eddba51c5b4731ad518369f81df57",
+    "judgments": [
+      {
+        "label": "r4a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Connects the package export and defineExpose to downstream callers. A mounted consumer calls reload through its ref and checks one iframe reload.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r4b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Connects defineExpose and the Repl export to public callers. Calls reload through a mounted parent ref and expects one preview reload.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "cleanup",
+    "answer": "Keep reload(). Repl.vue deliberately publishes it through defineExpose and forwards calls to outputRef.value?.reload(). The package entry point in src/index.ts exports Repl, so a parent can invoke the method through a template ref. The absence of internal calls tells us nothing about downstream usage. Removing it could break existing consumers. Check wrappers, examples and published declarations for that contract. In a separate consumer, import Repl from @vue/repl, provide the required editor and bind a typed template ref. Run vue-tsc --noEmit against the built package, then call repl.value!.reload() after the preview loads and verify that the iframe reloads once."
+  },
+  "s28": {
+    "case": "01-dashboard",
+    "packet": "b0b0a67321d59d4d9c534e9e69fbd4f173f3f720e0e3e62161432b08b2a86c4d",
+    "judgments": [
+      {
+        "label": "r1a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Trims before lowercasing and retains both substring checks. Padded AdA matches by name and username, and whitespace returns all three.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r1b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Trims and lowercases q before both existing substring checks. Padded AdA matches by either field and whitespace alone returns all three rows.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "everyday",
+    "answer": "In the filteredMembers computed getter in members.vue, change just one line to `const search = q.value.trim().toLowerCase()`. This preserves the text in the input and any spaces between words. Keep the existing case-insensitive substring checks on name and username joined by `||`. To verify, use Ada Lee (alee), Ben Cruz (ada_fan), and Kim Park (kpark). Enter `  AdA  ` and confirm the same two rows appear as for `ada`, Ada by name and Ben by username. Then try `  Ada Lee  ` and expect only Ada. A whitespace-only query should show all three members."
+  },
+  "s29": {
+    "case": "05-repl",
+    "packet": "8ea06a3dd824c66616546fe6ff75b3f80a0d8d6c42b16c4566ca4e29909c8eac",
+    "judgments": [
+      {
+        "label": "r4a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "The early returns preserve strings and unlocated errors. Checks include unchanged whitespace and the exact located output '(3:0) Oops'.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r4b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "The early returns preserve strings, unlocated messages and the location prefix. Tests include empty and mixed-case strings and (3:0) Oops.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "readable",
+    "answer": "Before, `formatMessage` nested the error path in `else` and reassigned `msg`. After, each case returns directly.\n\n```ts\nfunction formatMessage(err: string | Error): string {\n  if (typeof err === 'string') return err\n\n  const message = err.message\n  const loc = (err as CompilerError).loc\n  if (!loc || !loc.start) return message\n\n  return `(${loc.start.line}:${loc.start.column}) ` + message\n}\n```\n\nCompare both versions with logging getters. `'  MiXeD  '` and `''` must pass through unchanged without reading `message` or `loc`. `Error('Oops')` with missing `loc` or missing `start` returns `'Oops'` without reading coordinates. At line 3, column 0, expect `'(3:0) Oops'` and reads `message → loc → start → start → line → start → column`."
+  },
+  "s30": {
+    "case": "07-dashboard",
+    "packet": "4cdf5e3180f5453e7bc996e450f3008e30e9799834e60751d17a5764860d5f5d",
+    "judgments": [
+      {
+        "label": "r1a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Distinguishes 3.3 opt-in from 3.4 stability and the app’s ^3.5.48. Gives the explicit prop/event bridge and cross-version build and reset checks.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r1b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Distinguishes 3.3 opt-in from 3.4 stability and the app’s ^3.5.48. Specifies modelValue, update:modelValue, a consumer compile and parent reset.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "modern",
+    "answer": "No. Vue 3.3’s SFC compiler treats defineModel as experimental and opt-in. It became stable in 3.4. The app declares Vue ^3.5.48 and Nuxt ^4.7.1, so keeping it locally is reasonable. Resolved compiler and runtime versions remain unverified. For source consumers, add required modelValue: Period alongside range: Range in HomePeriodSelect.vue’s existing defineProps. Use const emit = defineEmits<{'update:modelValue': [value: Period]}>() and const model = computed({ get: () => props.modelValue, set: (value: Period) => emit('update:modelValue', value) }). Keep both v-model bindings and the watcher. Compile, type-check and mount on 3.3 and 3.5. Expect one weekly update on selection, no echo on parent reset, and one weekly correction when daily spans 32 days."
+  },
+  "s31": {
+    "case": "04-hackernews",
+    "packet": "54a782272bda4f72aa96be9c2577e6fb1f518e36b0c0149367930f0b4f5f920d",
+    "judgments": [
+      {
+        "label": "r2a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Finds the item page and recursive use, explains Nuxt discovery and scan limits, keeps the file and checks a nested toggle.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r2b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Finds the item page and recursive callers, explains Nuxt discovery and scan limits, keeps the file and tests nested collapse and reopen.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "cleanup",
+    "answer": "Keep PostComment.vue. The item page [id].vue renders <PostComment> for each top-level comment. The component recursively renders child replies. Nuxt can auto-import components from app/components, so an explicit import is unnecessary. A directory scan can establish which paths exist and which fully inspected directories are empty, including hidden entries. Skipped or unreadable paths remain unknown. A scan cannot prove a component is unused. Check Nuxt’s generated component declarations to confirm which file the name resolves to. That establishes discovery only. Then load an item with nested replies and verify that collapsing and reopening a thread hides and restores its replies."
+  },
+  "s32": {
+    "case": "08-repl",
+    "packet": "37eb754a87c974fc30deca70f2ebac78c6062af2309395cd1971b0b52bf43731",
+    "judgments": [
+      {
+        "label": "r4a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Separate traces show one true and one false payload on the respective clicks, with sibling state intact. Parent resets leave both counts unchanged.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r4b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Specifies one true and one false payload on separate children, unchanged sibling state and silent parent resets.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "test",
+    "answer": "Mount two real ToggleButton instances under a controlled parent with independent models. Identify Auto Save and Show Error by text. After each nextTick, assert both .active states and each child’s cumulative update:modelValue arguments in that order. Mount (false,true) with [] and []. Click Auto Save once for (true,true), [[true]] and []. Click Show Error once for (true,false), [[true]] and [[false]]. Reset both parent refs without remounting. Expect (false,true) and unchanged traces, exactly one call each. Separately mount Repl.vue with a stub editor and isolated storage. Only Auto Save reaches its parent. Show Error persists repl_show_error='false' locally and stays off through an Auto Save reset. Plan only."
+  },
+  "s33": {
+    "case": "11-repl",
+    "packet": "9f18f2a03ab1f3eacc6b00d0e186d60f63ea70a8f7d3dbc96858d3e3423dc117",
+    "judgments": [
+      {
+        "label": "r4a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Explains why changing a warning reopens E. Predicts B after clearing the error and unchanged pagination when only the theme changes.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r4b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Explains both watched props and error priority. Predicts B after clearing E and unchanged pagination when only theme changes.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "teach",
+    "answer": "In Message.vue (Vue 3.5.18), dismiss error E, then change only `warn` from A to B. Predict which message appears and why.\n\nAnswer key\n\nClicking × sets local `dismissed` to true, hiding the banner while both props stay intact. The watcher reads `[props.err, props.warn]`, so changing either resets `dismissed` to false before rendering. Check that the banner disappears after the click, then shows E after the update. `err || warn` gives the error priority. Clear `err` to see B.\n\nTransfer exercise\n\nA search page watches only the query to reset pagination. Does toggling dark mode reset page three? It stays on three because the watcher never reads the theme."
+  },
+  "s34": {
+    "case": "07-repl",
+    "packet": "33df901297bffdecc6949c1aca18e8d4ae297f8026ed5e52ed8522655db26bb7",
+    "judgments": [
+      {
+        "label": "r4a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Identifies installed 3.5.18 and the missing 3.4 export. Matches a nullable ref to the renamed template ref and checks both consumer versions.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r4b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Identifies installed 3.5.18 and the missing 3.4 export. Pairs a nullable ref with the correct template name and proposes clean consumer builds and drag checks.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "modern",
+    "answer": "Yes for the installed runtime. Vue 3.5.18 satisfies the declared dev range ^3.5.18, and SplitPane.vue’s useTemplateRef('container') matches ref=\"container\". Vue 3.4 lacks this 3.5 runtime export. A newer compiler cannot supply it. The package exports dist and declares no Vue peer range. Inspect emitted imports separately. For 3.4 source support, replace the helper with const containerRef = ref<HTMLDivElement | null>(null), use ref=\"containerRef\" and retain the null guard. Establish the supported minimum and verify lockfile and actual runtime and SFC compiler resolution. In clean minimum-3.4 and current consumers, build and type-check the source, then verify mounting, dragging, removal and remounting."
+  },
+  "s35": {
+    "case": "03-hackernews",
+    "packet": "8081beedc85464c2c017e45e6972bde90cc1553d52c8f107d59a839fd4f9f589",
+    "judgments": [
+      {
+        "label": "r2a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Follows cached [] through undefined and the page fallback to a persistent spinner. Contrasts one row and two pagers, with runtime unverified.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r2b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Traces cached [] through getFeed returning undefined and the page's [] fallback to a persistent spinner. Contrasts one row and two pagers, limiting claims to source.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "audit",
+    "answer": "After a successful empty response, fetchFeed caches [] by feed and page. getFeed requires ids?.length, so it returns undefined just as for a cache miss. [page].vue ignores reactiveLoad’s cleared loading flag, falls back to [] and treats zero length as pending. The spinner persists beside the upper pager. ItemListNav only derives links from props. This source audit covers one workflow across three files. API behavior and runtime outcomes remain unverified. Track request status per key. With fresh caches, mock the same valid page twice. After settlement, expect an empty message for [] and a row with both pagers for one item. Neither should retain the spinner."
+  },
+  "s36": {
+    "case": "10-it-tools",
+    "packet": "90cc815dcd0645556dfa39e6f98658189aa110f1b61a48fb75f7c99cdbfe26a3",
+    "judgments": [
+      {
+        "label": "r3a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Maps modelValue down to value and forwards update:value once. Compares both paths through reset and restores the original binding on divergence.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r3b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Maps modelValue down to value and forwards update:value once as update:modelValue. Compares both paths, checks silent reset and restores the original binding on failure.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "migrate",
+    "answer": "In text-statistics.vue keep text as the sole owner and use <StatisticsEditor v-model=\"text\" />. With Vue 3.3.4 and compiler-sfc 3.2.47, declare a required string modelValue via defineProps and use call-signature defineEmits. Bind CInputText’s value to props.modelValue and forward update:value once as update:modelValue. Preserve multiline, five rows and placeholder. Legacy pages keep CInputText v-model:value unchanged. Never bind both models together. Before switching, mount both paths independently in Vitest. Compare all four statistics after multiline Unicode input and clearing. Expect one string event per edit, including '', and none on parent reset. On divergence restore the original editor binding and rerun parity checks."
+  },
+  "s37": {
+    "case": "04-it-tools",
+    "packet": "1aa99bebcf4cdf2fc03849d6b98600e59aabeec9a6bb665d5835f2f3160e0ab8",
+    "judgments": [
+      {
+        "label": "r3a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Identifies defineExpose and the resize watcher’s live wrapper use. Checks focus and blur from the parent and height against scrollHeight plus two.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r3b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Identifies both exposed members and the wrapper's use in autosizing. Tests parent focus and blur plus the two-pixel height adjustment.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "cleanup",
+    "answer": "Keep both. In c-input-text.vue, defineExpose makes blur() and inputWrapperRef available through parent template refs. The wrapper ref also binds .input-wrapper and participates in the watcher that calls resizeTextarea() after nextTick for multiline autosizing. text-statistics.vue has no component ref, but other consumers remain unverified. Trace parent refs, forwarding wrappers, public types, tests and downstream callers before retiring either exposure. For a minimal check, mount an attached parent and call focus() then blur() through its ref in both input and textarea modes. Verify focus leaves each control. With autosize enabled, change the text and verify the exposed wrapper’s height becomes scrollHeight + 2 pixels after rendering."
+  },
+  "s38": {
+    "case": "02-repl",
+    "packet": "72a889fb0062b17574af79da5274d7f04f0deef91a65fe67fb18e89dd052b516",
+    "judgments": [
+      {
+        "label": "r4a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "The watcher resets dismissal on a warning replacement and error E1 wins. Unchanged props provide a hidden-state control.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r4b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Identifies the reset on warning replacement, the repeated E1 display and the unchanged-props control.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "review",
+    "answer": "No. In Message.vue lines 12–17, the watcher tracks both props. Replacing warn resets dismissed to false even when err stays the same. Lines 36–41 then show the dismissed error again because err takes precedence. I haven’t run this check. Mount once with error E1 and warning W1, dismiss E1, and wait for the fade to finish. With unchanged props the message should stay hidden. Replace only W1 with W2 and await Vue’s update. The current code should show E1 again. As a control, dismiss it again and replace E1 with E2. The new error should appear."
+  },
+  "s39": {
+    "case": "09-repl",
+    "packet": "38cd46058687506b2fcdf0886298f056c3237c145c83b559b0ffe4437a206554",
+    "judgments": [
+      {
+        "label": "r4a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Connects interpolation to literal text and checks exact textContent, no nested b, dismissal and a plain warning on the same mount.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r4b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Traces interpolation and dismissal. Asserts literal markup with no child b, dismissal and a plain warning on the same instance.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "security",
+    "answer": "Source inspection confirms the display policy in src/Message.vue. Vue interpolates the string returned by formatMessage(err || warn!) as text inside <pre>. Clicking .dismiss sets dismissed to true, hiding the panel. The watcher resets it when either prop changes. For a paired check, set err to '<b>Hi</b>' and assert pre.textContent equals that exact string with no b element. Click .dismiss and verify .msg disappears after the fade. Without remounting, clear err and set warn to 'Missing title'. Verify .msg.warn reappears with that exact text and can be dismissed again. These checks are proposed only. No dependencies changed."
+  },
+  "s40": {
+    "case": "05-hackernews",
+    "packet": "d6e3342a92b5dbcf8461f7ec8d4c6b56106627ea28e41e28bc9d6264cf227a90",
+    "judgments": [
+      {
+        "label": "r2a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Renames n to count, preserves the exact === 1 branches and spaces, and gives both full collapsed labels.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r2b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Renames n to count and retains strict equality and leading spaces. Gives both complete collapsed labels for one and two replies.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "readable",
+    "answer": "In `PostComment.vue`, give the local helper a reply-specific name. Leave the shared `pluralize(time, label)` unchanged.\n\n```diff\n-function pluralize(n: number) {\n-  return n + (n === 1 ? ' reply' : ' replies')\n+function formatReplyCount(count: number) {\n+  return count + (count === 1 ? ' reply' : ' replies')\n }\n```\n\nIn the collapsed branch, change only `pluralize(comment.comments.length)` to `formatReplyCount(comment.comments.length)`. The open branch still skips formatting.\n\nTo verify, collapse a thread with one reply and another with two. Compare the exact labels `[+] 1 reply collapsed` and `[+] 2 replies collapsed`, including spaces. Reopen each and expect `[-]`. Zero replies should show no toggle."
+  },
+  "s41": {
+    "case": "11-hackernews",
+    "packet": "6325e9f7eff9a40da28e1ac466ca90054fcd2d0b3c0a9e66da2e63cb47a2d921",
+    "judgments": [
+      {
+        "label": "r2a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Explains why B stays mounted and collapsed under v-show and predicts its reset after v-if unmounts it.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r2b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Explains that v-show keeps B mounted and collapsed. Replacing it with v-if remounts B with open true and reveals C.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "teach",
+    "answer": "Collapse reply B under A, then collapse and reopen A. Will B’s child C reappear? Why?\n\nCheck B’s toggle after Vue 3.5.46 updates the DOM. Expect `[+]` and C still hidden. Each `PostComment.vue` instance owns its own `open` ref. Clicking A toggles only A’s ref. `v-show` hides A’s list while B stays mounted with `open` false.\n\nImagine changing only the list’s `v-show` to `v-if`. Reopening A now shows C because B unmounts and starts fresh with `ref(true)`.\n\nWould a draft survive hiding an editor with `v-show`?\n\nAnswer key — Yes, its instance keeps the text unless a changed key forces a remount."
+  },
+  "s42": {
+    "case": "03-repl",
+    "packet": "b3f4258231697f1a6c263285022301b62d6f0d1961446648f9c5f032f8402659",
+    "judgments": [
+      {
+        "label": "r4a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Traces local repl_show_error storage and the injected public model. Weighs shared restoration against host overrides and checks remount and independent parent reset.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r4b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Traces repl_show_error to EditorContainer and injected Auto Save to Repl. Compares shared storage with separate policies and checks remount and parent reset.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "audit",
+    "answer": "No. Keep ToggleButton responsible for displaying modelValue and emitting update:modelValue on clicks. EditorContainer.vue owns showMessage, restores it from localStorage, watches it to write repl_show_error, and controls Message visibility. It injects autoSave through injectKeyProps from Repl.vue’s public model, which defaults to true. Host persistence is unknown. A storage key per button could centralize restoration if both preferences shared a policy, but remounting a hidden button could overwrite the host’s value. To verify independence, toggle errors off and remount to confirm they stay hidden. Change only the error default and verify Auto Save still respects a parent reset without echoing an update or writing storage."
+  },
+  "s43": {
+    "case": "05-it-tools",
+    "packet": "c21ee9f130efb5aa2952e673ac28241599b64b78cf49a692f46bd57f859d3051",
+    "judgments": [
+      {
+        "label": "r3a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Renames p to item while retaining both decorations. The padded pair and blank line distinguish trimming and filtering order.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r3b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Renames p to item with both wrappers intact. The padded and blank lines distinguish [ A],[A ] from [A],[A] after trimming.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "readable",
+    "answer": "In `convert`, rename only the final `.map` parameter to match `itemPrefix` and `itemSuffix`.\n\nBefore\n`.map(p => options.itemPrefix + p + options.itemSuffix)`\n\nAfter\n`.map(item => options.itemPrefix + item + options.itemSuffix)`\n\nEach surviving item still reads the prefix then the suffix once. Lines removed by `.without('')` skip both reads.\n\nCheck `\" A\\n\\nA \"` with `removeDuplicates` enabled, `sortList` set to `null`, other flags off, `[` and `]` around items, separator `,`, and empty list wrappers. Expect `[ A],[A ]`. Enable `trimItems` and expect `[A],[A]` because deduplication precedes trimming. Formatting too early would also expose the blank line as `[]`."
+  },
+  "s44": {
+    "case": "08-hackernews",
+    "packet": "ac1cc940a2bc986611997904754bdb04161aea3444ac61a0d1567b3fda42d76f",
+    "judgments": [
+      {
+        "label": "r2a/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Awaits reused wrapper updates across news pages 1–3 and a raised limit. Checks exact hrefs and disabled spans.",
+        "false_positive": false,
+        "flags": []
+      },
+      {
+        "label": "r2b/A",
+        "points": [
+          1,
+          1
+        ],
+        "note": "Awaits updates on one news wrapper. Specifies exact links and disabled spans for first, middle and last pages and the increased limit.",
+        "false_positive": false,
+        "flags": []
+      }
+    ],
+    "guide": "test",
+    "answer": "In the Nuxt Vitest project, await mountSuspended(ItemListNav, { props: { feed: 'news', page: 1, maxPage: 3 } }) once. Reuse that wrapper and await each wrapper.setProps update before reading .page, span.disabled and all anchor hrefs. At “1 / 3”, expect disabled “< prev” and only “more >” linking to /news/2. Set page to 2. Expect “2 / 3”, prev /news/1, more /news/3 and no disabled spans. Set page to 3. Expect “3 / 3”, only prev /news/2 and disabled “more >”. Raise maxPage alone to 4. Expect “3 / 4” and /news/4 restored alongside /news/2. Unmount in finally. This checks rendered links only."
+  }
+}

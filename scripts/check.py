@@ -64,11 +64,25 @@ def check_docs():
 
 def local_links(path):
     for url in re.findall(r'\]\(([^ )]+)\)', path.read_text(encoding="utf-8")):
-        if url.startswith(("https://", "#")):
+        if url.startswith("https://"):
             continue
-        target = (path.parent / url.split("#")[0].split("?")[0]).resolve()
-        require(target.exists(), f"Broken link in {path}: {url}")
-        yield target
+        name, _, fragment = url.partition("#")
+        target = (path.parent / name.split("?")[0]).resolve() if name else path.resolve()
+        require(target.is_relative_to(ROOT) and target.exists(), f"Broken link in {path}: {url}")
+        if fragment:
+            file = target / "README.md" if target.is_dir() else target
+            text = file.read_text(encoding="utf-8")
+            line = re.fullmatch(r"L(\d+)(?:-L(\d+))?", fragment)
+            if line:
+                start, end = line.groups()
+                valid = 1 <= int(start) <= int(end or start) <= len(text.splitlines())
+            else:
+                headings = re.findall(r"^#{1,6} +(.+)$", text, re.M)
+                valid = fragment in {re.sub(r"[^\w -]", "", h.lower().strip()).replace(" ", "-")
+                                     for h in headings}
+            require(valid, f"Broken fragment in {path}: {url}")
+        if name:
+            yield target
 
 
 def check_workbook():

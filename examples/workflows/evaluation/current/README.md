@@ -14,9 +14,9 @@ python3 scripts/verify_current.py
 ## What changed
 
 - [Replay](replay.json) repeats the 44 pinned [requests](../tasks.json), with the same source and version metadata. Each workflow is exercised once on each of four Vue and Nuxt projects. The [rubric](../rubric.json) has two criteria per answer. The agent reports its own selected guide. This is a regression set, familiar to the author.
-- [Comparison](challenge.json) adds one new source problem per workflow. [Prompts and criteria](plan.json) and [assignments](assignments.json) were set before the comparison sessions. Each problem runs once per condition with the same question bytes. Each condition appears three or four times in each position. The order and locations of the manuals are hidden from graders. Responders can see the materials they receive.
-- [Runtime](runtime.json) describes the separate executable fixtures on macOS. The same 27 fixture entries run on three engines. Two use HTTP without a browser. After scoring, [two additional mounts](../followups.spec.js) checked the specific omissions in B06 and B07 using unmodified sources and controlled variants. These tests run separately and do not change the grades. Repetitions across engines and Node versions count once. The historical [broader integration matrix](../runtime.json) is a separate record.
-- Each respondent used a fresh Codex subagent context. No conversation history, rubric or expected answer was included. We supplied the guide explicitly in both skill conditions. The unaided condition requested source alone. Isolation was by context and instructions with a shared filesystem. These are related model sessions, with no external human review. Some workers were stopped once their complete JSON file was available. All 77 submitted answers are retained. The result files contain the individual judgments and any tie-breaks.
+- [Comparison](challenge.json) repeats one additional source problem per workflow. The [earlier run](../previous/) informed this revision, especially B06 and B07. All questions are familiar regression cases. [Prompts and criteria](plan.json) and [assignments](assignments.json) were set before the comparison sessions. Each problem runs once per condition with the same question bytes. Each condition appears three or four times in each position. The order and locations of the manuals are hidden from graders. Responders can see the materials they receive.
+- [Runtime](runtime.json) describes the separate executable fixtures on macOS. The same 27 fixture entries run on three engines. Two use HTTP without a browser. The [three additional mounts](../followups.spec.js) run in the CI matrix and check B06, B07 and B10 using unmodified sources and controlled variants. The B10 lifecycle test was added after scoring. These tests run separately and do not change the grades. Repetitions across engines and Node versions count once. The historical [broader integration matrix](../runtime.json) is a separate record.
+- Each respondent used a fresh Codex subagent context. No conversation history, rubric or expected answer was included. We supplied the guide explicitly in both skill conditions. The unaided condition requested source alone. One respondent (x23) asked about general workspace skill rules and received confirmation to use only the assigned material. The sessions shared a filesystem and host instructions. They were separated by context and task instructions. We cannot independently verify every file a respondent read. These are related model sessions, with no external human review. Some workers were stopped once their complete JSON file was available. All 77 submitted answers are retained. The result files contain the individual judgments and any tie-breaks.
 - Differences on one case cannot establish superiority. Reused prompts, a shared model environment and a small set of public projects all limit interpretation. These exercises assess answers to supplied source excerpts. They do not measure automatic editor invocation or deploy a production app.
 
 ## Recreate the packets
@@ -37,13 +37,20 @@ python3 scripts/independent.py replay "$work"
 python3 scripts/independent.py challenge "$work" --current
 ```
 
+For the four-project replay, the runner checks the unpacked skill against the [current manifest](../../../../scripts/current-files.json) before preparation, blinding, collection and finalization. An earlier build with the same version cannot stand in for the evaluated files. To reproduce an older run, use the matching Git revision and its own manifest.
+
 The `--recorded` flag recreates prior version metadata without installing dependencies. IT-Tools supplied Vue 3.3.4 and compiler 3.2.47. REPL supplied Vue 3.5.18. Hacker News supplied Vue and compiler 3.5.46. Dashboard supplied neither direct version. Omit the flag for a different local environment and report it separately. The original packets and the metadata replay produced identical hashes.
 
-## Run the two follow-up tests
+## Run the component tests
 
 Use the [behavior lab dependencies](../../README.md) with the matching Playwright engines installed. Inspect the pinned sources first. The runner compiles selected public components and mounts them in offline browser contexts. It never executes a recorded model answer. It uses test doubles for UI components, the clipboard, notifications, model binding, shortcuts and the browser scroll call.
 
+For a standalone run, use the following CI setup to fetch only the three pinned repositories. If you already have the four repositories above, keep that `VQ_PROJECTS` value and skip the first three commands.
+
 ```sh
+component_dir="$(mktemp -d)"
+export VQ_PROJECTS="$component_dir/pinned"
+python3 scripts/component_sources.py "$VQ_PROJECTS"
 for browser in chromium firefox webkit
 do
   BROWSER="$browser" node --test examples/workflows/evaluation/followups.spec.js

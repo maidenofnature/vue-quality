@@ -43,10 +43,15 @@ def source_packet(folder):
         f'--- {p.relative_to(folder).as_posix()}\n{p.read_text()}' for p in files)
 
 
-def replay(work):
+def current_skill(work):
     installed = work / 'installed/vue-quality'
-    if manifest(installed) not in (read(ROOT / 'scripts/current-files.json'), read(DATA / 'skill-files.json')):
-        raise ValueError('Extract the exact released skill under installed/')
+    if manifest(installed) != read(ROOT / 'scripts/current-files.json'):
+        raise ValueError('Expected the current skill under installed/. Use the matching source for earlier runs.')
+    return installed
+
+
+def replay(work):
+    installed = current_skill(work)
     tasks = read(DATA / 'tasks.json')
     cases = sorted(f'{i:02}-{p}' for p, rows in tasks.items() for i in range(1, len(rows) + 1))
     random.Random(SEED).shuffle(cases)
@@ -162,6 +167,8 @@ def response(work, key, phase):
 
 def blind(work, phase, current=False):
     """Keep guide selection, condition, session IDs and assignment keys outside grading folders."""
+    if phase == 'replay':
+        current_skill(work)
     rubric = read(DATA / 'rubric.json')
     spec = read((DATA / 'current' if current else LAB) / 'plan.json')['cases']
     sessions = read(work / f'{phase}.json')
@@ -200,6 +207,8 @@ def blind(work, phase, current=False):
 
 def collect(work, phase):
     """Preserve both raw judgments, withholding condition labels from the tie-breaker."""
+    if phase == 'replay':
+        current_skill(work)
     sessions = read(work / f'{phase}.json')
     labels = read(work / f'{phase}-key.json')
     if labels != assign_labels(phase, sessions):
@@ -244,6 +253,8 @@ def collect(work, phase):
 
 def finish(work, phase):
     """Export a new evidence file. Do not edit the previous trial in place."""
+    if phase == 'replay':
+        current_skill(work)
     rows = read(work / (phase + '-pending.json'))
     ties = work / (phase + '-ties.json')
     if ties.exists():

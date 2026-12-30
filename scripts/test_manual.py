@@ -1,6 +1,7 @@
 """Exercise the actual macOS/Linux instructions in clean, disposable projects."""
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -9,7 +10,8 @@ from independent import manifest, read
 from package import ROOT, build
 
 
-class ManualInstallTest(unittest.TestCase):
+class ManualInstallCases:
+    shell = ['sh']
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
@@ -23,7 +25,7 @@ class ManualInstallTest(unittest.TestCase):
         self.script = block.replace('/absolute/path/to/dist', str(self.archive.parent))
 
     def install(self):
-        return subprocess.run(['sh', '-c', self.script], cwd=self.project, capture_output=True, text=True)
+        return subprocess.run([*self.shell, '-c', self.script], cwd=self.project, capture_output=True, text=True)
 
     def test_exact_package_and_no_overwrite(self):
         result = self.install()
@@ -49,6 +51,15 @@ class ManualInstallTest(unittest.TestCase):
         (self.project / '.cursor/skills/vue-quality').mkdir(parents=True)
         self.assertNotEqual(self.install().returncode, 0)
         self.assertFalse(self.dest.exists())
+
+
+class ShInstallTest(ManualInstallCases, unittest.TestCase):
+    pass
+
+
+@unittest.skipUnless(shutil.which('zsh'), 'Requires zsh')
+class ZshInstallTest(ManualInstallCases, unittest.TestCase):
+    shell = ['zsh', '-f']
 
 
 if __name__ == '__main__':
