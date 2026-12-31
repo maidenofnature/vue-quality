@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.3.0 · Local release candidate
+## 1.3.0
 
 - **Installation** — Added version reporting, file checks, duplicate detection, strict scope checks, inherited-copy diagnosis, custom Codex homes, project conflict checks, explicit upgrade, verified rollback, removal with a backup and restoration into an empty scope. Prevented a second shared install alongside a dedicated Cursor copy. Added tests for the README commands and same-version replacements. Added a separate Cursor plugin archive.
 - **Documentation** — Revised English and Persian instructions. Added a project policy, review boundaries, a ten-test search example and a short walkthrough. Expanded the English workbook to 84 checks on 20 pages and added a searchable offline edition.

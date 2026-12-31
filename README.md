@@ -11,7 +11,9 @@ One Codex skill for building, reviewing and testing **Vue 3, Nuxt 3 and Nuxt 4**
 
 ## Quick start
 
-**Local v1.3.0 candidate.** GitHub’s default branch and latest release do not contain this build. The local skill ZIP has SHA-256 prefix `eb0ca741`. From the extracted **source** folder with Python 3.10+ and a fresh Codex project, replace the example path with your project directory.
+**Vue Quality v1.3.0** · [Download the source ZIP](https://github.com/maidenofnature/vue-quality/archive/refs/heads/main.zip) or [install with the Skills CLI](#install-from-github).
+
+Extract the source ZIP and open its root folder. With Python 3.10 or later, run the following commands after replacing the example path with your project directory.
 
 ```sh
 python3 scripts/install.py "/path/to/your-project"
@@ -59,24 +61,22 @@ python3 scripts/install.py --personal --for-project "/path/to/your-project" --ch
 
 Replace the path with an existing project. Without `--for-project`, the installer checks for conflicts from the working directory. Fresh personal installs use `~/.agents/skills/vue-quality` by default. With a custom absolute `CODEX_HOME`, new installs use `$CODEX_HOME/skills/vue-quality`. The shared directory remains visible. An inactive copy under the default `~/.codex` is left alone.
 
-### Install a published version from GitHub
+### Install from GitHub
 
-Run from your target project. The command follows the public default branch. The local v1.3.0 candidate has not been published. For a fixed version, use a tagged source checkout or its release archive and verify the checksum.
+Run this command from your target project with Node.js, npm and Git installed. It follows the default branch.
 
 ```sh
 npx skills@1.7.4 add maidenofnature/vue-quality --skill vue-quality --agent codex --copy
 ```
 
-The command above can select a different version over time. For a reproducible installation after v1.3.0 is tagged, use `git clone --branch v1.3.0 --depth 1 https://github.com/maidenofnature/vue-quality.git` and follow Quick start from that checkout. Until then, use the local source ZIP.
-
 <details>
 <summary>Pin a published version or use a local checkout</summary>
 
-This example pins the existing v1.2.0 release. To use the candidate locally, substitute the absolute path of the extracted v1.3.0 source folder in the second command and omit the clone. The CLI writes a local source path in `skills-lock.json`. Inspect it before sharing.
+Use a version tag to pin the skill. If you already have the source, skip the clone and substitute its absolute path in the second command. The CLI writes a local source path in `skills-lock.json`. Inspect it before sharing.
 
 ```sh
-git clone --branch v1.2.0 --depth 1 https://github.com/maidenofnature/vue-quality.git ../vue-quality-v1.2.0
-npx skills@1.7.4 add ../vue-quality-v1.2.0 --skill vue-quality --agent codex --copy
+git clone --branch v1.3.0 --depth 1 https://github.com/maidenofnature/vue-quality.git ../vue-quality-v1.3.0
+npx skills@1.7.4 add ../vue-quality-v1.3.0 --skill vue-quality --agent codex --copy
 ```
 
 </details>
@@ -84,7 +84,7 @@ npx skills@1.7.4 add ../vue-quality-v1.2.0 --skill vue-quality --agent codex --c
 <details>
 <summary>Manual ZIP and Cursor</summary>
 
-For the local candidate use the supplied skill ZIP and checksum or run `python3 scripts/package.py` in the extracted source. The command writes both bundles to `dist/`. The [release page](https://github.com/maidenofnature/vue-quality/releases/latest) contains published versions only. On macOS or Linux, replace the absolute path below and run the entire block from a new project root. Use a trusted ZIP and its matching checksum. The manual path checks only this directory. Check parent directories and your personal installation first. The Python installer checks those locations automatically.
+Run `python3 scripts/package.py` in the extracted source to build both bundles and their checksums in `dist/`. You can also use a matching skill ZIP and checksum from [GitHub Releases](https://github.com/maidenofnature/vue-quality/releases) when available. On macOS or Linux, replace the absolute path below and run the entire block from a new project root. Use a trusted ZIP and its matching checksum. The manual path checks only this directory. Check parent directories and your personal installation first. The Python installer checks those locations automatically.
 
 ```sh
 (
@@ -127,7 +127,7 @@ python3 scripts/install.py --personal --check
 
 When operating from another directory, add `--for-project "/path/to/your-project"` to each personal command. A previous local build can have the same version. `--check` compares every packaged file. Use a new backup and `--upgrade` to replace that build.
 
-For backup alone, use `--backup` without `--upgrade`. To reverse an upgrade from v1.2.0 or a verified earlier v1.3.0 build (`f75ef6f2` or `ca81ac2b`), use the same candidate installer. It retains the outgoing version as well.
+For backup alone, use `--backup` without `--upgrade`. To reverse an upgrade from v1.2.0 or a verified earlier v1.3.0 build (`f75ef6f2` or `ca81ac2b`), use the same v1.3.0 installer. It retains the outgoing version as well.
 
 ```sh
 python3 scripts/install.py --personal --rollback "$HOME/vue-quality-before-upgrade" --backup "$HOME/vue-quality-before-rollback"
@@ -228,7 +228,7 @@ On eleven additional questions from the [previous run](examples/workflows/evalua
 
 **98 distinct tests passed on each of Node 22 and 24.** The 54 Node tests and 14 guide tests ran alongside 25 browser fixtures, two HTTP checks and three real component tests. Chromium, Firefox and WebKit each ran all 28 browser cases. The earlier 140-case application matrix is historical.
 
-**31 installation tests passed** on each of Python 3.10, 3.12 and 3.14 on macOS, including the actual manual commands under sh and zsh 5.9. Codex discovery was verified locally. Signed-in Cursor activation and hosted GitHub Actions remain unverified.
+**31 installation tests passed** on each of Python 3.10, 3.12 and 3.14 on macOS, including the actual manual commands under sh and zsh 5.9. Codex discovery was verified locally. Signed-in Cursor activation remains unverified. See [GitHub Actions](https://github.com/maidenofnature/vue-quality/actions/workflows/checks.yml) for hosted checks.
 
 [Results and limitations](docs/evaluation.md) · [Reproduce the trials](examples/workflows/evaluation/current/) · [All replay grades](examples/workflows/evaluation/current/replay.json) · [All comparison grades](examples/workflows/evaluation/current/challenge.json)
 
@@ -257,7 +257,6 @@ Run `python3 scripts/handbook.py` from the extracted source and open `dist/handb
 | --- | --- | --- |
 | Codex | Project, personal and custom-home discovery, duplicate detection, removal and restore, v1.2.0 upgrade and rollback, ZIP extraction | Implicit selection for every request |
 | Cursor | Dedicated skill folder, shared CLI copy and plugin contents | Signed-in skill picker and live plugin loading |
-| GitHub | Local source checks and release packaging | Hosted workflow and publication of this candidate |
 
 ```sh
 node skills/vue-quality/scripts/profile.mjs /path/to/vue-app
