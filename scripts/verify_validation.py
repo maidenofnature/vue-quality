@@ -18,6 +18,8 @@ def recorded_sources():
     require(len(paths) >= 40 and 'examples/workflows/evaluation/apps.spec.js' in paths,
             'Incomplete execution-source manifest')
     snapshots = {
+        'examples/nuxt3/package.json': LAB / 'baseline-nuxt3-package.json.txt',
+        'examples/nuxt3/package-lock.json': LAB / 'baseline-nuxt3-package-lock.json.txt',
         'examples/workflows/guide-check.mjs': LAB / 'baseline-guide-check.mjs.txt',
         'examples/workflows/evaluation/packets.py': LAB / 'baseline-packets.py.txt',
     }

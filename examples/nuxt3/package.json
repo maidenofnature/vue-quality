@@ -2,9 +2,14 @@
   "name": "vue-quality-nuxt3-baseline",
   "private": true,
   "type": "module",
-  "scripts": { "build": "node prepare.mjs && nuxt build" },
+  "scripts": {
+    "build": "node prepare.mjs && nuxt build"
+  },
   "dependencies": {
     "nuxt": "3.17.5",
     "vue": "3.5.46"
+  },
+  "devDependencies": {
+    "@nuxt/schema": "4.7.1"
   }
 }

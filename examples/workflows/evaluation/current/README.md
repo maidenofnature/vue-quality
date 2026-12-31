@@ -19,6 +19,12 @@ python3 scripts/verify_current.py
 - Each respondent used a fresh Codex subagent context. No conversation history, rubric or expected answer was included. We supplied the guide explicitly in both skill conditions. The unaided condition requested source alone. One respondent (x23) asked about general workspace skill rules and received confirmation to use only the assigned material. The sessions shared a filesystem and host instructions. They were separated by context and task instructions. We cannot independently verify every file a respondent read. These are related model sessions, with no external human review. Some workers were stopped once their complete JSON file was available. All 77 submitted answers are retained. The result files contain the individual judgments and any tie-breaks.
 - Differences on one case cannot establish superiority. Reused prompts, a shared model environment and a small set of public projects all limit interpretation. These exercises assess answers to supplied source excerpts. They do not measure automatic editor invocation or deploy a production app.
 
+## Nuxt 3 installation on clean runners
+
+The original local runs used npm 11.6.2. The [first hosted run](https://github.com/maidenofnature/vue-quality/actions/runs/52940541366) used npm 11.21.3 on Node 24, which omitted the optional root schema package. The Nuxt 3 fixture now declares the same `@nuxt/schema` 4.7.1 development dependency that its CLI resolved locally. Nuxt itself still uses 3.17.5 and its own nested 3.17.5 schema. A clean install with npm 11.21.3 reproduced the failure and passed after the change.
+
+The [original manifest](../validation/baseline-nuxt3-package.json.txt) and [original lockfile](../validation/baseline-nuxt3-package-lock.json.txt) retain the exact inputs for the earlier runtime results. The current record tracks the updated installation files. No skill content, prompts, answers or grades changed in this correction.
+
 ## Recreate the packets
 
 Prepare the four [pinned repositories](../README.md) under an absolute `VQ_PROJECTS` directory. Only their Git objects are needed. Use a checkout of this repository with the v1.2.0 tag available locally. Run once in a new scratch directory.

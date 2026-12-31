@@ -8,8 +8,8 @@
     "examples/nuxt/package-lock.json": "48d617a9d031ebbc255d859671817d2a636f409b8c3b0b22853bdd105a517eae",
     "examples/nuxt/package.json": "9977948fe49997f836f3b3e94daa1cb064da9d7fd18860b478a81bf0dedd791b",
     "examples/nuxt/server/api/books.get.ts": "53247b288d886396cbc296d926d5e04da1d89edce14c3a69c31c6ad4d58ab688",
-    "examples/nuxt3/package-lock.json": "0d75e729288e79904049c3db65a5ea03667da8452571566f31981697862e4886",
-    "examples/nuxt3/package.json": "2ef5da0eae9208000a60030e17ed1b5c038d845672b21da7da288b639eba2cac",
+    "examples/nuxt3/package-lock.json": "988aaadd2155f4a3c1484d5a7d54b9017fc72b3a9e7aa19b36189966dbf10661",
+    "examples/nuxt3/package.json": "8250bd0058c4ea6303b117c12974fade01c6c9451ee4480ce6f63382255e3f23",
     "examples/nuxt3/prepare.mjs": "88024e47ac8e4944b9019524657ba6eab3985ded2c55213a8e6a5a65af4d69d9",
     "examples/search/demo.js": "b6b852ce99c959c63a784cc46ffc7b55c6d5a4cf6a63f25dbd2d1c20eaa6a173",
     "examples/search/package-lock.json": "198538662ea1d5f62fc21cdb65603cede4da45fbbbe55855fbb03171d0718a89",
@@ -77,6 +77,6 @@
     "scripts/test_manual.py": "3b4bb3367a36819aec30136d8840ea0f6e1aa49319f6b71ba39ecb51351e9979",
     "scripts/test_validation.py": "8b5b6c9342fee707cce66023a2ade8c63c8c77de118fc750e742f6499d430e39",
     "scripts/v1.2.0-files.json": "87b8f227a15a063a0c6c8a99d24b049950de0370e31a1e16ec5e8e0821b643c0",
-    "scripts/verify_validation.py": "2ec1a8d1835ed9de875471d920b916c85acf422181e0d6ab92a95bc413003749"
+    "scripts/verify_validation.py": "df35d75c8d577a4c8f558d9afbd2efc866cef987fa89d3ef4bdd431f9ba7e133"
   }
 }
